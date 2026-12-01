@@ -7,6 +7,8 @@ interface Props {
   description?: string;
   image?: string;
   noindex?: boolean;
+  /** schema.org JSON-LD for this page; url and description default to the page's own. */
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
@@ -14,11 +16,15 @@ const {
   description = "Liner is a personal library of reusable research that any AI agent can find, use, and maintain. Your agent does the research, you approve what goes in, and a terminal navigator shows what every liner holds.",
   image = "/og-image.png",
   noindex = false,
+  jsonLd,
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://www.liner.sh");
 const canonicalUrl = new URL(Astro.url.pathname, site).toString();
 const imageUrl = new URL(image, site).toString();
+const structuredData = jsonLd
+  ? JSON.stringify({ "@context": "https://schema.org", url: canonicalUrl, description, ...jsonLd })
+  : "";
 const posthogKey = import.meta.env.PUBLIC_POSTHOG_KEY || "";
 const posthogHost = import.meta.env.PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
 // The owner opt-out (src/lib/owner-opt-out.mjs), inlined so it runs before PostHog loads.
@@ -51,6 +57,7 @@ const ownerOptOutScript = `window.__linerOwnerOptedOut = ${ownerOptedOut.toStrin
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
+    {structuredData && <script type="application/ld+json" is:inline set:html={structuredData} />}
 
     <link
       rel="preload"

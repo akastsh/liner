@@ -4,6 +4,12 @@
   "installCommand": "npm ci",
   "outputDirectory": "dist",
   "framework": "astro",
+  "git": {
+    "deploymentEnabled": {
+      "codex/**": false,
+      "claude/**": false
+    }
+  },
   "redirects": [
     {
       "source": "/(.*)",

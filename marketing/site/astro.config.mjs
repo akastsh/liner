@@ -20,6 +20,12 @@ export default defineConfig({
         alt: "Liner",
       },
       customCss: ["./src/styles/starlight.css"],
+      // Starlight sets no share image; docs pages reuse the site's 1200x630 one.
+      head: [
+        { tag: "meta", attrs: { property: "og:image", content: "https://www.liner.sh/og-image.png" } },
+        { tag: "meta", attrs: { property: "og:image:alt", content: "Liner. Focused research and instructions your AI can reuse." } },
+        { tag: "meta", attrs: { name: "twitter:image", content: "https://www.liner.sh/og-image.png" } },
+      ],
       social: [
         {
           icon: "github",

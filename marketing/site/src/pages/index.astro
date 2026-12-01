@@ -20,9 +20,23 @@ const releaseVersion = readFileSync(resolve(process.cwd(), "../../VERSION"), "ut
    The page now uses seven narrative jobs: hero, Project proof, examples,
    workflow, optional maintenance, fit and trust, and install.
    ----------------------------------------------------------------------- */
+
+const softwareApplication = {
+  "@type": "SoftwareApplication",
+  name: "Liner",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "macOS, Linux, Windows",
+  softwareVersion: releaseVersion,
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  license: "https://opensource.org/licenses/MIT",
+  downloadUrl: "https://www.npmjs.com/package/linersh",
+  image: "https://www.liner.sh/og-image.png",
+  sameAs: ["https://github.com/cmdux-sh/liner"],
+};
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={softwareApplication}>
   <SiteHeader className="site-header--hero absolute top-0 left-0 z-30" />
   <main id="content" tabindex="-1">
   {/* ===================================================================
