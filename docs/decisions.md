@@ -234,3 +234,9 @@ The npm launcher opened the navigator for any argument it didn't recognize, so a
 ## 2026-11-07 - Release 1.2.1
 
 Arturo approved releasing the three merged fixes (PRs 110 to 112) as 1.2.1 by the 1.2.0 path: mirror the release commit to the public repository, build the six packages there, publish the five platform packages, publish `linersh` only after all five show up on npm, check a clean install, then deploy the site by merging the release PR. This one approval covers the mirror, npm, and the site deploy.
+
+## 2026-11-30 - The owner opt-out switch on liner.sh
+
+Opening liner.sh with `?cmd_ux_analytics=off` marks that browser as Arturo's, and the website then never loads PostHog in it. `?cmd_ux_analytics=on` clears the mark. The parameter is removed from the address, and the mark lives in the browser's local storage under `cmdUxPostHogOwnerOptOut`, the same switch as arturo.cv and Arturo's other sites. Visitors who never use the parameter are unaffected. The site keeps every campaign tag it receives (PostHog's default), so arturo.cv's referral tags (`utm_source=arturo.cv`, `utm_medium=referral`) already arrive and need no change. `npm test` in `marketing/site/` runs the switch's tests with Node's built-in test runner.
+
+Reason: Arturo's own visits stay out of every site's analytics, with the same switch on every site, including when he browses away from home or on his phone.

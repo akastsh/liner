@@ -142,6 +142,7 @@ Truth rules:
 Before handing off changes:
 
 ```sh
+npm test
 npm run build
 rg -n "—|–|\\b[Bb]ut\\b|\\b[Nn]ot\\b|isn't|aren't|doesn't|don't|can't|couldn't|without|instead|rather than|Without" src/pages/index.astro src/layouts/BaseLayout.astro
 ```
