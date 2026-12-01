@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { ownerOptedOut } from "../lib/owner-opt-out.mjs";
 
 interface Props {
   title?: string;
@@ -20,6 +21,8 @@ const canonicalUrl = new URL(Astro.url.pathname, site).toString();
 const imageUrl = new URL(image, site).toString();
 const posthogKey = import.meta.env.PUBLIC_POSTHOG_KEY || "";
 const posthogHost = import.meta.env.PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
+// The owner opt-out (src/lib/owner-opt-out.mjs), inlined so it runs before PostHog loads.
+const ownerOptOutScript = `window.__linerOwnerOptedOut = ${ownerOptedOut.toString()};`;
 ---
 
 <!doctype html>
@@ -90,6 +93,9 @@ const posthogHost = import.meta.env.PUBLIC_POSTHOG_HOST || "https://us.i.posthog
     </script>
 
     {
+      posthogKey && <script is:inline set:html={ownerOptOutScript} />
+    }
+    {
       posthogKey && (
         <script define:vars={{ posthogKey, posthogHost }}>
           (function () {
@@ -104,6 +110,8 @@ const posthogHost = import.meta.env.PUBLIC_POSTHOG_HOST || "https://us.i.posthog
             const isLighthouse = /\bChrome-Lighthouse\b/i.test(navigator.userAgent);
 
             if (isLocal || isLighthouse || window.__LINER_DISABLE_ANALYTICS__) return;
+            // A browser Arturo opted out (?cmd_ux_analytics=off) never loads PostHog.
+            if (typeof window.__linerOwnerOptedOut === "function" && window.__linerOwnerOptedOut(window)) return;
 
             function loadPostHog() {
               const script = document.createElement("script");
