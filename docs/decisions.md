@@ -240,3 +240,92 @@ Arturo approved releasing the three merged fixes (PRs 110 to 112) as 1.2.1 by th
 Opening liner.sh with `?cmd_ux_analytics=off` marks that browser as Arturo's, and the website then never loads PostHog in it. `?cmd_ux_analytics=on` clears the mark. The parameter is removed from the address, and the mark lives in the browser's local storage under `cmdUxPostHogOwnerOptOut`, the same switch as arturo.cv and Arturo's other sites. Visitors who never use the parameter are unaffected. The site keeps every campaign tag it receives (PostHog's default), so arturo.cv's referral tags (`utm_source=arturo.cv`, `utm_medium=referral`) already arrive and need no change. `npm test` in `marketing/site/` runs the switch's tests with Node's built-in test runner.
 
 Reason: Arturo's own visits stay out of every site's analytics, with the same switch on every site, including when he browses away from home or on his phone.
+
+## 2026-12-08 - The home page moves to the editorial look
+
+Arturo asked for the design of the product sites to be raised to staff-designer level, reviewed eight rounds of mock-ups for liner.sh drawn in Paper, and approved the eighth: a light ivory page with headings in Permanent Marker, text in JetBrains Mono, seven numbered sections, one black band, and terminal panels that reproduce the navigator. Two choices came with it. The four steps are cassette spines, built as drawn: a shut spine lifts on hover, a click moves it to the first place and opens its card, and the shut spines keep their numbered order. The long cassette holds section 005, "Liners improve with use", as side B on a dark shell; section 006, "The right size of work", stays plain.
+
+Reason: the dark terminal page looked like many other developer tools and explained the product through decoration. The new page shows one real liner, its files, a source and the commands, on a page that reads as made by hand.
+
+What follows from it:
+
+- `marketing/site/DESIGN.md` and `PRODUCT.md` used to forbid cream grounds and editorial pages. They now describe two looks: the paper home page, and the dark terminal manual that the docs, the changelog and the 404 page keep. Moving those pages across is a separate decision.
+- The home page no longer tells the Maintenance Adapter story (the adapter install command, Project Change Sets, Change Receipts). The approved design has no section for it. `scripts/validate-public-surfaces.py` now requires that story of the docs and the changelog only, and requires the home page's seven new section keys.
+- The mock-ups' copy was checked against the code before it was built, and corrected where it was wrong: the approvals happen in the order synthesis, source list, instructions; the Gather step has no approval of its own; `liner research improve` needs the liner's name; `liner test start` needs `--without-file` and `--with-file`; the navigator's key hints include `o open`, and the source view says `scroll` and `back`; the folder tree draws its last entries with `└─`.
+
+## 2026-12-08 - The home page drops to five sections; each tape is one liner
+
+Arturo reviewed the built seven-section page and asked for the sections to be revisited before accepting it. He chose the ninth round of mock-ups, without its proposed "What the next agent gets" section. The page now has five sections:
+
+- 003 "A shelf of liners". Each tape on the shelf is one liner. Tape 01 is the real example, `designing-for-ai-uncertainty`, with its counts and a link to its folder. Tapes 02 to 04 are the three example jobs the old section 006 listed, marked "an idea, not built". Tape 05 is blank, for the visitor's job. The two lists, "Keep a liner when" and "A chat is enough when", moved beside the shelf.
+- 004 "Build a liner. Improve it with use." One tall black cassette with a white label. Side A is the four steps of the first build, which used to be the shelf. Side B is the four upkeep commands.
+- "Follow a point to its source" and "The right size of work" are gone.
+
+Reason: Arturo found that the tapes work better as different liners a visitor could build than as steps, that the source section took a lot of room without saying much, and that the steps and the upkeep belong on one cassette.
+
+What follows from it:
+
+- The mock-up said tape 01 "ships with Liner". It doesn't: the example is in the repository's `docs/examples/`, and the npm and Python packages don't include it. The page says "a real liner" and that it sits in Liner's repository.
+- An idea tape never shows a count, a date or a link, so nobody takes it for a liner that exists (`marketing/site/PRODUCT.md`, principle 5).
+- Tape 05's card was not in the mock-up. It was written for the build, so the fifth tape opens like the others.
+- `scripts/validate-public-surfaces.py` now expects five `data-home-section` keys: `first-screen`, `inside-a-liner`, `shelf`, `build-and-improve`, `install`. The `use-cases` anchor moved to the shelf.
+
+## 2026-12-08 - The home page goes black; the tall cassette is orange
+
+Arturo asked to try a black version of the home page: "the background is pitch black, the text with the marker is fully white, and some of the other text is light gray. we can make the cassette tape maybe orange to match the design. i would now like to design a more realistic tape, something that looks real". The tenth round of mock-ups drew it, and Arturo chose:
+
+- The black page, with the open tape's card and the cassette's label kept off-white, like paper.
+- For section 004, one large orange cassette with the whole section on its label, over a true-size cassette beside its paper inlay.
+- One more round on the cassette's parts before they are built, so it reads as a real object.
+
+Reason: on black the orange cassette becomes the page's one bright object and the terminal panels belong to the page; the paper sheets keep the handmade feel.
+
+What follows from it:
+
+- The ink token names in `marketing/site/src/styles/home.css` now mean light ink on the black ground and are reset to dark ink inside a sheet (`.card`, `.cassette-label`, `.spine`). `--signal-ink` became `--command`.
+- The black band behind the shelf is gone, since the whole page is black. Sections are split by a faint hairline, and terminal panels are one step lighter than the ground with a hairline edge.
+- The spines are drawn as cassette cases on a ledge. The white stickers, their slight tilt and the "A" box on each spine are gone.
+- `marketing/site/DESIGN.md` allowed no gradients. It now allows the light on a drawn object: the cassette's shell and the cases.
+- The cassette's base is still the simple drawing from round nine, recoloured. Its real parts wait for round eleven.
+
+## 2026-12-08 - The tall cassette is drawn to look real, in satin plastic
+
+Arturo asked for "a more realistic tape, something that looks real", took one more design pass on the round-ten drawing, and accepted the second pass (Paper, round 11) with finish C: satin plastic with a fine moulded grain. Section 004's cassette now has its real parts: the top edge with the seam and two write-protect tabs, four steel screws in sunk wells, the label in a recess with a printed border, a clear window between Side A and Side B showing both reels and their packs of tape, and the raised bottom block with the tape and the felt pad in its openings. One lamp, upper left, lights all of it. The copy is unchanged.
+
+Reason: the round-ten cassette had the right parts and proportions but read as flat: cog hubs, an empty dark window, screws pinned on top, a label that floated. Of the three finishes, matte read as a print of a tape and gloss as a toy; satin looks real up close and calm from a distance. No tape runs across the window because a real window shows none between the packs.
+
+## 2026-12-08 - The tall cassette moves to Liner's orange, with quieter highlights and turning reels
+
+On seeing the built cassette, Arturo asked for three changes: bring the colour closer to Liner's orange, take the highlights down a little, and make the tape roll.
+
+- The shell now runs from `#ff5512` at the lit corner to `#dc3800` at the far one, around `#ff4500`. It was `#ff7232` to `#d8420a`, which read paler than the brand dot. The edge, the tabs, the recess, the window's frame and the bottom block moved with it.
+- The lit rims, the wash on the face, the bright lines on seams and tabs, and the glare on the window are reduced, not removed. The finish is still satin plastic under one lamp.
+- The two reels turn counter-clockwise, as a tape playing. The full pack takes 10.5 seconds a turn and the thin pack 6.5, which is the same tape speed on both and about a third of a real tape's. Only the hubs and the packs turn; the sheen, the glare, the frame and the scale stay still. The reels turn only while the window is on screen, stand still without scripts, and never turn under reduced motion.
+
+Reason: the cassette is the page's one orange object, so it should be the brand's orange. A third of real speed keeps the motion calm beside text someone is reading.
+
+## 2026-12-08 - The tall cassette is done
+
+Arturo saw the orange cassette with its quieter highlights and turning reels and called the tape done. No further changes to its drawing, colour or motion are planned.
+
+Reason: it now reads as Liner's orange object and the reels move calmly beside the text.
+
+## 2026-12-08 - The home page's copy after two outside readings
+
+Arturo asked two outside models (GPT Astra and Gemini Neon, both at high effort) to judge whether the page reads well, whether each section does its job and whether Liner is explained. Both said the voice and the order are right and the page was close. Arturo chose the widest of three fixes: errors, gaps and wording.
+
+- Errors: the navigator panel listed 27 of its 30 sources, so it gains the `Other 3` group the real navigator shows first, and says seven groups. The footer no longer names a "runner" nobody has met. The `local-sources/` row leads with what the folder is for and then says what this example keeps there.
+- Gaps: the first paragraph says Liner is a command-line tool and who does what (you ask in chat, your agent runs Liner, you approve). The line under the install command says what it opens. The agents line shows on phones and explains MCP's part. The real tape's card quotes one rule from its synthesis. Step 04 says `liner use` shows the change before `--yes` writes it. The footer names `liner share` and what a `.mixtape` archive can hold.
+- Wording: the tree's rows, the two fit lists, the four steps and Side B say what each thing does in plain words.
+
+The headlines, the "Each tape is one liner" paragraph, the three promises and the navigator panel's other lines stay. The panel is a copy of the real navigator, so its "0 citations" and "Not tested yet" are left as the tool shows them.
+
+Reason: a first-time reader could not tell from the page that Liner runs in a terminal, who types the commands, or what the install command does, and the one real example showed its numbers but none of its content.
+
+## 2026-12-09 - The home page is accepted; it reaches the live site through the private repository
+
+Arturo accepted the built page and chose to merge it without deploying. A third fresh review ran first; its findings are fixed in `0efe494`.
+
+The live site builds from the private repository's `master`, whose copy of the site has changes this repository lacks (the docs copy rewrite, the analytics rework, the JSON-LD and share image, `robots.txt` and `llms.txt`, the crawler log, the credit, nine interface fixes and the sitemap fix). So the page is carried over to the private repository, on top of what is live, before it ships. It is never deployed from this branch.
+
+Reason: a deploy from this branch would take those changes off the live site.

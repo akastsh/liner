@@ -2,592 +2,781 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SiteHeader from "../components/SiteHeader.astro";
-import Icon from "../components/Icon.astro";
-import CommandSnippet from "../components/CommandSnippet.astro";
+import "../styles/home.css";
+
+/* -----------------------------------------------------------------------
+   Liner: home page, editorial direction (December 2026)
+
+   A black page with marker headings and mono text, in five numbered
+   sections. DESIGN.md describes the system. Every command, file name and
+   figure below was checked against the CLI (src/liner/cli.py), the
+   research steps (src/liner/research.py), the navigator
+   (packages/go-tui/internal/navigator/view.go) and the example liner in
+   docs/examples/designing-for-ai-uncertainty. Check them again before
+   changing any of them.
+   ----------------------------------------------------------------------- */
 
 const releaseVersion = readFileSync(resolve(process.cwd(), "../../VERSION"), "utf8").trim();
 
-/* -----------------------------------------------------------------------
-   Liner: marketing page (Aether-adapted, faithful)
+// The logo is inlined so it takes the ink of the ground it sits on.
+const logoPaths = [...readFileSync(resolve(process.cwd(), "public/liner-logo.svg"), "utf8").matchAll(/<path[^>]*\sd="([^"]+)"/g)].map((match) => match[1]);
 
-   2026-05-26: this file mirrors the Aether System Terminal hero
-   structure exactly. Full-bleed, full Aether
-   palette unchanged (orange #FF4500, gold #FFB800, magenta #9A00FF),
-   WebGL "Simulation Matrix" canvas in the top-right slot. Only the
-   text content is Liner's.
+const example = "designing-for-ai-uncertainty";
+const github = "https://github.com/cmdux-sh/liner";
 
-   The page now uses seven narrative jobs: hero, Project proof, examples,
-   workflow, optional maintenance, fit and trust, and install.
-   ----------------------------------------------------------------------- */
+const promises = [
+  { n: "01", title: "Your agent does the research.", command: ["liner research next", example] },
+  { n: "02", title: "Any session can find it.", command: ["liner catalog"] },
+  { n: "03", title: "Point a repo at it.", command: ["liner use", example] },
+];
+
+// The navigator lists the sections in the order tape.yaml first names them. The first
+// three sources of the example name none, so they come first, under "Other".
+const sourceGroups = [
+  { name: "Other", count: 3 },
+  { name: "foundations", count: 2 },
+  { name: "uncertainty-signals", count: 5 },
+  { name: "inspectable-evidence", count: 7 },
+  { name: "verification-and-recovery", count: 4 },
+  { name: "abstention-and-escalation", count: 6 },
+  { name: "evaluation-and-critique", count: 3 },
+];
+
+// depth 0 is the liner folder, 1 its files, 2 the files inside mixtape/.
+// `minor` rows fold away on a phone.
+const tree = [
+  { depth: 0, path: `${example}/`, holds: "A complete liner from a real research run on 2 and 3 October 2026, kept as an example." },
+  { depth: 1, path: "SKILL.md", reads: "first", holds: "Tells your agent when this liner applies and points it to LINER.md." },
+  { depth: 1, path: "LINER.md", reads: "second", holds: "The working method, expected output, limits and a map to the research." },
+  { depth: 1, path: "liner.yaml", holds: "Tells Liner whether the research and the instructions are ready.", minor: true },
+  { depth: 1, last: true, path: "mixtape/", holds: "The research itself, compiled from the sources you approved." },
+  { depth: 2, path: "MIXTAPE.md", reads: "if needed", holds: "The combined findings, and a source index: why each source matters, where it falls short." },
+  { depth: 2, path: "synthesis.md", holds: "The summary of what the sources say, approved on its own before Liner builds MIXTAPE.md.", minor: true },
+  { depth: 2, path: "tape.yaml", holds: "The recipe: the job, and the address of every source.", minor: true },
+  { depth: 2, path: "sources/", range: "01-30", reads: "if needed", holds: "One file for each of the 30 approved sources: its address, its saved text and, on 27, a note on why it matters. The public copy leaves the text out." },
+  { depth: 2, path: "working/", holds: "The research record: the plan, every candidate, why each was kept, cut down or dropped, and the checks.", minor: true },
+  { depth: 2, last: true, path: "local-sources/", holds: "Files you add by hand, such as a PDF or a saved page. This example keeps the source lists Liner fetched from here.", minor: true },
+];
+// The navigator draws each bar as count * 12 / largest (view.go, bar()).
+const largestGroup = Math.max(...sourceGroups.map((group) => group.count));
+const namedGroups = sourceGroups.filter((group) => group.name !== "Other");
+const minorPaths = tree.filter((row) => row.minor).map((row) => row.path);
+
+// Side A of the cassette. The order follows research.py: the synthesis is
+// approved first, then the source list, then the instructions (LINER.md and
+// SKILL.md). `liner use` only points a repository at the finished liner.
+const steps = [
+  {
+    n: "01",
+    title: "Frame",
+    body: "Tell your agent the task and the output you need. It clarifies the situation and boundaries with you before research begins.",
+    command: 'liner research start "<job>"',
+    writes: "tape.yaml",
+    youLabel: "You set",
+    you: "the task and the output",
+  },
+  {
+    n: "02",
+    title: "Gather",
+    body: "Your agent researches with its own tools, and Liner checks each step. Each candidate source is kept, cut down or dropped, with a written reason.",
+    command: "liner research next <slug> --json",
+    writes: "working/",
+    youLabel: "Liner checks",
+    you: "each step before the next",
+  },
+  {
+    n: "03",
+    title: "Review",
+    body: "Approve the synthesis, then the source list. Liner then fetches each source and builds MIXTAPE.md, with no model calls. You approve the instructions last.",
+    command: "liner research approve <slug> synthesis --token <token>",
+    writes: "MIXTAPE.md, sources/, LINER.md, SKILL.md",
+    youLabel: "You approve",
+    you: "the synthesis, the source list, the instructions",
+  },
+  {
+    n: "04",
+    title: "Use",
+    body: "Point a repository at the liner. liner use shows the change first, and --yes writes it. Open questions and findings from real work come back to you for review.",
+    command: "liner use <slug>",
+    writes: "a pointer in CLAUDE.md or AGENTS.md",
+    youLabel: "You approve",
+    you: "the change it previews",
+  },
+];
+
+const sideB = [
+  {
+    n: "01",
+    title: "Gaps",
+    command: ["liner gaps add <slug> <question>"],
+    body: ["Record a question the liner could not answer. ", { code: "liner research improve <slug>" }, " tells your agent how to research the open ones."],
+  },
+  {
+    n: "02",
+    title: "Findings",
+    command: ["liner findings add <slug> <finding>"],
+    body: ["Save something you learned on real work. It waits in the liner's inbox until you accept it as a source or reject it."],
+  },
+  {
+    n: "03",
+    title: "Refresh",
+    command: ["liner refresh <slug>"],
+    body: ["Check the online sources again and see what changed. Your saved sources and synthesis stay as they are."],
+  },
+  {
+    n: "04",
+    title: "Test",
+    command: ["liner test start <slug> <question> \\", "  --without-file <a> --with-file <b>"],
+    body: ["Give Liner two answers to one question, one written with the liner and one without. It hides which is which, and you judge."],
+  },
+];
+
+// The drawn cassette. One lamp, upper left, lights every part: raised things are lit on
+// the top and left, sunk things on the bottom and right. The left pack is fuller, so the
+// tape is partway through Side A.
+//
+// The tape plays: both reels turn counter-clockwise, the tape leaving the left pack and
+// winding onto the right one at one speed, so each reel's period is in proportion to its
+// pack's radius. The full pack takes 10.5s a turn (a real one takes about 3.5s); the
+// thin pack, 104/168 of that, 6.5s. `marks` are where the pack was wound a little
+// unevenly: arcs a shade lighter, [radius, start angle, sweep], that show it turning.
+const reels = [
+  {
+    x: 290,
+    r: 168,
+    fill: "cw-pack-full",
+    clip: "cw-clip-full",
+    turn: 0,
+    period: "10.5s",
+    rings: [[74, "#00000059"], [90, "#7A584533"], [107, "#00000059"], [124, "#7A584533"], [141, "#0000004D"], [156, "#7A584533"]],
+    marks: [[82, 200, 70], [116, 20, 55], [133, 250, 40], [149, 110, 80]],
+  },
+  {
+    x: 714,
+    r: 104,
+    fill: "cw-pack-thin",
+    clip: "cw-clip-thin",
+    turn: 37,
+    period: "6.5s",
+    rings: [[70, "#00000059"], [84, "#7A584533"], [96, "#0000004D"]],
+    marks: [[64, 150, 70], [77, 320, 55], [90, 60, 45]],
+  },
+];
+// An arc of a circle round the hub, for the marks on a pack.
+const packArc = ([r, from, sweep]: number[]) => {
+  const at = (deg: number) => [r * Math.cos((deg * Math.PI) / 180), r * Math.sin((deg * Math.PI) / 180)].map((n) => n.toFixed(1)).join(" ");
+  return `M${at(from)} A${r} ${r} 0 0 1 ${at(from + sweep)}`;
+};
+const hubTeeth = [0, 60, 120, 180, 240, 300];
+const scaleTicks = Array.from({ length: 21 }, (_, index) => `M${432 + index * 8} 214 V${index % 5 === 0 ? 226 : 220}`).join(" ");
+// Each screw was driven home at its own angle.
+const screws = [
+  { at: "tl", turn: 12 },
+  { at: "tr", turn: -31 },
+  { at: "bl", turn: 48 },
+  { at: "br", turn: -8 },
+];
+const screwCross = "M-1.4 -9.5 H1.4 L2.1 -2.1 L9.5 -1.4 V1.4 L2.1 2.1 L1.4 9.5 H-1.4 L-2.1 2.1 L-9.5 1.4 V-1.4 L-2.1 -2.1 Z";
+
+const keepWhen = [
+  "which sources the agent reads changes the answer.",
+  "another AI session needs the same evidence and boundaries.",
+  "the task is specific enough to define and useful enough to repeat.",
+];
+const chatWhen = [
+  "you need one quick answer.",
+  "the evidence changes hour by hour.",
+  "the facts live in a database or a tracker that changes every day.",
+];
+// The shelf. Tape 01 is the liner in docs/examples: its counts are that folder's
+// (30 files in mixtape/sources, 27 of them with a curator note, a 39-line synthesis,
+// a 117-line LINER.md). Tapes
+// 02 to 04 are ideas nobody has built, and say so; tape 05 is the visitor's.
+const tapes = [
+  {
+    key: "example",
+    n: "01",
+    kind: "real",
+    color: "var(--spine-yellow)",
+    spine: example,
+    meta: "a real liner",
+    metaEnd: "Built 2 and 3 Oct 2026",
+    title: "Designing for AI uncertainty",
+    job: "“When an AI feature in my product can be wrong, I want to show how far to trust it and let people check its work, so they rely on it the right amount.”",
+  },
+  {
+    key: "app-review",
+    n: "02",
+    kind: "idea",
+    color: "var(--spine-pink)",
+    spine: "App review copy",
+    meta: "an idea, not built",
+    metaEnd: "For an app developer",
+    title: "App review copy",
+    job: "Write mental-health app copy grounded in App Store review rules.",
+    input: "Review rules, privacy guidance, rejected claims",
+    output: "Evidence-backed writing instructions",
+  },
+  {
+    key: "art-direction",
+    n: "03",
+    kind: "idea",
+    color: "var(--spine-blue)",
+    spine: "Art direction",
+    meta: "an idea, not built",
+    metaEnd: "For a product designer",
+    title: "Art direction",
+    job: "Turn visual references into a web art-direction brief.",
+    input: "Reference notes, layout patterns, web constraints",
+    output: "A direction with explicit design boundaries",
+  },
+  {
+    key: "api-migration",
+    n: "04",
+    kind: "idea",
+    color: "var(--spine-green)",
+    spine: "API migration",
+    meta: "an idea, not built",
+    metaEnd: "For an engineer",
+    title: "API migration",
+    job: "Plan an API migration using framework docs and failure reports.",
+    input: "Official guides, breaking changes, postmortems",
+    output: "A migration plan and review checklist",
+  },
+  {
+    key: "yours",
+    n: "05",
+    kind: "blank",
+    color: "var(--case-empty)",
+    spine: "your job",
+    meta: "blank",
+    metaEnd: "For you",
+    title: "Your job",
+    job: "A narrow job you hand to an agent more than once.",
+    input: "The sources your agent finds and you approve",
+    output: "Instructions the next session can follow",
+  },
+];
+const blankNote = "Nobody has built this one. If you do, the sources, the synthesis and the instructions are yours to approve.";
+
+// A flag such as --token stays whole when a command wraps: a line never ends on its first hyphen.
+const commandParts = (command: string) => command.split(/(--[\w-]+)/);
+
+const installLines = [
+  { command: "npx linersh", note: "one-shot: opens the navigator" },
+  { command: "npm install -g linersh", note: "persistent install (binary: liner)" },
+  { command: "liner agent-skill install claude --yes", note: "or codex: lets your agent find your liners" },
+  { command: "liner", note: "the navigator: a live view of your library" },
+];
+
+const trust = [
+  { title: "Inspectable files", body: "Read the sources, synthesis, and instructions in Markdown. Inspect the recipe and status in YAML." },
+  { title: "Your local tools", body: "The installed tool has no telemetry and makes no AI calls of its own. Research runs on your agent, within its account's limits or charges, and your AI provider processes what the agent reads under its own terms. The files are saved on your machine." },
+  { title: "Check before sharing", body: "liner share packs a liner into a .mixtape archive, which can include local source files and saved content. Review it before you send or publish it." },
+];
+
 ---
 
-<BaseLayout>
-  <SiteHeader className="site-header--hero absolute top-0 left-0 z-30" />
-  <main id="content" tabindex="-1">
-  {/* ===================================================================
-       HERO: Aether dark workspace, full-bleed.
-       =================================================================== */}
+<BaseLayout bodyClass="ground-black" preloadSans={false} themeColor="#000000">
+  <Fragment slot="head">
+    <link rel="preload" href="/fonts/permanent-marker-latin-v16.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </Fragment>
 
-      {/* Dark workspace */}
-      <div
-        data-home-section="hero"
-        class="hero-shell relative flex w-full flex-col overflow-hidden lg:flex-row"
-        style="background: var(--color-bg-workspace); min-height: 85vh;"
-      >
-        {/* ---- Container grid lines (hairlines at 8%, 40%, right-8%) ---- */}
-        <div class="pointer-events-none absolute inset-0 z-0 flex justify-between">
-          <div class="relative hidden h-full w-[1px] md:block" style="background: var(--color-line-soft); left: 8%;">
-            <div class="absolute top-0 h-[5px] w-[5px] -translate-x-[2px] border" style="background: var(--color-bg-workspace); border-color: var(--color-line-strong);"></div>
-            <div class="absolute bottom-0 h-[5px] w-[5px] -translate-x-[2px] border" style="background: var(--color-bg-workspace); border-color: var(--color-line-strong);"></div>
-          </div>
-          <div class="relative hidden h-full w-[1px] lg:block" style="background: var(--color-line-soft); left: 40%;"></div>
-          <div class="relative hidden h-full w-[1px] md:block" style="background: var(--color-line-soft); right: 8%;">
-            <div class="absolute top-0 h-[5px] w-[5px] -translate-x-[2px] border" style="background: var(--color-bg-workspace); border-color: var(--color-line-strong);"></div>
-            <div class="absolute bottom-0 h-[5px] w-[5px] -translate-x-[2px] border" style="background: var(--color-bg-workspace); border-color: var(--color-line-strong);"></div>
-          </div>
+  <div class="home">
+    <header class="home-header">
+      <a href="/" class="brand" aria-label="Liner home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <svg class="brand-logo" viewBox="0 0 765.1 345.64" aria-hidden="true">{logoPaths.map((d) => <path d={d} />)}</svg>
+      </a>
+      <nav class="home-nav" aria-label="Primary">
+        <a href="/docs/">Docs</a>
+        <a href="/changelog/" class="home-nav-wide">Changelog</a>
+        <a href={github}>GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="content" tabindex="-1">
+      {/* 001 · First screen */}
+      <section class="sec hero" data-home-section="first-screen" aria-labelledby="hero-title">
+        <p class="sec-n" aria-hidden="true">001</p>
+        <h1 id="hero-title" class="hero-title">Research that <br class="wide-only" />outlives the chat.</h1>
+        <div class="hero-intro">
+          <p>Liner is a command-line tool that keeps what your coding agent found as a folder on your machine: the sources, a summary of what they say, and instructions for the next agent. You ask in chat, your agent runs Liner, and you approve what goes in.</p>
+          <p class="hero-intro-for">For Claude Code and Codex. Agents with no shell connect over MCP.</p>
         </div>
+        <p class="hero-path">~/liner/projects/{example}/</p>
 
-        {/* ---- Horizontal header rail ---- */}
-
-
-        {/* =====================================================
-             LEFT COLUMN: editorial / typographic reveal
-             ===================================================== */}
-        <section
-          class="hero-copy relative z-20 flex min-w-0 flex-1 flex-col justify-between border-b px-6 pt-28 pb-16 md:px-12 lg:border-r lg:border-b-0 lg:px-20"
-          style="border-color: var(--color-line-medium);"
-        >
-          <div class="mb-16 lg:mb-auto">
-            {/* Eyebrow */}
-            <div class="eyebrow eyebrow--accent mb-6 flex items-center">
-              <span>Your research library</span>
-            </div>
-
-            {/* Masked-reveal headline */}
-            <h1 class="display hero-title">
-              <span class="block">Build reusable</span>
-              <span class="block"><span style="color: var(--color-text-dim);">AI </span><span style="color: var(--color-accent);">context.</span></span>
-            </h1>
-
-            <p class="mt-6 max-w-xl text-base leading-relaxed md:mt-8 md:text-lg" style="color: var(--color-text-secondary);">
-              Liner is a personal library of reusable research that any AI agent can find, use, and maintain. Your agent does the research and you approve what goes in. Then a live terminal view shows you everything your liners hold.
-            </p>
-          </div>
-
-          <div class="mt-8 flex w-full max-w-2xl items-start md:mt-12">
-            <div class="eyebrow flex items-center gap-4 border px-4 py-2" style="border-color: var(--color-line-medium); color: var(--color-text-dimmer);">
-              <span data-release-version={releaseVersion} style="color: var(--color-text-secondary);">V. {releaseVersion}</span>
-              <span class="h-3 w-[1px]" style="background: var(--color-line-strong);"></span>
-              <span class="flex items-center gap-1">
-                <span class="pulse-dot h-1.5 w-1.5 rounded-full" style="background: var(--color-accent);"></span>
-                Current version              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* =====================================================
-             RIGHT COLUMN: WebGL system panel + accent panel
-             ===================================================== */}
-        <section class="hero-product relative z-20 flex min-w-0 w-full flex-col lg:w-[40%]" style="min-height: 60vh;">
-          {/* Top: Simulation Matrix WebGL panel */}
-          <div
-            class="hero-product-visual group relative min-h-[40vh] flex-1 overflow-hidden border-b"
-            style="border-color: var(--color-line-medium); background: var(--color-bg-deep);"
-          >
-            <div
-              class="eyebrow absolute top-4 left-4 z-10 flex items-center gap-2 border px-2 py-1 backdrop-blur-sm"
-              style="border-color: var(--color-line-soft); background: rgb(15 15 15 / 0.8); color: var(--color-text-dim);"
-            >
-              <span>Research and instructions</span>
-            </div>
-            {/* Corner crop top-right */}
-            <div class="absolute top-0 right-0 h-4 w-4 border-b border-l" style="border-color: var(--color-line-strong);"></div>
-
-            <canvas
-              class="webgl-canvas absolute inset-0 block h-full w-full opacity-100"
-              data-seed="14.2"
-              aria-hidden="true"
-            ></canvas>
-            <button class="motion-toggle" type="button" aria-pressed="false">Pause animation</button>
-          </div>
-
-          {/* Bottom: Vivid Orange Accent Panel */}
-          <div
-            class="group relative flex flex-col overflow-hidden p-8 pb-16 lg:p-10 lg:pb-20"
-            style="background: var(--color-accent); color: var(--color-shell);"
-          >
-            {/* Mesh gradient + bloom overlay */}
-            <div
-              class="absolute inset-0 mix-blend-overlay blur-2xl transition-transform duration-[2s] group-hover:scale-125 group-hover:rotate-3"
-              style="background: linear-gradient(to bottom right, rgb(255 184 0 / 0.4), transparent, rgb(154 0 255 / 0.3));"
-            ></div>
-
-            {/* Geometric grid texture */}
-            <div
-              class="absolute inset-0 opacity-10"
-              style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 16px 16px;"
-            ></div>
-
-            <header class="relative z-10 flex justify-between text-[length:var(--type-label)] uppercase tracking-widest mono" style="color: #0a0a0a;">
-              <span>Start here</span>
-              <Icon name="cassette-tape" size={22} strokeWidth={1.7} aria-hidden="true" style="color: white;" />
-            </header>
-
-            <div class="relative z-10 mt-8">
-              <p class="mb-3 text-3xl font-light mix-blend-plus-lighter" style="color: white;">
-                Start your library<br />with one command.
-              </p>
-              <CommandSnippet command="npx linersh" tone="accent" accessibleLabel="Copy the install command" />
-              <p class="mono mt-3 text-[length:var(--type-label)] uppercase tracking-widest" style="color: #0a0a0a;">
-                Free · MIT licensed · macOS, Linux &amp; Windows x64
-              </p>
-              <a href="https://github.com/cmdux-sh/liner" class="mono mt-5 inline-flex items-center gap-1.5 text-xs" style="color: #0a0a0a; border-bottom: 1px solid rgb(10 10 10 / 0.45); padding-bottom: 2px;">
-                View on GitHub
-                <Icon name="arrow-up-right" size={12} strokeWidth={2} aria-hidden="true" />
-              </a>
-            </div>
-
-            {/* Ornamental mark */}
-            <div class="absolute bottom-14 right-6 mono text-[length:var(--type-label)] tracking-widest mix-blend-plus-lighter" style="color: rgb(255 255 255 / 0.45);">
-              /// v{releaseVersion}
-            </div>
-          </div>
-        </section>
-
-        {/* =====================================================
-             BOTTOM: Infinite marquee
-             ===================================================== */}
-        <div
-          aria-hidden="true" class="hero-marquee absolute bottom-0 left-0 z-30 flex h-8 w-full items-center overflow-hidden border-t"
-          style="border-color: var(--color-line-medium); background: var(--color-bg-void);"
-        >
-          <div class="marquee-track mono pl-12 text-[length:var(--type-label)] uppercase tracking-widest" style="color: var(--color-text-dim);">
-            <span class="flex items-center gap-2">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
-              Sources selected /// task defined
-            </span>
-            <span class="flex items-center gap-2">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
-              Research compiled /// Markdown ready
-            </span>
-            <span class="flex items-center gap-2">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-              Local tool /// no telemetry
-            </span>
-            <span class="flex items-center gap-2" style="color: var(--color-accent);">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              Research and instructions /// MIXTAPE.md · LINER.md · SKILL.md
-            </span>
-
-            {/* duplicate for continuous loop */}
-            <span class="flex items-center gap-2">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
-              Sources selected /// task defined
-            </span>
-            <span class="flex items-center gap-2">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
-              Research compiled /// Markdown ready
-            </span>
-            <span class="flex items-center gap-2">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-              Local tool /// no telemetry
-            </span>
-            <span class="flex items-center gap-2" style="color: var(--color-accent);">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              Research and instructions /// MIXTAPE.md · LINER.md · SKILL.md
-            </span>
-          </div>
-        </div>
-      </div>
-
-  {/* ===================================================================
-       WebGL shader: brutalist column-of-blocks ambient animation.
-       Lifted from the Aether reference with original colors intact.
-       =================================================================== */}
-  <script is:inline>
-    (function () {
-      const vertexShaderSource = `
-        attribute vec2 position;
-        void main() {
-          gl_Position = vec4(position, 0.0, 1.0);
-        }
-      `;
-
-      const fragmentShaderSource = `
-        precision mediump float;
-        uniform vec2 u_resolution;
-        uniform float u_time;
-        uniform float u_seed;
-
-        vec3 cDark = vec3(0.04, 0.04, 0.04);
-        vec3 cMid = vec3(0.08, 0.08, 0.08);
-        vec3 cAccent1 = vec3(0.60, 0.60, 0.62);  /* light grey */
-        vec3 cAccent2 = vec3(0.68, 0.68, 0.70);  /* light grey (most common) */
-        vec3 cAccent3 = vec3(0.82, 0.82, 0.84);  /* lightest grey (rarest) */
-        vec3 cAccent4 = vec3(0.72, 0.72, 0.74);  /* light grey (rare) */
-        vec3 cLine = vec3(0.15, 0.15, 0.15);
-
-        float random(vec2 st) {
-          return fract(sin(dot(st.xy, vec2(12.9898, 78.233))) * 43758.5453123);
-        }
-
-        void main() {
-          vec2 uv = gl_FragCoord.xy / u_resolution.xy;
-          float cols = 18.0;
-          float nX = uv.x + sin(uv.x * 2.0) * 0.01;
-          float cIdx = floor(nX * cols);
-
-          float animSpeed = random(vec2(cIdx, u_seed)) * 0.04 + 0.018; /* min speed: every column always drifts */
-          float direction = random(vec2(cIdx, u_seed + 1.0)) > 0.5 ? 1.0 : -1.0;
-          float animY = uv.y + (u_time * animSpeed * direction);
-
-          float rows = floor(random(vec2(cIdx, 2.0)) * 6.0) + 2.0;
-          float rIdx = floor(animY * rows);
-
-          float rnd = random(vec2(cIdx + u_seed, rIdx));
-          /* Isolation gate: a cell only takes an accent if its vertical
-             neighbors stay outside the accent range. Prevents colored runs. */
-          float rndUp = random(vec2(cIdx + u_seed, rIdx - 1.0));
-          float rndDn = random(vec2(cIdx + u_seed, rIdx + 1.0));
-          bool isolated = rndUp < 0.90 && rndDn < 0.90;
-          vec3 color = cDark;
-
-          if (isolated && rnd > 0.99) color = cAccent3;        /* lightest, rarest */
-          else if (isolated && rnd > 0.97) color = cAccent4;   /* light grey, rare */
-          else if (isolated && rnd > 0.94) color = cAccent1;   /* light grey */
-          else if (isolated && rnd > 0.90) color = cAccent2;   /* light grey, common */
-          else if (rnd > 0.6) color = cMid;
-
-          if (random(vec2(cIdx, 3.0)) > 0.93) {
-            float solidRnd = random(vec2(cIdx, 4.0));
-            if (solidRnd > 0.85) color = cAccent2;
-            else color = cMid;
-          }
-
-          float withinCol = fract(nX * cols);
-          if (withinCol > 0.92) color = cLine;
-
-          gl_FragColor = vec4(color, 1.0);
-        }
-      `;
-
-      function createShader(gl, type, source) {
-        const s = gl.createShader(type);
-        gl.shaderSource(s, source);
-        gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-          console.error(gl.getShaderInfoLog(s));
-          gl.deleteShader(s);
-          return null;
-        }
-        return s;
-      }
-
-      const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-      const motionButton = document.querySelector(".motion-toggle");
-      let paused = false;
-      function syncMotion() {
-        const reduced = motionPreference.matches;
-        document.documentElement.dataset.motion = paused || reduced ? "paused" : "running";
-        motionButton.disabled = reduced;
-        motionButton.textContent = reduced ? "Reduced motion" : paused ? "Resume animation" : "Pause animation";
-        motionButton.setAttribute("aria-pressed", String(paused || reduced));
-        document.dispatchEvent(new Event("site-motion-change"));
-      }
-      motionButton.addEventListener("click", () => { paused = !paused; syncMotion(); });
-      motionPreference.addEventListener("change", syncMotion);
-      syncMotion();
-
-      function initWebGL(canvas) {
-        const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
-        if (!gl) return;
-
-        const vs = createShader(gl, gl.VERTEX_SHADER, vertexShaderSource);
-        const fs = createShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource);
-
-        if (!vs || !fs) return;
-        const program = gl.createProgram();
-        gl.attachShader(program, vs);
-        gl.attachShader(program, fs);
-        gl.linkProgram(program);
-
-        const posLoc = gl.getAttribLocation(program, "position");
-        const buf = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-        gl.bufferData(
-          gl.ARRAY_BUFFER,
-          new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-          gl.STATIC_DRAW
-        );
-
-        const uRes = gl.getUniformLocation(program, "u_resolution");
-        const uTime = gl.getUniformLocation(program, "u_time");
-        const uSeed = gl.getUniformLocation(program, "u_seed");
-        const seed = parseFloat(canvas.getAttribute("data-seed") || "1.0");
-
-        function resize() {
-          const rect = canvas.getBoundingClientRect();
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          const w = Math.max(1, Math.round(rect.width * dpr));
-          const h = Math.max(1, Math.round(rect.height * dpr));
-          if (canvas.width !== w || canvas.height !== h) {
-            canvas.width = w;
-            canvas.height = h;
-          }
-        }
-
-        function draw(time) {
-          gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
-          gl.useProgram(program);
-          gl.enableVertexAttribArray(posLoc);
-          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-          gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
-          gl.uniform2f(uRes, gl.canvas.width, gl.canvas.height);
-          gl.uniform1f(uTime, time);
-          gl.uniform1f(uSeed, seed);
-          gl.drawArrays(gl.TRIANGLES, 0, 6);
-        }
-
-        let frame = 0;
-        let visible = true;
-        let lastTime = 0;
-        let elapsed = 0;
-        function shouldAnimate() {
-          return visible && !document.hidden && !paused && !motionPreference.matches;
-        }
-        function render(time) {
-          frame = 0;
-          if (!shouldAnimate()) return;
-          if (time - lastTime >= 1000 / 30) {
-            elapsed += lastTime ? Math.min(time - lastTime, 100) : 0;
-            lastTime = time;
-            draw(elapsed * 0.0005);
-          }
-          frame = requestAnimationFrame(render);
-        }
-        function sync() {
-          cancelAnimationFrame(frame);
-          frame = 0;
-          lastTime = 0;
-          if (shouldAnimate()) frame = requestAnimationFrame(render);
-          else draw(elapsed * 0.0005);
-        }
-        new ResizeObserver(() => { resize(); draw(elapsed * 0.0005); }).observe(canvas.parentElement || canvas);
-        new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(canvas);
-        document.addEventListener("visibilitychange", sync);
-        document.addEventListener("site-motion-change", sync);
-        resize();
-        draw(0);
-        sync();
-      }
-
-      document.querySelectorAll(".webgl-canvas").forEach(initWebGL);
-    })();
-  </script>
-
-
-  {/* Project proof */}
-  <section data-home-section="project-proof" class="relative border-t px-6 py-20 md:px-12 md:py-28 lg:px-20" style="background: var(--color-bg-workspace); border-color: var(--color-line-medium);">
-    <div class="mx-auto max-w-7xl">
-      <div class="mb-12 max-w-3xl">
-        <p class="eyebrow eyebrow--accent mb-4">From task to files</p>
-        <h2 class="h1" style="font-size: var(--type-heading);">Keep the research behind the answer.</h2>
-        <p class="mono mt-4 text-sm leading-relaxed" style="color: var(--color-text-muted);">A saved folder keeps your selected sources, research summary, and AI instructions together. Open it in a new AI session to work from the same evidence and boundaries. Liner calls this folder a Project.</p>
-      </div>
-      <div class="grid gap-px lg:grid-cols-[0.9fr_1.1fr]" style="background: var(--color-line-medium);">
-        <div class="relative p-8 md:p-10" style="background: var(--color-bg-workspace);">
-          <p class="eyebrow mb-4" style="color: var(--color-text-dim);">Example task</p>
-          <p class="text-xl leading-snug md:text-2xl" style="font-weight: 400; color: var(--color-text-primary);">“Help my AI write copy for a mental-health app using the App Store review rules.”</p>
-          <div class="mt-8 space-y-5">
-            {[
-              { n: "01", title: "Clarify the job", body: "Name the situation, desired output, and claims the AI should avoid." },
-              { n: "02", title: "Choose the evidence", body: "Add review rules, privacy guidance, claim examples, and rejection notes. Review the proposed sources before saving them." },
-              { n: "03", title: "Approve the synthesis", body: "Read the summary of the accepted evidence. Edit it if needed, then approve it before the research is compiled." },
-            ].map((item) => (
-              <div class="grid gap-2 border-t pt-5 first:border-t-0 first:pt-0 md:grid-cols-[4rem_1fr]" style="border-color: var(--color-line-medium);">
-                <p class="mono text-xs" style="color: var(--color-accent);">{item.n}</p>
-                <div><h3 class="text-lg leading-snug" style="font-weight: 400; color: var(--color-text-primary);">{item.title}</h3><p class="mt-1 text-sm leading-relaxed" style="color: var(--color-text-muted);">{item.body}</p></div>
+        <ol class="promises">
+          {promises.map((promise) => (
+            <li class="promise">
+              <span class="promise-n" aria-hidden="true">{promise.n}</span>
+              <div class="promise-body">
+                <h2 class="promise-title">{promise.title}</h2>
+                <p class="promise-command"><span class="prompt" aria-hidden="true">$ </span><code>{promise.command.map((part, index) => <span class="command-part">{index > 0 ? " " : ""}{part}</span>)}</code></p>
               </div>
+            </li>
+          ))}
+        </ol>
+
+        <div class="hero-install">
+          <div class="install-pill">
+            <code class="install-command"><span class="prompt" aria-hidden="true">$ </span><span class="install-text">npx linersh<svg class="install-underline" viewBox="0 0 112 9" aria-hidden="true"><path d="M1.5 6.2C14 4.6 27 3.4 41 3.1C58 2.7 74 3.3 88 4.1C96 4.6 104 5.3 110.5 6.4" /></svg></span></code>
+            <button type="button" class="install-copy" data-copy-button data-command="npx linersh" aria-label="Copy command: npx linersh">
+              <span data-copy-icon><svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>Copy</span>
+              <span data-copy-done>Copied</span>
+            </button>
+            <span class="copy-status" role="status"></span>
+          </div>
+          <div class="install-notes">
+            <p class="install-opens">Opens the navigator, a view of your library.</p>
+            <p class="install-meta"><span>Free · MIT</span><span class="install-meta-sep" aria-hidden="true"> · </span><span>macOS, Linux, Windows x64</span></p>
+          </div>
+        </div>
+
+        <div class="term hero-term" role="img" aria-label={`The Liner navigator open on the ${example} liner: a 39-line synthesis, 30 sources in seven groups, an empty inbox and three health notes.`}>
+          <div class="term-head"><span>library &gt; <b>{example}</b></span><span class="term-live"><i>*</i> live</span></div>
+          <p class="term-job">When an AI feature in my product can be wrong, I want to show how far to trust it and let people check its work, so they rely on it the right amount.</p>
+          <p class="term-row term-row--selected"><span class="term-key">SYNTHESIS</span><span>2 sections, 39 lines, 0 citations</span></p>
+          <div class="term-groups">
+            {sourceGroups.map((group, index) => (
+              <p class="term-row"><span class="term-key">{index === 0 ? "SOURCES 30" : ""}</span><span class="term-group">{group.name}</span><span class="term-bar">{"=".repeat(Math.max(1, Math.floor((group.count * 12) / largestGroup)))}</span><span>{group.count}</span></p>
             ))}
           </div>
+          <p class="term-row term-row--gap"><span class="term-key">INBOX 0</span><span class="term-muted">empty</span></p>
+          <p class="term-row term-row--gap"><span class="term-key">HEALTH</span><span class="term-soft">Sources not checked online yet<br />Not tested yet<br />Cites nothing</span></p>
+          <p class="term-foot"><span><b>enter</b> read</span><span><b>↑↓</b> move</span><span><b>y</b> prompt for your agent</span><span><b>o</b> open</span><span><b>esc</b> library</span></p>
         </div>
-        <div class="relative p-8 md:p-10" style="background: var(--color-bg-deep);">
-          <div class="absolute top-0 right-0 h-3 w-3 border-b border-l" style="border-color: var(--color-accent);"></div>
-          <div class="mb-6 flex items-center justify-between gap-4"><p class="eyebrow" style="color: var(--color-accent);">app-review-health-claims/</p><span class="mono text-[length:var(--type-label)] uppercase tracking-widest" style="color: var(--color-text-dimmer);">Local files</span></div>
-          <pre tabindex="0" class="mono overflow-x-auto text-xs leading-relaxed" style="color: var(--color-text-bright);">liner.yaml
-LINER.md
-SKILL.md
-mixtape/
-  tape.yaml
-  synthesis.md
-  MIXTAPE.md
-  sources/
-    01-apple-review-guidelines.md
-    02-rejection-postmortems.md
-    03-medical-claims-boundary.md</pre>
+      </section>
+
+      {/* 002 · Inside a liner */}
+      <section class="sec inside" data-home-section="inside-a-liner" aria-labelledby="inside-title">
+        <p class="sec-n" aria-hidden="true">002</p>
+        <div class="sec-head">
+          <div class="sec-head-main">
+            <h2 id="inside-title" class="sec-title">Inside a liner.</h2>
+            <p class="sec-lede">One folder for one narrow job. An agent reads two short files first, SKILL.md and then LINER.md, and opens the research only when an answer needs it.</p>
+          </div>
+          <div class="side-note">
+            <h3 class="side-title">It's all files.</h3>
+            <p>Liner saves everything on your machine, in folders you can read. Markdown for people and agents, YAML for Liner.</p>
+          </div>
+        </div>
+
+        <table class="tree" role="table" data-tree data-folded>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">Path</th>
+              <th role="columnheader" scope="col">Agent reads</th>
+              <th role="columnheader" scope="col" class="tree-holds-head">What it holds</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            {tree.map((row) => (
+              <tr role="row" class:list={["tree-row", `tree-row--d${row.depth}`, { "tree-row--minor": row.minor }]}>
+                <th role="rowheader" scope="row" class="tree-path">
+                  {row.depth === 2 && <span class="tree-glyph" aria-hidden="true">{"   "}</span>}
+                  {row.depth > 0 && <span class="tree-glyph" aria-hidden="true">{row.last ? "└─ " : "├─ "}</span>}
+                  <span class="tree-name">{row.path}</span>
+                  {row.range && <span class="tree-range">{row.range}</span>}
+                </th>
+                <td role="cell" class="tree-reads">{row.reads}</td>
+                <td role="cell" class="tree-holds">{row.holds}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="tree-more" data-tree-more>
+          <span class="tree-more-count">+{minorPaths.length} more</span>
+          <button type="button" class="tree-more-button" aria-expanded="false" data-tree-toggle>Show all <span aria-hidden="true">↓</span></button>
+          <span class="tree-more-list">{minorPaths.join(", ")}</span>
+        </p>
+      </section>
+
+      {/* 003 · A shelf of liners */}
+      <section class="sec shelf-sec" data-home-section="shelf" aria-labelledby="shelf-title">
+        <p class="sec-n" aria-hidden="true">003</p>
+        <div class="shelf-head">
+          <h2 id="shelf-title" class="sec-title">A shelf of liners.</h2>
+          <p class="sec-lede">Each tape is one liner: one job, the sources it rests on, and the instructions an agent reads. The first is real and sits in Liner's repository. Three are ideas nobody has built. The last is blank, for a job like yours.</p>
+        </div>
+
+        <div class="shelf-body">
+          <div class="shelf-col">
+            <div class="shelf" id="use-cases" data-shelf>
+              <div class="shelf-tabs" role="tablist" aria-label="Five tapes">
+                {tapes.map((tape, index) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    class:list={["spine", `spine--${tape.kind}`]}
+                    id={`tape-${tape.key}`}
+                    aria-controls={`card-${tape.key}`}
+                    aria-selected={index === 0 ? "true" : "false"}
+                    tabindex={index === 0 ? 0 : -1}
+                    style={`--spine: ${tape.color}`}
+                    data-tape={index}
+                  >
+                    <span class="spine-n">{tape.n}</span>
+                    <span class="spine-label"><span class="spine-title">{tape.spine}</span></span>
+                  </button>
+                ))}
+              </div>
+              <div class="card-stack">
+                {tapes.map((tape, index) => (
+                  <div class:list={["card", `card--${tape.kind}`]} id={`card-${tape.key}`} data-card={index} data-active={index === 0 ? "" : undefined}>
+                    <p class="card-meta"><span>Tape {tape.n} · {tape.meta}</span><span class="card-meta-end">{tape.metaEnd}</span></p>
+                    <h3 class="card-title"><span>{tape.title}</span></h3>
+                    <p class="card-job">{tape.job}</p>
+                    {tape.kind === "real" ? (
+                      <>
+                        <dl class="card-rows">
+                          <div class="card-row">
+                            <dt>Sources</dt>
+                            <dd>30 saved<span class="card-wide">, 27 with a curator note</span><span class="card-sections">{namedGroups.map((group, at) => <>{at > 0 ? " · " : ""}<span class="flag">{group.name}</span></>)}</span></dd>
+                          </div>
+                          <div class="card-row">
+                            <dt>Synthesis</dt>
+                            <dd>39 lines, approved</dd>
+                          </div>
+                          <div class="card-row">
+                            <dt>One rule</dt>
+                            <dd><q>Make uncertainty change the interaction.<span class="card-wide"> Pair every uncertainty cue with an action such as inspecting evidence, comparing alternatives, narrowing the task, requesting missing information, saving as a draft, or escalating.</span></q></dd>
+                          </div>
+                          <div class="card-row">
+                            <dt>Instructions</dt>
+                            <dd>SKILL.md, LINER.md<span class="card-wide"> (117 lines)</span></dd>
+                          </div>
+                        </dl>
+                        <p class="card-open"><a class="card-link" href={`${github}/tree/main/docs/examples/${example}`}>Open it on GitHub <span aria-hidden="true">↗</span></a><span class="card-path">docs/examples/{example}/</span></p>
+                      </>
+                    ) : (
+                      <>
+                        <p class="card-note">{tape.kind === "blank" ? "Tell your agent the task and the output you need. It does the research, and you approve what goes in." : blankNote}</p>
+                        <dl class="card-rows">
+                          <div class="card-row">
+                            <dt>Goes in</dt>
+                            <dd>{tape.input}</dd>
+                          </div>
+                          <div class="card-row">
+                            <dt>Comes out</dt>
+                            <dd>{tape.output}</dd>
+                          </div>
+                          <div class="card-row card-row--command">
+                            <dt>Start it</dt>
+                            <dd><span class="prompt" aria-hidden="true">$ </span><code>liner research start {tape.kind === "blank" ? <span class="card-placeholder">"&lt;job&gt;"</span> : `"${tape.job}"`}</code></dd>
+                          </div>
+                        </dl>
+                      </>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <p class="shelf-hint">Pick a tape. <b>← →</b> moves along the shelf, <b>enter</b> opens it.</p>
+          </div>
+
+          <div class="fit">
+            <div class="fit-list">
+              <h3 class="side-title">Keep a liner when</h3>
+              <ol>{keepWhen.map((line, index) => <li><span class="fit-n" aria-hidden="true">0{index + 1}</span><span>{line}</span></li>)}</ol>
+            </div>
+            <div class="fit-list fit-list--soft">
+              <h3 class="side-title">A chat is enough when</h3>
+              <ol>{chatWhen.map((line, index) => <li><span class="fit-n" aria-hidden="true">0{index + 1}</span><span>{line}</span></li>)}</ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 004 · Build a liner. Improve it with use: the tall cassette, both sides */}
+      <section class="sec cassette-sec" data-home-section="build-and-improve" aria-labelledby="build-title">
+        <div class="cassette">
+          <svg class="cassette-defs" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="cs-well-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0.5" stop-color="#FF8E62" stop-opacity="0" /><stop offset="1" stop-color="#FF8E62" stop-opacity="0.7" /></linearGradient>
+              <linearGradient id="cs-well-shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#561300" stop-opacity="0.8" /><stop offset="0.55" stop-color="#561300" stop-opacity="0" /></linearGradient>
+              <radialGradient id="cs-steel" cx="0.38" cy="0.34" r="0.72"><stop offset="0" stop-color="#D9D8D3" /><stop offset="0.5" stop-color="#9C9B96" /><stop offset="1" stop-color="#55544F" /></radialGradient>
+              <filter id="cs-blur-fine" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="1" /></filter>
+              <filter id="cs-blur-wide" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="2.2" /></filter>
+            </defs>
+          </svg>
+          <span class="cassette-edge" aria-hidden="true"></span>
+          <span class="cassette-tab cassette-tab--left" aria-hidden="true"></span>
+          <span class="cassette-tab cassette-tab--right" aria-hidden="true"></span>
+          <div class="cassette-label">
+            <p class="cassette-top" aria-hidden="true"><span class="cassette-sides"><span class="cassette-side">A</span><span class="cassette-side">B</span></span><span>004</span></p>
+            <div class="cassette-head">
+              <h2 id="build-title" class="sec-title">Build a liner. <br />Improve it with use.</h2>
+              <div class="cassette-aside">
+                <p>You ask in chat. Your agent runs these commands. During the first build it stops three times for your approval: the synthesis, the source list, and the instructions.</p>
+                <p class="cassette-aside-soft">Your agent finds and reads the sources. Liner checks each step before the next and makes no AI calls of its own.</p>
+              </div>
+            </div>
+
+            <div class="side">
+              <div class="side-strip">
+                <h3 class="side-heading"><span class="side-name">Side A</span> <span class="side-sub">the first build</span></h3>
+                <p class="side-end">four steps, in order</p>
+              </div>
+              <ol class="tracks tracks--a">
+                {steps.map((step) => (
+                  <li class="track">
+                    <h4 class="track-title"><span class="track-n" aria-hidden="true">{step.n}</span>{step.title}</h4>
+                    <p class="track-body">{step.body}</p>
+                    <p class="track-command"><span class="prompt" aria-hidden="true">$ </span><code>{commandParts(step.command).map((part) => (part.startsWith("--") ? <span class="flag">{part}</span> : part))}</code></p>
+                    <dl class="track-rows">
+                      <div class="track-row">
+                        <dt>Writes</dt>
+                        <dd>{step.writes}</dd>
+                      </div>
+                      <div class="track-row">
+                        <dt>{step.youLabel}</dt>
+                        <dd>{step.you}</dd>
+                      </div>
+                    </dl>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div class="cassette-windowband" aria-hidden="true">
+              <svg class="cassette-reels" viewBox="188 190 628 194" width="845" height="261" focusable="false" data-cassette-reels>
+                <defs>
+                  <linearGradient id="cw-frame" gradientUnits="userSpaceOnUse" x1="190" y1="192" x2="814" y2="380"><stop offset="0" stop-color="#FF5512" /><stop offset="1" stop-color="#DC3800" /></linearGradient>
+                  <filter id="cw-soft" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="2.5" /></filter>
+                  <filter id="cw-sheen" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="6" /></filter>
+                  <clipPath id="cw-glass"><rect x="202" y="204" width="600" height="164" rx="7" /></clipPath>
+                  <radialGradient id="cw-pack-full" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="168"><stop offset="0.35" stop-color="#2C1810" /><stop offset="0.97" stop-color="#1E100A" /><stop offset="1" stop-color="#4A2E20" /></radialGradient>
+                  <radialGradient id="cw-pack-thin" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="104"><stop offset="0.55" stop-color="#2C1810" /><stop offset="0.96" stop-color="#1E100A" /><stop offset="1" stop-color="#4A2E20" /></radialGradient>
+                  <clipPath id="cw-clip-full"><circle r="168" /></clipPath>
+                  <clipPath id="cw-clip-thin"><circle r="104" /></clipPath>
+                  <linearGradient id="cw-hub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F3EC" /><stop offset="1" stop-color="#D3CCBF" /></linearGradient>
+                  <linearGradient id="cw-hole" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#A39C90" stop-opacity="0" /><stop offset="1" stop-color="#A39C90" /></linearGradient>
+                  <linearGradient id="cw-glare" gradientUnits="userSpaceOnUse" x1="200" y1="200" x2="800" y2="370"><stop offset="0.04" stop-color="#FFFFFF" stop-opacity="0" /><stop offset="0.16" stop-color="#FFFFFF" stop-opacity="0.09" /><stop offset="0.27" stop-color="#FFFFFF" stop-opacity="0.015" /><stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0" /><stop offset="0.66" stop-color="#FFFFFF" stop-opacity="0.045" /><stop offset="0.71" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient>
+                  <mask id="cw-cutouts"><rect x="190" y="190" width="630" height="190" fill="#fff" /><circle cx="290" cy="286" r="34" fill="#000" /><circle cx="714" cy="286" r="34" fill="#000" /></mask>
+                </defs>
+                {/* The frame moulded into the shell, and the recess the clear plastic sits in. */}
+                <rect x="190" y="192" width="624" height="188" rx="15" fill="url(#cw-frame)" />
+                <path d="M190 372 V207 A15 15 0 0 1 205 192 H812" filter="url(#cw-soft)" fill="none" stroke="#3A100080" stroke-width="4" />
+                <path d="M814 207 V365 A15 15 0 0 1 799 380 H205" fill="none" stroke="#FFFFFF4D" />
+                <rect x="200" y="202" width="604" height="168" rx="9" fill="#781C00" />
+                <g clip-path="url(#cw-glass)">
+                  <rect x="200" y="200" width="610" height="170" fill="#0F0B09" />
+                  <rect x="200" y="200" width="610" height="170" fill="#3A373359" />
+                  {reels.map((reel) => (
+                    <g transform={`translate(${reel.x} 286)`} style={`--reel-period: ${reel.period}`}>
+                      {/* What turns: the pack with its marks, and the hub. Each turning group is a
+                          whole circle round the hub, so its box's centre is the hub's centre. */}
+                      <g class="cassette-turn">
+                        <circle r={reel.r} fill={`url(#${reel.fill})`} />
+                        {reel.rings.map(([ring, stroke]) => <circle r={ring} fill="none" stroke={stroke} stroke-width="0.8" />)}
+                        {reel.marks.map((mark) => <path d={packArc(mark)} fill="none" stroke="#8A65502E" stroke-width="2.4" />)}
+                      </g>
+                      {/* What stays: the lamp's sheen across the pack. */}
+                      <g clip-path={`url(#${reel.clip})`}>
+                        <path d="M0 0 L-188.6 -113.3 L-113.3 -188.6 Z" filter="url(#cw-sheen)" fill="#E8C4A64D" />
+                        <path d="M0 0 L188.6 113.3 L113.3 188.6 Z" filter="url(#cw-sheen)" fill="#E8C4A629" />
+                      </g>
+                      <g class="cassette-turn">
+                        <g transform={`rotate(${reel.turn})`}>
+                          <circle r="54" fill="url(#cw-hub)" />
+                          <circle r="54" fill="none" stroke="#140B07" stroke-width="1.2" />
+                          <circle r="40" fill="none" stroke="#C4BCAE" />
+                          <path d="M-41.4 -15 L-50.8 -18.5 A54 54 0 0 1 -36.1 -40.1 L-29.4 -32.7 A44 44 0 0 0 -41.4 -15 Z" fill="#E4DED2" stroke="#ADA597" stroke-width="0.7" />
+                          <circle r="25" fill="#0B0908" />
+                          {hubTeeth.map((turn) => <rect x="-3.5" y="-25.5" width="7" height="7" transform={`rotate(${turn})`} fill="#E8E3D8" stroke="#B7AFA1" stroke-width="0.4" />)}
+                        </g>
+                      </g>
+                      <circle r="24" fill="none" stroke="url(#cw-hole)" stroke-width="2" />
+                    </g>
+                  ))}
+                  {/* The clear plastic: a faint film and one reflection, cut away over the hubs. */}
+                  <g mask="url(#cw-cutouts)">
+                    <rect x="200" y="200" width="610" height="170" fill="#FFFFFF08" />
+                    <rect x="200" y="200" width="610" height="170" fill="url(#cw-glare)" />
+                  </g>
+                  <path d={scaleTicks} fill="none" stroke="#FFFFFF99" stroke-width="1.2" />
+                  <circle cx="290" cy="286" r="34" fill="none" stroke="#FFFFFF29" stroke-width="0.9" />
+                  <path d="M314 310 A34 34 0 0 1 301.6 318" fill="none" stroke="#FFFFFF66" stroke-width="1.3" />
+                  <circle cx="714" cy="286" r="34" fill="none" stroke="#FFFFFF29" stroke-width="0.9" />
+                  <path d="M738 310 A34 34 0 0 1 725.6 318" fill="none" stroke="#FFFFFF66" stroke-width="1.3" />
+                  <path d="M202 366 V211 A7 7 0 0 1 209 204 H802" filter="url(#cw-soft)" fill="none" stroke="#000000BF" stroke-width="5" />
+                </g>
+                <path d="M802 211 V361 A7 7 0 0 1 795 368 H209" fill="none" stroke="#FFA78452" />
+              </svg>
+            </div>
+
+            <div class="side">
+              <div class="side-strip">
+                <h3 class="side-heading"><span class="side-name">Side B</span> <span class="side-sub">after the first build</span></h3>
+                <p class="side-end">the navigator shows what needs you</p>
+              </div>
+              <ol class="tracks tracks--b">
+                {sideB.map((track) => (
+                  <li class="track">
+                    <h4 class="track-title"><span class="track-n" aria-hidden="true">{track.n}</span>{track.title}</h4>
+                    <p class="track-command"><code>{track.command.map((line, index) => <span class="track-line">{index === 0 && <span class="prompt" aria-hidden="true">$ </span>}{commandParts(line).map((part) => (part.startsWith("--") ? <span class="flag">{part}</span> : part))}{index < track.command.length - 1 ? "\n" : ""}</span>)}</code></p>
+                    <p class="track-body">{track.body.map((part) => (typeof part === "string" ? part : <code>{part.code}</code>))}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+          <div class="cassette-base" aria-hidden="true">
+            {/* The raised block along the bottom edge: the tape shows in its three openings,
+                with the felt pad on its spring in the middle one. */}
+            <svg class="cassette-block cassette-block--full" viewBox="212 476 580 162" width="786" height="220" focusable="false">
+              <defs>
+                <filter id="cb-grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="21" /><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.8 0 0 0 0 0.66 0.5 0 0 0 -0.24" /><feComposite in2="SourceAlpha" operator="in" /></filter>
+                <filter id="cb-felt" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="2" /><feColorMatrix type="matrix" values="0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.22 0.9 0 0 0 -0.35" /><feComposite in2="SourceAlpha" operator="in" /></filter>
+                <filter id="cb-soft" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="2.5" /></filter>
+                <linearGradient id="cb-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5E1E" /><stop offset="1" stop-color="#E84000" /></linearGradient>
+                <linearGradient id="cb-tape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A3826" /><stop offset="0.25" stop-color="#3A2216" /><stop offset="1" stop-color="#24140C" /></linearGradient>
+                <linearGradient id="cb-spring" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9A36E" /><stop offset="1" stop-color="#8C4A22" /></linearGradient>
+              </defs>
+              <path d="M226 642 L266 492 H746 L786 642 Z" filter="url(#cb-soft)" fill="#56130073" />
+              <path d="M222 638 L262 488 H742 L782 638 Z" fill="url(#cb-face)" />
+              <path d="M222 638 L262 488 H742 L782 638 Z" filter="url(#cb-grain)" fill="#000000" />
+              <path d="M262 488 H742" fill="none" stroke="#FF9C74" stroke-width="1.6" />
+              <path d="M222 638 L262 488" fill="none" stroke="#FF8656" stroke-width="1.4" />
+              <path d="M742 488 L782 638" fill="none" stroke="#9A2400" stroke-width="2.2" />
+              <path d="M286 638 V608 H352 V638 Z M440 638 V598 H564 V638 Z M652 638 V608 H718 V638 Z" fill="#0E0806" />
+              <rect x="286" y="616" width="66" height="22" fill="url(#cb-tape)" />
+              <rect x="440" y="616" width="124" height="22" fill="url(#cb-tape)" />
+              <rect x="652" y="616" width="66" height="22" fill="url(#cb-tape)" />
+              <path d="M286 616.5 H352 M440 616.5 H564 M652 616.5 H718" fill="none" stroke="#8A6248" stroke-width="0.8" />
+              <rect x="458" y="600" width="88" height="5" fill="url(#cb-spring)" />
+              <rect x="484" y="603" width="36" height="14" fill="#D8CCB0" />
+              <rect x="484" y="603" width="36" height="14" filter="url(#cb-felt)" fill="#000000" />
+              <path d="M286 608 H352 M440 598 H564 M652 608 H718" fill="none" stroke="#3A0E0099" stroke-width="1.6" />
+              <circle cx="340" cy="578" r="17" fill="#060302" />
+              <circle cx="340" cy="578" r="16" fill="none" stroke="url(#cs-well-rim)" stroke-width="1.6" />
+              <circle cx="664" cy="578" r="17" fill="#060302" />
+              <circle cx="664" cy="578" r="16" fill="none" stroke="url(#cs-well-rim)" stroke-width="1.6" />
+              <rect x="414" y="548" width="24" height="34" fill="#0E0806" />
+              <path d="M438 548 V582 H414" fill="none" stroke="#FF8E6299" stroke-width="1.2" />
+              <rect x="566" y="548" width="24" height="34" fill="#0E0806" />
+              <path d="M590 548 V582 H566" fill="none" stroke="#FF8E6299" stroke-width="1.2" />
+              <g transform="translate(502 522)">
+                <circle r="30" fill="#C43000" />
+                <circle r="29.3" fill="none" stroke="url(#cs-well-rim)" stroke-width="1.4" />
+                <circle cx="2.5" cy="3.5" r="20" filter="url(#cs-blur-wide)" fill="#2A0A0080" />
+                <circle r="19.5" fill="url(#cs-steel)" />
+                <circle r="19.5" fill="none" stroke="#2E2D2B" stroke-width="0.7" />
+                <path d={screwCross} transform="rotate(-22)" fill="#1C1B19" />
+                <path d="M-13 -10.5 A16.5 16.5 0 0 1 -3.5 -16" filter="url(#cs-blur-fine)" fill="none" stroke="#FFFFFF8C" stroke-width="2" stroke-linecap="round" />
+              </g>
+            </svg>
+            {/* The same block for a phone: no grain and no blur, and lines heavy enough to survive the size. */}
+            <svg class="cassette-block cassette-block--plain" viewBox="212 476 580 162" width="216" height="60" focusable="false">
+              <defs>
+                <linearGradient id="cbp-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5E1E" /><stop offset="1" stop-color="#E84000" /></linearGradient>
+              </defs>
+              <path d="M222 638 L262 488 H742 L782 638 Z" fill="url(#cbp-face)" />
+              <path d="M262 488 H742" fill="none" stroke="#FF9C74" stroke-width="3" />
+              <path d="M222 638 L262 488" fill="none" stroke="#FF8656" stroke-width="3" />
+              <path d="M742 488 L782 638" fill="none" stroke="#9A2400" stroke-width="4" />
+              <path d="M286 638 V608 H352 V638 Z M440 638 V598 H564 V638 Z M652 638 V608 H718 V638 Z" fill="#0E0806" />
+              <circle cx="340" cy="578" r="17" fill="#0E0806" />
+              <circle cx="664" cy="578" r="17" fill="#0E0806" />
+              <rect x="414" y="548" width="24" height="34" fill="#0E0806" />
+              <rect x="566" y="548" width="24" height="34" fill="#0E0806" />
+              <path d="M286 616 H352 V638 H286 Z M440 616 H564 V638 H440 Z M652 616 H718 V638 H652 Z" fill="#3A2216" />
+              <rect x="484" y="603" width="36" height="13" fill="#D8CCB0" />
+              <circle cx="502" cy="522" r="30" fill="#C43000" />
+              <circle cx="502" cy="522" r="19.5" fill="url(#cs-steel)" />
+              <path d="M490 522 H514 M502 510 V534" fill="none" stroke="#1C1B19" stroke-width="5" />
+            </svg>
+          </div>
+          {screws.map((screw) => (
+            <svg class={`cassette-screw cassette-screw--${screw.at}`} viewBox="-32 -32 64 64" aria-hidden="true" focusable="false">
+              <circle r="30" fill="#C43000" />
+              <circle r="30" fill="url(#cs-well-shade)" />
+              <circle r="29.3" fill="none" stroke="url(#cs-well-rim)" stroke-width="1.4" />
+              <circle class="cassette-soft" cx="2.5" cy="3.5" r="20" filter="url(#cs-blur-wide)" fill="#2A0A0080" />
+              <circle r="19.5" fill="url(#cs-steel)" />
+              <circle r="19.5" fill="none" stroke="#2E2D2B" stroke-width="0.7" />
+              <path d={screwCross} transform={`rotate(${screw.turn})`} fill="#1C1B19" />
+              <path class="cassette-soft" d="M-13 -10.5 A16.5 16.5 0 0 1 -3.5 -16" filter="url(#cs-blur-fine)" fill="none" stroke="#FFFFFF8C" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          ))}
+        </div>
+      </section>
+
+      {/* 005 · Start here */}
+      <section class="sec start" data-home-section="install" aria-labelledby="start-title">
+        <p class="sec-n" aria-hidden="true">005</p>
+        <div class="start-copy">
+          <p class="label">Start here</p>
+          <h2 id="start-title" class="hero-title">Build context <br />you can use again.</h2>
+          <div class="start-actions">
+            <div class="install-pill">
+              <code class="install-command"><span class="prompt" aria-hidden="true">$ </span><span class="install-text">npx linersh<svg class="install-underline" viewBox="0 0 112 9" aria-hidden="true"><path d="M1.5 6.2C14 4.6 27 3.4 41 3.1C58 2.7 74 3.3 88 4.1C96 4.6 104 5.3 110.5 6.4" /></svg></span></code>
+              <button type="button" class="install-copy" data-copy-button data-command="npx linersh" aria-label="Copy command: npx linersh">
+                <span data-copy-icon><svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>Copy</span>
+                <span data-copy-done>Copied</span>
+              </button>
+              <span class="copy-status" role="status"></span>
+            </div>
+            <p class="start-links"><a class="docs-link" href="/docs/">Read the docs <span aria-hidden="true">↗</span></a><span class="start-requires">Requires Node 18+</span></p>
+          </div>
+        </div>
+
+        <div class="term start-term">
+          <div class="term-head"><span>~ <b>install</b></span><span data-release-version={releaseVersion}>v{releaseVersion}</span></div>
+          <ul class="install-lines">
+            {installLines.map((line) => (
+              <li>
+                <code><span class="prompt" aria-hidden="true">$ </span>{line.command}</code>
+                <span class="install-note"><span aria-hidden="true"># </span>{line.note}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="install-note install-note--closing wide-only"><span aria-hidden="true"># </span>Local tool, no telemetry. Liner makes no AI calls <span class="wide-only" aria-hidden="true"><br /># </span>of its own: research runs on your agent and its account.</p>
+          <p class="term-foot term-foot--plain"><span>macOS · Linux · Windows x64<span class="narrow-only"> · Free · MIT</span></span></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="home-footer">
+      <ul class="trust">
+        {trust.map((item) => (
+          <li>
+            <h2 class="label label--ink">{item.title}</h2>
+            <p>{item.body}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="footer-bar">
+        <div class="footer-brand">
+          <a href="/" class="brand" aria-label="Liner home">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <svg class="brand-logo" viewBox="0 0 765.1 345.64" aria-hidden="true">{logoPaths.map((d) => <path d={d} />)}</svg>
+          </a>
+          <p>Focused research, saved sources, and instructions your AI can reuse. Free and MIT licensed.</p>
+        </div>
+        <div class="footer-links">
+          <nav class="home-nav" aria-label="Footer">
+            <a href="/docs/">Docs</a>
+            <a href="/changelog/">Changelog</a>
+            <a href={github}>GitHub <span aria-hidden="true">↗</span></a>
+          </nav>
+          <p class="footer-copyright">© 2026 Liner</p>
         </div>
       </div>
-      <div class="content-tiles mt-px grid gap-px" style="background: var(--color-line-medium);">
-        {[
-          { title: "MIXTAPE.md", body: "Compiled research with your synthesis and links to the saved source files." },
-          { title: "LINER.md", body: "Instructions for using the evidence, following the method, and respecting its limits." },
-          { title: "SKILL.md", body: "The Project's entry point for an AI assistant that can read local files." },
-        ].map((artifact) => (
-          <article class="p-6 md:p-8" style="background: var(--color-bg-workspace);"><h3 class="mono text-sm" style="color: var(--color-accent);">{artifact.title}</h3><p class="mt-3 text-sm leading-relaxed" style="color: var(--color-text-muted);">{artifact.body}</p></article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  {/* Examples */}
-  <section id="examples" data-home-section="examples" class="relative border-t px-6 py-20 md:px-12 md:py-28 lg:px-20" style="background: var(--color-bg-workspace); border-color: var(--color-line-medium);">
-    <span id="use-cases" aria-hidden="true"></span>
-    <div class="mx-auto max-w-7xl">
-      <div class="mb-12 max-w-3xl">
-        <p class="eyebrow eyebrow--accent mb-4">Focused work</p>
-        <h2 class="h1" style="font-size: var(--type-heading);">Build research for a specific task.</h2>
-        <p class="mt-4 text-base leading-relaxed" style="color: var(--color-text-secondary);">Save a Project when you need to choose the evidence carefully and use it again in another session. You could build research for tasks like these.</p>
-      </div>
-      <div class="content-tiles grid gap-px" style="background: var(--color-line-medium);">
-        {[
-          { role: "App developer", job: "Write mental-health app copy grounded in App Store review rules.", input: "Review rules, privacy guidance, rejected claims", output: "Evidence-backed writing instructions" },
-          { role: "Product designer", job: "Turn visual references into a web art-direction brief.", input: "Reference notes, layout patterns, web constraints", output: "A direction with explicit design boundaries" },
-          { role: "Engineer", job: "Plan an API migration using framework docs and failure reports.", input: "Official guides, breaking changes, postmortems", output: "A migration plan and review checklist" },
-        ].map((example, i) => (
-          <article class="relative flex flex-col p-8 md:p-10" style="background: var(--color-bg-workspace);">
-            <div class="absolute top-0 right-0 h-3 w-3 border-b border-l" style="border-color: var(--color-line-strong);"></div>
-            <p class="eyebrow mb-3" style={i === 0 ? "color: var(--color-accent);" : "color: var(--color-text-muted);"}>{example.role}</p>
-            <h3 class="text-xl leading-snug" style="font-weight: 400; color: var(--color-text-primary);">“{example.job}”</h3>
-            <dl class="mono mt-8 space-y-4 text-xs leading-relaxed">
-              <div><dt style="color: var(--color-text-dimmer);">INPUT</dt><dd class="mt-1" style="color: var(--color-text-muted);">{example.input}</dd></div>
-              <div><dt style="color: var(--color-text-dimmer);">OUTPUT</dt><dd class="mt-1" style="color: var(--color-text-secondary);">{example.output}</dd></div>
-            </dl>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  {/* Workflow */}
-  <section id="pipeline" data-home-section="workflow" class="relative overflow-hidden border-t px-6 py-20 md:px-12 md:py-28 lg:px-20" style="background: var(--color-bg-deep); border-color: var(--color-line-medium);">
-    <div class="pointer-events-none absolute inset-0 opacity-[0.035]" style="background-image: linear-gradient(rgba(255,255,255,0.55) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.55) 1px, transparent 1px); background-size: 56px 56px;"></div>
-    <div class="relative mx-auto max-w-7xl">
-      <div class="mb-12 max-w-3xl"><p class="eyebrow eyebrow--accent mb-4">From research to reuse</p><h2 class="h1" style="font-size: var(--type-heading);">Four steps to a folder your AI can use.</h2></div>
-      <div class="workflow-tiles grid gap-px" style="background: var(--color-line-medium);">
-        {[
-          { n: "01", title: "Frame", body: "Tell your agent the task and the output you need. It clarifies the situation and boundaries with you before research begins.", proof: "A specific job" },
-          { n: "02", title: "Gather", body: "Your agent researches with its own tools, and Liner checks each step. You choose which proposed sources to keep.", proof: "Selected evidence" },
-          { n: "03", title: "Review", body: "Approve the synthesis separately from the source selection. Compile then fetches the source content and writes the research packet.", proof: "Research compiled" },
-          { n: "04", title: "Use", body: "Agents find the liner with liner catalog and liner search. What they could not answer and what real work teaches comes back to you for review.", proof: "Instructions written" },
-        ].map((step) => (
-          <article class="p-7 md:p-8" style="background: var(--color-bg-deep);">
-            <p class="mono text-xs" style="color: var(--color-accent);">{step.n}</p><h3 class="mt-5 text-2xl" style="font-weight: 400; color: var(--color-text-primary);">{step.title}</h3><p class="mt-3 text-sm leading-relaxed" style="color: var(--color-text-secondary);">{step.body}</p><p class="mono mt-6 text-[length:var(--type-label)] uppercase tracking-widest" style="color: var(--color-text-dim);">{step.proof}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  {/* Optional maintenance */}
-  <section id="agent-maintenance" data-home-section="maintenance" class="relative border-t px-6 py-16 md:px-12 md:py-20 lg:px-20" style="background: var(--color-bg-workspace); border-color: var(--color-line-medium);">
-    <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-      <div class="max-w-xl">
-        <p class="eyebrow eyebrow--accent mb-4">Optional agent maintenance</p>
-        <h2 class="h1" style="font-size: var(--type-heading);">Update the Project through Codex or Claude Code.</h2>
-        <p class="mt-5 text-base leading-relaxed" style="color: var(--color-text-secondary);">Install the Maintenance Adapter to let a coding assistant request changes through Liner's CLI. The CLI checks Project identity, previews the file changes, requires approval for higher-risk operations, and records the result.</p>
-        <CommandSnippet command="liner adapters install codex --yes" />
-        <a href="/docs/maintenance/" class="mono mt-5 inline-flex items-center gap-2 text-xs" style="color: var(--color-accent);">Read the maintenance guide <Icon name="arrow-up-right" size={13} strokeWidth={2} aria-hidden="true" /></a>
-      </div>
-      <div class="maintenance-steps grid gap-px" style="background: var(--color-line-medium);">
-        {[
-          { n: "01", title: "Request a change", body: "Add or replace a source, rename or move a Project, or revise a finished synthesis." },
-          { n: "02", title: "Review the plan", body: "A Project Change Set shows the exact effects. Operations that require approval wait for your decision on that preview." },
-          { n: "03", title: "Keep the record", body: "A Change Receipt records what was applied. A removed source stays in the retention vault until a separately approved purge." },
-        ].map((step) => (
-          <article class="p-6" style="background: var(--color-bg-workspace);"><p class="mono text-xs" style="color: var(--color-accent);">{step.n}</p><h3 class="mt-4 text-lg leading-snug" style="font-weight: 400; color: var(--color-text-primary);">{step.title}</h3><p class="mt-2 text-sm leading-relaxed" style="color: var(--color-text-muted);">{step.body}</p></article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  {/* Fit and trust */}
-  <section data-home-section="fit-trust" class="relative border-t px-6 py-20 md:px-12 md:py-28 lg:px-20" style="background: var(--color-bg-workspace); border-color: var(--color-line-medium);">
-    <div class="mx-auto max-w-7xl">
-      <div class="mb-12 max-w-3xl"><p class="eyebrow eyebrow--accent mb-4">The right size of work</p><h2 class="h1" style="font-size: var(--type-heading);">Keep research ready for another session.</h2></div>
-      <div class="grid gap-px md:grid-cols-2" style="background: var(--color-line-medium);">
-        <div class="p-8 md:p-10" style="background: var(--color-bg-workspace);"><p class="eyebrow mb-5" style="color: var(--color-accent);">Keep a Project</p><ul class="space-y-4 text-base leading-relaxed"><li>Source choice changes the quality of the output.</li><li>Another AI session needs the same evidence and boundaries.</li><li>The task is specific enough to define and useful enough to repeat.</li></ul></div>
-        <div class="p-8 md:p-10" style="background: var(--color-bg-deep);"><p class="eyebrow mb-5" style="color: var(--color-text-muted);">A chat is enough</p><ul class="space-y-4 text-base leading-relaxed" style="color: var(--color-text-secondary);"><li>You need one quick answer.</li><li>The evidence changes hour by hour.</li><li>The data belongs in a system outside a local folder.</li></ul></div>
-      </div>
-      <div class="content-tiles mt-px grid gap-px" style="background: var(--color-line-medium);">
-        {[
-          { title: "Inspectable files", body: "Read the sources, synthesis, and instructions in Markdown. Inspect the recipe and status in YAML." },
-          { title: "Your local tools", body: "The installed tool has no telemetry and makes no AI calls of its own. Research uses your agent and its account limits or charges. Files are saved locally; material read by the runner is processed under your provider's terms. Compile and instruction-file creation make no model calls." },
-          { title: "Check before sharing", body: "A .mixtape archive can include local source files and saved content. Review its contents before sending or publishing it." },
-        ].map((item) => (
-          <article class="p-6 md:p-8" style="background: var(--color-bg-workspace);"><h3 class="text-lg" style="font-weight: 400; color: var(--color-text-primary);">{item.title}</h3><p class="mt-3 text-sm leading-relaxed" style="color: var(--color-text-muted);">{item.body}</p></article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  {/* Install */}
-  <section data-home-section="install" class="group relative overflow-hidden border-t px-6 py-20 md:px-12 md:py-24 lg:px-20" style="background: var(--color-accent); color: var(--color-shell); border-color: var(--color-line-medium);">
-    <div class="pointer-events-none absolute inset-0 mix-blend-overlay blur-2xl transition-transform duration-[2s] group-hover:scale-110" style="background: linear-gradient(to bottom right, rgb(255 184 0 / 0.4), transparent, rgb(154 0 255 / 0.3));"></div>
-    <div class="pointer-events-none absolute inset-0 opacity-10" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 16px 16px;"></div>
-    <div class="relative z-10 mx-auto max-w-5xl">
-      <p class="eyebrow mb-6" style="color: #0a0a0a;">Start here</p>
-      <h2 class="reveal-container mb-10 leading-[1.05] mix-blend-plus-lighter" style="font-size: var(--type-campaign); font-weight: 300; color: white;"><span class="reveal-line"><span class="reveal-word">Build context</span></span><br /><span class="reveal-line"><span class="reveal-word">you can use again.</span></span></h2>
-      <div class="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-        <CommandSnippet command="npx linersh" tone="accent" accessibleLabel="Copy the install command" />
-        <a href="/docs/" class="mono flex items-center gap-2 text-sm" style="color: #0a0a0a;"><span style="border-bottom: 1px solid rgb(10 10 10 / 0.45); padding-bottom: 2px;">Read the docs</span><Icon name="arrow-up-right" size={14} strokeWidth={2} aria-hidden="true" /></a>
-      </div>
-      <div class="mono mt-10 flex flex-wrap gap-x-8 gap-y-3 text-xs" style="color: #0a0a0a;"><span>macOS, Linux &amp; Windows x64</span><span>Free and MIT licensed</span><span>Local tool, no telemetry</span></div>
-    </div>
-  </section>
-
-  </main>
-
-  {/* ===================================================================
-       Footer. (minimal, mono, with closing marquee)
-       =================================================================== */}
-  <footer
-    class="relative border-t"
-    style="background: var(--color-bg-void); border-color: var(--color-line-medium);"
-  >
-    {/* Closing marquee */}
-    <div aria-hidden="true" class="flex h-8 w-full items-center overflow-hidden border-b" style="border-color: var(--color-line-medium);">
-      <div class="marquee-track mono pl-12 text-[length:var(--type-label)] uppercase tracking-widest" style="color: var(--color-text-dimmer);">
-        <span class="flex items-center gap-2">/// liner v{releaseVersion}</span>
-        <span class="flex items-center gap-2">/// local tool · no telemetry</span>
-        <span class="flex items-center gap-2">/// free · MIT licensed · open source</span>
-        <span class="flex items-center gap-2" style="color: var(--color-accent);">/// build reusable AI context</span>
-        <span class="flex items-center gap-2">/// liner v{releaseVersion}</span>
-        <span class="flex items-center gap-2">/// local tool · no telemetry</span>
-        <span class="flex items-center gap-2">/// free · MIT licensed · open source</span>
-        <span class="flex items-center gap-2" style="color: var(--color-accent);">/// build reusable AI context</span>
-      </div>
-    </div>
-
-    <div class="px-6 py-12 md:px-12 lg:px-20">
-      <div class="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-end md:justify-between">
-        <div>
-          <img src="/liner-logo.svg" alt="Liner" class="mb-5 h-10 w-auto object-contain opacity-95 md:h-16" style="filter: invert(1);" />
-          <p class="mono max-w-md text-xs leading-relaxed" style="color: var(--color-text-dim);">
-            Focused research, saved sources, and instructions your AI can reuse. Free and MIT licensed.
-          </p>
-        </div>
-        <nav class="mono flex flex-wrap gap-x-6 gap-y-3 text-xs uppercase tracking-widest" aria-label="Footer">
-          <a href="/docs/" style="color: var(--color-text-secondary);">Docs</a>
-          <a href="/changelog/" style="color: var(--color-text-secondary);">Changelog</a>
-          <a href="https://github.com/cmdux-sh/liner" style="color: var(--color-accent);">GitHub</a>
-        </nav>
-      </div>
-
-      <div class="mono mt-12 flex justify-between text-[length:var(--type-label)] uppercase tracking-widest" style="color: var(--color-text-dimmer);">
-        <span>© 2026 Liner</span>
-        <span>/// 007 · END OF SEQUENCE</span>
-      </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 </BaseLayout>
+
+<script>
+  import { bindCassetteReels } from "../scripts/cassette-reels";
+  import { bindCommandCopy } from "../scripts/copy-command";
+  import { bindShelf } from "../scripts/shelf";
+  import { bindTreeFold } from "../scripts/tree-fold";
+
+  bindCassetteReels();
+  bindCommandCopy();
+  bindShelf();
+  bindTreeFold();
+</script>
