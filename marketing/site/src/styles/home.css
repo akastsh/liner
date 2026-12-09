@@ -415,7 +415,7 @@
   /* The notes sit beside the command where the column has room for them, and under it where it has not. */
   .hero-install { grid-area: install; order: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; max-inline-size: none; margin-block: 62px 44px; margin-inline-start: 48px; }
   .hero-install .install-pill { flex: none; inline-size: 311px; }
-  .install-notes { flex: 1 1 240px; gap: 4px; }
+  .install-notes { flex: 1 1 330px; gap: 4px; }
   .hero-term { grid-area: term; display: flex; min-block-size: 447px; margin-block-start: 1px; }
 }
 

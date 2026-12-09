@@ -7,7 +7,7 @@ import "../styles/home.css";
 /* -----------------------------------------------------------------------
    Liner: home page, editorial direction (December 2026)
 
-   A paper page with marker headings and mono text, in five numbered
+   A black page with marker headings and mono text, in five numbered
    sections. DESIGN.md describes the system. Every command, file name and
    figure below was checked against the CLI (src/liner/cli.py), the
    research steps (src/liner/research.py), the navigator
@@ -109,7 +109,7 @@ const sideB = [
     n: "01",
     title: "Gaps",
     command: ["liner gaps add <slug> <question>"],
-    body: ["Record a question the liner could not answer. ", { code: "liner research improve <slug>" }, " researches the open ones."],
+    body: ["Record a question the liner could not answer. ", { code: "liner research improve <slug>" }, " tells your agent how to research the open ones."],
   },
   {
     n: "02",
@@ -271,7 +271,7 @@ const installLines = [
 
 const trust = [
   { title: "Inspectable files", body: "Read the sources, synthesis, and instructions in Markdown. Inspect the recipe and status in YAML." },
-  { title: "Your local tools", body: "Liner has no telemetry and makes no AI calls of its own. Research runs on your agent, within its account's limits or charges, and your AI provider processes what the agent reads under its own terms. The files are saved on your machine." },
+  { title: "Your local tools", body: "The installed tool has no telemetry and makes no AI calls of its own. Research runs on your agent, within its account's limits or charges, and your AI provider processes what the agent reads under its own terms. The files are saved on your machine." },
   { title: "Check before sharing", body: "liner share packs a liner into a .mixtape archive, which can include local source files and saved content. Review it before you send or publish it." },
 ];
 
@@ -509,7 +509,7 @@ const trust = [
             <div class="cassette-head">
               <h2 id="build-title" class="sec-title">Build a liner. <br />Improve it with use.</h2>
               <div class="cassette-aside">
-                <p>You ask in chat. Your agent runs these commands and stops three times for your approval: the synthesis, the source list, and the instructions.</p>
+                <p>You ask in chat. Your agent runs these commands. During the first build it stops three times for your approval: the synthesis, the source list, and the instructions.</p>
                 <p class="cassette-aside-soft">Your agent finds and reads the sources. Liner checks each step before the next and makes no AI calls of its own.</p>
               </div>
             </div>
