@@ -14,8 +14,16 @@ export function bindShelf() {
     shelf.dataset.bound = "true";
 
     const tabs = [...shelf.querySelectorAll<HTMLButtonElement>("[role=tab]")];
-    const cards = [...shelf.querySelectorAll<HTMLElement>("[role=tabpanel]")];
+    const cards = [...shelf.querySelectorAll<HTMLElement>("[data-card]")];
     if (tabs.length === 0 || tabs.length !== cards.length) return;
+
+    // The cards become tab panels only here: without scripts they are four plain cards under their own headings.
+    cards.forEach((card, at) => {
+      card.setAttribute("role", "tabpanel");
+      card.setAttribute("aria-labelledby", tabs[at].id);
+      // A panel holds no control of its own, so it takes focus itself and Tab reaches its text.
+      card.tabIndex = 0;
+    });
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let open = Math.max(0, tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true"));
@@ -26,6 +34,7 @@ export function bindShelf() {
     function select(index: number) {
       if (index === open) return;
       const before = new Map(tabs.map((tab) => [tab, tab.getBoundingClientRect()]));
+      const chosen = tabs[index];
       const upright = getComputedStyle(shelf).flexDirection === "row";
 
       open = index;
@@ -41,18 +50,23 @@ export function bindShelf() {
         return;
       }
 
+      // A tape under the pointer or in focus is already lifted by the stylesheet. That lift
+      // ends here at once, so the move below starts from where the tape stands and lifts it once.
+      chosen.style.transition = "none";
+
       // The chosen tape lifts, travels to the front and settles; the rest slide to their places.
       tabs.forEach((tab, at) => {
         const from = before.get(tab);
         if (!from) return;
         const to = tab.getBoundingClientRect();
+        if (tab === chosen) tab.style.transition = "";
         const dx = from.left - to.left;
         const dy = from.top - to.top;
         if (at === open) {
           const lift = upright ? LIFT : 0;
           tab.animate(
             [
-              { transform: `translate(${dx}px, ${dy + lift}px)`, easing: EASE },
+              { transform: `translate(${dx}px, ${dy}px)`, easing: EASE },
               { transform: `translate(0, ${lift}px)`, offset: TRAVEL / (TRAVEL + SETTLE), easing: EASE },
               { transform: "translate(0, 0)" },
             ],

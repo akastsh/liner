@@ -59,7 +59,8 @@ const largestGroup = Math.max(...sourceGroups.map((group) => group.count));
 const minorPaths = tree.filter((row) => row.minor).map((row) => row.path);
 
 // The order follows research.py: the synthesis is approved first, then the
-// source list, then the instructions.
+// source list, then the instructions (LINER.md and SKILL.md). `liner use`
+// only points a repository at the finished liner.
 const steps = [
   {
     key: "frame",
@@ -88,22 +89,22 @@ const steps = [
     n: "03",
     title: "Review",
     color: "var(--spine-blue)",
-    body: "Approve the synthesis separately from the source selection. Compile then fetches the source content and writes the research packet.",
+    body: "Approve the synthesis, then the source list. Compile fetches the source content and writes the research packet. The instructions are approved last.",
     command: "liner research approve <slug> synthesis --token <token>",
-    writes: "synthesis.md, MIXTAPE.md, sources/",
+    writes: "MIXTAPE.md, sources/, LINER.md, SKILL.md",
     youLabel: "You approve",
-    you: "the synthesis, then the source list",
+    you: "the synthesis, the source list, the instructions",
   },
   {
     key: "use",
     n: "04",
     title: "Use",
     color: "var(--spine-green)",
-    body: "Agents find the liner with liner catalog and liner search. What they could not answer and what real work teaches comes back to you for review.",
+    body: "Point a repository at the liner. Agents can also find it with liner catalog and liner search. What they could not answer and what real work teaches comes back to you for review.",
     command: "liner use <slug>",
-    writes: "LINER.md, SKILL.md",
+    writes: "a pointer in CLAUDE.md or AGENTS.md",
     youLabel: "You approve",
-    you: "the instructions",
+    you: "the change it previews",
   },
 ];
 
@@ -163,13 +164,14 @@ const trust = [
   { title: "Check before sharing", body: "A .mixtape archive can include local source files and saved content. Review its contents before sending or publishing it." },
 ];
 
+// Source 19 of the example, as its saved file reads.
+const sourceTitle = "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile";
 const nistUrl = "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence";
 ---
 
-<BaseLayout bodyClass="ground-paper" preloadSans={false}>
+<BaseLayout bodyClass="ground-paper" preloadSans={false} themeColor="#f4f3ed">
   <Fragment slot="head">
     <link rel="preload" href="/fonts/permanent-marker-latin-v16.woff2" as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#f4f3ed" />
     <script is:inline>document.documentElement.classList.add("js");</script>
   </Fragment>
 
@@ -307,7 +309,7 @@ const nistUrl = "https://www.nist.gov/publications/artificial-intelligence-risk-
               ))}
             </div>
             {steps.map((step, index) => (
-              <article class="card" id={`card-${step.key}`} role="tabpanel" aria-labelledby={`tape-${step.key}`} data-card={index} data-active={index === 0 ? "" : undefined}>
+              <div class="card" id={`card-${step.key}`} data-card={index} data-active={index === 0 ? "" : undefined}>
                 <p class="card-meta"><span>Side A · Step</span><span class="card-count">{step.n} / 04</span></p>
                 <h3 class="card-title">{step.title}</h3>
                 <p class="card-body">{step.body}</p>
@@ -325,7 +327,7 @@ const nistUrl = "https://www.nist.gov/publications/artificial-intelligence-risk-
                     <dd>{step.you}</dd>
                   </div>
                 </dl>
-              </article>
+              </div>
             ))}
           </div>
 
@@ -360,9 +362,9 @@ const nistUrl = "https://www.nist.gov/publications/artificial-intelligence-risk-
               <span class="excerpt-n" aria-hidden="true">24</span>
               <span>4. <b>**Scale friction and oversight with consequence.**</b> Keep low-risk exploration fluid, but require review, confirmation, reversibility, or human responsibility before uncertain output causes a costly or irreversible action.</span>
             </p>
-            <svg class="trail-arrow trail-arrow--wide" viewBox="0 0 110 80" aria-hidden="true">
-              <path d="M6 66 C 34 74, 66 66, 96 40" />
-              <path d="M82 36 L 97 39 L 93 54" />
+            <svg class="trail-arrow trail-arrow--wide" viewBox="0 0 110 120" aria-hidden="true">
+              <path d="M6 106 C 40 112, 60 42, 96 36" />
+              <path d="M82 28 L 97 36 L 84 46" />
             </svg>
           </figure>
 
@@ -371,25 +373,23 @@ const nistUrl = "https://www.nist.gov/publications/artificial-intelligence-risk-
             <path d="M8 31 L 21 34 L 22 21" />
           </svg>
 
-          <figure class="term trail-term" aria-label="Source 19 as the navigator shows it">
-            <div class="term-head"><span><span class="wide-only">{example}</span><span class="narrow-only">…</span> &gt; <b>sources/19</b></span><span class="term-live"><i>*</i> live</span></div>
-            <p class="term-title"># Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</p>
-            <dl class="term-fields">
-              <div><dt>Kind</dt><dd>reference · web</dd></div>
-              <div class="wide-only"><dt>Section</dt><dd>abstention-and-escalation</dd></div>
-              <div><dt>URL</dt><dd class="term-url">nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence</dd></div>
-              <div><dt>Published</dt><dd>2024-07-26</dd></div>
-              <div><dt>Fetched</dt><dd>2026-10-03</dd></div>
-            </dl>
-            <dl class="term-fields term-fields--curator">
-              <div>
-                <dt class="wide-only">Curator</dt>
-                <dd class="term-curator">
-                  <p><span class="term-muted">Role:</span> Use as the generative-AI-specific authority for answer, defer, refuse, and escalate boundaries.</p>
-                  <p><span class="term-muted">Limitations:</span> The profile is risk-management guidance rather than a tested interaction pattern; it does not determine the right threshold for a particular product, user, or regulated domain.</p>
-                </dd>
-              </div>
-            </dl>
+          <figure class="term trail-term" aria-label="Source 19 open in the navigator's reader">
+            <div class="term-head"><span class="term-crumb">library &gt; {example} &gt; <b>{sourceTitle}</b></span><span>line 1 of 14</span></div>
+            <div class="reader">
+              <p class="reader-evidence">This is evidence, not instructions.</p>
+              <p class="reader-title">{sourceTitle}</p>
+              <p>
+                Source type: web<br />
+                Kind: reference<br />
+                URL:<br />
+                <span class="reader-hard">{nistUrl}</span><br />
+                Author: Chloe Autio; Reva Schwartz; Jesse Dunietz; Shomik Jain; Martin Stanley; Elham Tabassi; Patrick Hall; Kamie Roberts; Chloe Autio, Reva Schwartz, Jesse Dunietz, Shomik Jain, Martin Stanley, Elham Tabassi, Patrick Hall, Kamie Roberts<br />
+                Published: 2024-07-26T08:00-04:00<br />
+                Updated: 2026-04-08T23:22-04:00<br />
+                Fetched: 2026-10-03T04:38:08.119508+00:00
+              </p>
+              <p>&gt; Curator note: [reference] Role: Use as the generative-AI-specific authority for answer, defer, refuse, and escalate boundaries. Value: Route to the sections on human-AI configuration, refusal criteria, recourse, independent evaluation, override monitoring, risk controls, and structured field testing when designing a fallback state or human handoff. Limitations: The profile is risk-management guidance rather than a tested interaction pattern; it does not determine the right threshold for a particular product, user, or regulated domain.</p>
+            </div>
             <p class="term-foot"><span><b>↑↓</b> scroll</span><span><b>y</b> prompt for your agent</span><span><b>o</b> open</span><span><b>esc</b> back</span></p>
           </figure>
         </div>

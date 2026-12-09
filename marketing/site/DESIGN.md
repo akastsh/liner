@@ -70,7 +70,7 @@ Seven numbered sections and a footer. Each section shows one thing a visitor can
 | 001 | First screen | The headline, the example folder, three commands, the install command, and the navigator's view of the example liner |
 | 002 | Inside a liner | The folder as a table: path, when an agent reads it, what it holds |
 | 003 | From research to reuse | Four steps as cassette spines on a black band |
-| 004 | Follow a point to its source | A paragraph of the synthesis, and the source it cites as the navigator shows it |
+| 004 | Follow a point to its source | A paragraph of the synthesis, and the source it cites, open in the navigator's reader |
 | 005 | Liners improve with use | The long cassette, side B: four upkeep commands |
 | 006 | The right size of work | When to keep a liner, when a chat is enough, three example jobs |
 | 007 | Start here | The install command and the install panel |
@@ -85,7 +85,7 @@ The validator `scripts/validate-public-surfaces.py` checks these seven `data-hom
 - **Black band** (`#000000`) appears once, behind the steps. **Terminal black** (`#050505`) is the three panels and the cassette label.
 - The four spine colours (yellow, pink, blue, green) belong to the four step tapes and appear nowhere else. They tell the tapes apart; they carry no other meaning.
 
-One known weak spot: tree glyphs and excerpt line numbers use `#8a8880` on paper, about 3.2:1. They are decoration and position marks, hidden from screen readers, and the text beside them carries the meaning. Don't use that colour for anything a reader needs.
+The faint grey `#8a8880` is about 3.2:1 on paper. It is only for the tree's branch lines, which are drawing and not text. Don't set text in it: the excerpt's line numbers were drawn in it and are built in the muted `#5b5a55` instead.
 
 ### Type
 
@@ -109,7 +109,7 @@ Sizes are tokens at the top of `home.css` (`--text-*`). Fluid sizes use `cqw`, t
 
 **Install pill.** A black pill with `$ npx linersh`, a hand-drawn underline, and a fixed-width Copy button. It appears in 001 and 007 and uses the shared copy script (`src/scripts/copy-command.ts`, hooks `data-copy-button`, `data-command`).
 
-**Terminal panel.** A black panel that reproduces what the navigator prints: the breadcrumb, `* live`, the fields, the key hints. Every string in it must match `packages/go-tui/internal/navigator/view.go`. A panel is a picture of the product, so it never holds marketing copy.
+**Terminal panel.** A black panel that reproduces what the navigator prints: the breadcrumb, `* live` or the line count, the rows, the key hints. Every string in it must match `packages/go-tui/internal/navigator/view.go`. The source panel in 004 is the reader (`renderReader`) open on source 19 at its first line: the yellow evidence line, the title in bold, then the saved file's lines with `#` and `**` removed, wrapped as the reader wraps them. Nothing is left out or tidied, so the repeated author names stay; on a phone the panel is a shorter window and the note runs on below its edge. A panel is a picture of the product, so it never holds marketing copy.
 
 **Tree table (002).** A real `<table>`. On a phone each row is a block with the description under the path, and the five less important rows fold behind "Show all" (`src/scripts/tree-fold.ts`). Without scripts every row shows.
 

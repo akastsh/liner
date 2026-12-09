@@ -56,6 +56,7 @@
   --term-selected: #30323d;
   --term-bar: #ff5a1f;
   --term-live: #7acb7a;
+  --term-warning: #f2c94c;
 
   /* Cassettes */
   --shell: #2f2e2b;
@@ -86,6 +87,8 @@
 
   --color-focus: var(--ink);
 
+  /* Mono from the body down, so the skip link doesn't fetch Inter for three words. */
+  font-family: var(--font-mono);
   background: var(--paper);
   color: var(--ink);
 }
@@ -339,7 +342,11 @@
 .install-copy [data-copy-icon] { display: flex; align-items: center; gap: 6px; }
 .install-copy [data-copy-done] { display: none; align-items: center; color: var(--term-ink); }
 .copy-icon { flex: none; inline-size: 13px; block-size: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.copy-status { position: absolute; inset-block-start: calc(100% + 4px); inset-inline-start: 0; font-size: var(--text-micro); color: var(--ink-muted); }
+/* The button itself says "Copied", so the status line is read out, not shown. A failure
+   has no other sign: it shows under the pill, which makes room for it. */
+.copy-status { position: absolute; inset-block-start: calc(100% + 6px); inset-inline-start: 0; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; font-size: var(--text-micro); line-height: 1.4545; color: var(--ink-muted); }
+.install-pill:has([data-copy-state="error"]) { margin-block-end: 42px; }
+.install-pill:has([data-copy-state="error"]) .copy-status { inline-size: 100%; block-size: auto; overflow: visible; clip-path: none; white-space: normal; }
 .install-meta { font-size: var(--text-micro); line-height: 1.4545; letter-spacing: 0.04em; color: var(--ink-muted); }
 
 @media (hover: hover) and (pointer: fine) {
@@ -467,7 +474,7 @@
   .tree thead tr, .tree-row { display: table-row; }
   .tree thead th { padding-block-end: 10px; border-block-end: 1px solid var(--ink); font-size: var(--text-micro); line-height: 1.4545; text-align: start; }
   .tree thead th:nth-child(1) { inline-size: 33.82%; }
-  .tree thead th:nth-child(2) { inline-size: 9.56%; }
+  .tree thead th:nth-child(2) { inline-size: 130px; }
   .tree-holds-head { position: static; inline-size: auto; block-size: auto; clip-path: none; }
   .tree-row > * { block-size: 48px; padding-block: 0; border-block-end: 1px solid var(--rule); vertical-align: middle; }
   .tree-path { font-size: 1.0625rem; white-space: nowrap; }
@@ -508,7 +515,7 @@
 .card-title { block-size: 52px; padding-block-start: 18px; border-block-end: 1px solid var(--rule-firm); font-family: var(--font-marker); font-size: 2.375rem; font-weight: 400; line-height: 1; color: var(--ink-heading); }
 .card-body { padding-block: 12px 14px; font-size: var(--text-small); line-height: 1.5385; }
 .card-rows { margin-block-start: auto; font-size: var(--text-small); line-height: 1.5385; }
-.card-row { display: flex; align-items: center; min-block-size: 30px; border-block-start: 1px solid var(--rule); }
+.card-row { display: flex; align-items: center; min-block-size: 30px; padding-block: 5px; border-block-start: 1px solid var(--rule); }
 .card-row dt { flex: none; inline-size: 96px; font-size: var(--text-micro); line-height: 1.4545; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-muted); }
 .card-row--command { min-block-size: 34px; padding-block: 6px; border-block-start: 0; color: var(--signal-ink); overflow-wrap: anywhere; }
 
@@ -628,7 +635,8 @@
 .excerpt-head b { color: var(--ink); }
 .excerpt-line { display: flex; padding: 14px var(--gutter) 18px; font-size: var(--text-meta); line-height: 1.6667; }
 .excerpt-line b { font-weight: 600; }
-.excerpt-n { flex: none; inline-size: 24px; font-size: var(--text-micro); color: var(--ink-faint); }
+/* Drawn in the faint grey (3.4:1 on the card); muted ink passes 4.5:1. */
+.excerpt-n { flex: none; inline-size: 24px; font-size: var(--text-micro); color: var(--ink-muted); }
 .excerpt-link { color: var(--signal-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-position: from-font; overflow-wrap: anywhere; }
 
 .trail-arrow { fill: none; stroke: var(--signal); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -636,13 +644,18 @@
 .trail-arrow--narrow { inline-size: 32px; block-size: 40px; margin-block: 10px 6px; margin-inline-start: 100px; }
 
 .trail-term { display: flex; margin-inline-start: 8px; }
-.term-title { padding-block-start: 14px; line-height: 1.5; }
-.term-fields { padding-block-start: 16px; line-height: 1.6667; }
-.term-fields > div { display: flex; }
-.term-fields dt { flex: none; inline-size: 84px; text-transform: uppercase; color: var(--term-muted); }
-.term-url { color: var(--term-bar); text-decoration: underline; text-decoration-thickness: 1px; text-underline-position: from-font; overflow-wrap: anywhere; }
-.term-fields--curator { padding-block: 18px; }
-.term-curator { display: grid; gap: 10px; padding-inline-start: 14px; border-inline-start: 2px solid var(--term-bar); }
+/* The reader, as renderReader prints it: one blank line between blocks, text wrapped
+   at 100 columns at most, and a long URL split at the edge instead of at a hyphen. */
+.term-crumb { flex: 0 1 auto; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; text-overflow: ".."; }
+.reader { --reader-line: 20px; display: grid; gap: var(--reader-line); max-inline-size: 100ch; padding-block: 12px 20px; line-height: var(--reader-line); color: var(--term-soft); }
+.reader-evidence { color: var(--term-warning); }
+.reader-title { font-weight: 700; color: var(--term-ink); }
+.reader-hard { word-break: break-all; }
+
+@media (max-width: 699.98px) {
+  /* On a phone the reader has a short window: the note runs on below its edge, as it would in a terminal. */
+  .reader { max-block-size: calc(12px + 26 * var(--reader-line)); padding-block-end: 0; overflow: hidden; }
+}
 
 @media (min-width: 1100px) {
   .trail { padding-block: 72px 96px; border-block-start: 1px solid var(--rule); }
@@ -657,11 +670,9 @@
   .excerpt-n { inline-size: 36px; font-size: var(--text-meta); }
 
   .trail-arrow--narrow { display: none; }
-  .trail-arrow--wide { display: block; position: absolute; z-index: 2; inset-block-start: 196px; inset-inline-end: 1px; inline-size: 110px; block-size: 80px; }
+  .trail-arrow--wide { display: block; position: absolute; z-index: 2; inset-block-start: 156px; inset-inline-end: 1px; inline-size: 110px; block-size: 120px; }
 
   .trail-term { position: relative; z-index: 1; flex: 1 1 680px; min-inline-size: 0; min-block-size: 492px; margin-block-start: 72px; margin-inline-start: -40px; padding-inline-end: var(--gutter); }
-  .term-title { font-size: var(--text-small); line-height: 1.5385; }
-  .term-fields dt { inline-size: 104px; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -815,7 +826,8 @@
     padding-inline-start: var(--gutter);
   }
   .start-copy { padding: 0; }
-  .start .hero-title { position: relative; z-index: 1; margin-inline-start: -2px; font-size: var(--text-display); line-height: 1.0417; white-space: nowrap; }
+  /* "you can use again." is 8.56em wide in the marker face; the column is what the panel leaves. */
+  .start .hero-title { position: relative; z-index: 1; margin-inline-start: -2px; font-size: min(var(--text-display), (100cqw - 2 * var(--gutter) - 519px - 12px) / 8.6); line-height: 1.0417; white-space: nowrap; }
   .start-actions { display: flex; align-items: center; gap: 28px; max-inline-size: none; margin-block-start: 36px; }
   .start-actions .install-pill { flex: none; inline-size: 311px; }
   .start-links { flex-direction: column; align-items: flex-start; gap: 6px; }

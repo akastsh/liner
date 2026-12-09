@@ -11,6 +11,8 @@ interface Props {
   bodyClass?: string;
   /** False on a page that sets no text in Inter, so the font isn't preloaded for nothing. */
   preloadSans?: boolean;
+  /** The browser chrome colour. The home page passes its paper colour. */
+  themeColor?: string;
 }
 
 const {
@@ -20,6 +22,7 @@ const {
   noindex = false,
   bodyClass,
   preloadSans = true,
+  themeColor = "#ff4500",
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://www.liner.sh");
@@ -45,7 +48,7 @@ const ownerOptOutScript = `window.__linerOwnerOptedOut = ${ownerOptedOut.toStrin
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Liner" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#ff4500" />
+    <meta name="theme-color" content={themeColor} />
     <meta property="og:site_name" content="Liner" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
