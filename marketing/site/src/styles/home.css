@@ -58,27 +58,29 @@
   --pill-edge: #3a3935;
 
   /* Cassettes */
-  --shell: #f2551d;
-  --shell-light: #ff7232;
-  --shell-dark: #d8420a;
-  --shell-lit: #ffc6a4b3;
-  --shell-shade: #7a2000cc;
-  --shell-seam: #8a2600bf;
-  --shell-seam-lit: #ffd0b2;
-  --shell-edge-light: #ffaa80;
-  --shell-edge: #ff7c40;
-  --shell-edge-lit: #ffe4d2;
-  --shell-recess: #c23c08;
-  --shell-recess-lit: #ffb48a80;
-  --shell-recess-shade: #3a100059;
+  /* The shell is Liner's orange (--signal) under one lamp: lighter at the upper left,
+     darker at the lower right, the same hue throughout. */
+  --shell: #f44200;
+  --shell-light: #ff5512;
+  --shell-dark: #dc3800;
+  --shell-lit: #ff9a7073;
+  --shell-shade: #6e1a00cc;
+  --shell-seam: #821f00bf;
+  --shell-seam-lit: #ff8a5c99;
+  --shell-edge-light: #ff7a44;
+  --shell-edge: #ff5a18;
+  --shell-edge-lit: #ffb08f;
+  --shell-recess: #c43000;
+  --shell-recess-lit: #ff8e6266;
+  --shell-recess-shade: #3a0e0059;
   --shell-print: #c2340080;
   --shell-cavity: #1e0800;
-  --shell-tab: #d8470d;
-  --shell-tab-lit: #ff9a68;
-  --shell-tab-score: #7a20008c;
-  --shell-pool: #7a200066;
+  --shell-tab: #d83800;
+  --shell-tab-lit: #ff7a48;
+  --shell-tab-score: #6e1a008c;
+  --shell-pool: #86200066;
   /* The moulded grain of satin plastic: dark and light specks, drawn once as a tile. */
-  --shell-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .05 0 0 0 0 0 .7 0 0 0 -.3'/%3E%3C/filter%3E%3Cfilter id='l' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .85 0 0 0 0 .7 .6 0 0 0 -.27'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)'/%3E%3Crect width='240' height='240' filter='url(%23l)'/%3E%3C/svg%3E");
+  --shell-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .05 0 0 0 0 0 .7 0 0 0 -.3'/%3E%3C/filter%3E%3Cfilter id='l' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .8 0 0 0 0 .66 .5 0 0 0 -.24'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)'/%3E%3Crect width='240' height='240' filter='url(%23l)'/%3E%3C/svg%3E");
   --case: #1b1b1a;
   --case-empty: #0d0d0c;
   --ledge: #1e1d1b;
@@ -815,6 +817,20 @@
 .cassette-windowband { display: flex; align-items: center; justify-content: center; gap: 24px; }
 .cassette-reels { flex: none; inline-size: min(100%, 294px); block-size: auto; }
 
+/* The tape plays: the packs and hubs turn counter-clockwise, as seen from the front, each
+   at its own --reel-period (index.astro). Each turning group is a whole circle round its
+   hub, so the centre of its box is the hub's. The lamp's sheen, the glare, the frame and
+   the scale stay still. The reels turn only while the window is on screen
+   (src/scripts/cassette-reels.ts) and never under reduced motion. */
+.cassette-turn { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .cassette-turn { animation: cassette-reel var(--reel-period) linear infinite paused; }
+  .cassette-reels.is-playing .cassette-turn { animation-play-state: running; }
+}
+@keyframes cassette-reel {
+  to { transform: rotate(-360deg); }
+}
+
 .cassette-base { display: flex; align-items: flex-end; justify-content: center; inline-size: 100%; padding-block-start: 22px; }
 .cassette-block { flex: none; block-size: auto; }
 .cassette-block--full { display: none; }
@@ -834,7 +850,7 @@
   /* Room for grain and soft shadows from here up. */
   .cassette::before {
     background:
-      radial-gradient(1100px circle at 220px 80px, #ffffff26, #ffffff00),
+      radial-gradient(1100px circle at 220px 80px, #ffffff14, #ffffff00),
       var(--shell-grain),
       linear-gradient(135deg, var(--shell-light), var(--shell-dark)),
       var(--shell);

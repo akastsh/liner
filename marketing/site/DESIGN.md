@@ -29,9 +29,9 @@ colors:
     term-selected: "#30323d"
     term-bar: "#ff5a1f"
     term-live: "#7acb7a"
-    shell: "#f2551d"
-    shell-light: "#ff7232"
-    shell-dark: "#d8420a"
+    shell: "#f44200"
+    shell-light: "#ff5512"
+    shell-dark: "#dc3800"
     case: "#1b1b1a"
     case-empty: "#0d0d0c"
     ledge: "#1e1d1b"
@@ -123,17 +123,18 @@ The page must show which tape is real. Tape 01 is the example liner: a printed b
 
 **The lists (003).** "Keep a liner when" and "A chat is enough when" stand beside the shelf from 1340px and under it below that. The second list is set in the quieter grey.
 
-**The tall cassette (004).** One cassette standing upright: an orange shell, an off-white label that holds the whole section, a window between the two sides, and the raised block at the bottom edge. It is the only cassette drawn whole, and it is drawn to look real (round 11): one lamp, upper left, lights every part, so raised things are lit on the top and left and sunk things on the bottom and right. The shell is satin plastic with a fine moulded grain (finish C of three; matte read as a print, gloss as a toy). Its top edge shows the shell's thickness, the seam and two write-protect tabs. Four steel screws sit in sunk wells. The label lies in a recess with a border printed a little way in. The window is clear plastic over both reels and their packs of tape, the left pack fuller; no tape runs across it, as on a real cassette, and the tape shows in the three openings of the bottom block, with the felt pad on its spring in the middle one. Only the shell's height is stretched: every part keeps the size it has on a real tape of the same width. Below 700px the grain and the blurred shadows are left out and the bottom block is a plainer drawing. The label has two sides. Side A is the four steps of the first build, each with its command, what it writes and what you set or approve. Side B is the four upkeep commands. From 1100px each side is four columns whose rows line up (CSS subgrid); below that the tracks stack, two abreast from 700px.
+**The tall cassette (004).** One cassette standing upright: an orange shell, an off-white label that holds the whole section, a window between the two sides, and the raised block at the bottom edge. It is the only cassette drawn whole, and it is drawn to look real (round 11): one lamp, upper left, lights every part, so raised things are lit on the top and left and sunk things on the bottom and right. The shell is Liner's orange, `#ff4500`, moulded: it runs from `#ff5512` at the lit upper left to `#dc3800` at the lower right, one hue throughout, so beside the brand dot it reads as the same orange. It is satin plastic with a fine moulded grain (finish C of three; matte read as a print, gloss as a toy). Its highlights are kept low (round 12): the lit rims, the wash on the face, the bright lines on the seams and tabs and the glare on the window are a little light on orange plastic, never a pale peach. Its top edge shows the shell's thickness, the seam and two write-protect tabs. Four steel screws sit in sunk wells. The label lies in a recess with a border printed a little way in. The window is clear plastic over both reels and their packs of tape, the left pack fuller; no tape runs across it, as on a real cassette, and the tape shows in the three openings of the bottom block, with the felt pad on its spring in the middle one. The tape plays (see Motion): the hubs turn, and the packs with the faint arcs where they were wound a little unevenly, while the light on them stays where the lamp puts it. Only the shell's height is stretched: every part keeps the size it has on a real tape of the same width. Below 700px the grain and the blurred shadows are left out and the bottom block is a plainer drawing. The label has two sides. Side A is the four steps of the first build, each with its command, what it writes and what you set or approve. Side B is the four upkeep commands. From 1100px each side is four columns whose rows line up (CSS subgrid); below that the tracks stack, two abreast from 700px.
 
 ### Motion
 
-Only the shelf moves.
+Two things move: the shelf, and the reels of the tall cassette.
 
 - A shut spine lifts 12px on hover or keyboard focus (150ms).
 - Opening a tape slides the spines to their new places and settles the card (280ms each, `cubic-bezier(0.2, 0, 0, 1)`).
 - Under `prefers-reduced-motion: reduce` nothing travels: the card crossfades in 200ms.
+- The tall cassette's reels turn as a tape playing: both counter-clockwise, at one tape speed, so the full pack on the left takes 10.5s a turn and the thin pack on the right, 104/168 of its radius, 6.5s. The timing is linear and never stops between turns. Only what really turns moves (each hub with its teeth, and each pack with its marks); the sheen, the glare, the frame and the scale stay still. It is a CSS rotation on the SVG groups (`.cassette-turn`), centred on the hubs. The reels turn only while the window is on screen (`src/scripts/cassette-reels.ts`), stand still without scripts, and never turn under `prefers-reduced-motion: reduce`.
 
-Nothing animates on scroll or on load.
+Nothing else animates on scroll or on load.
 
 ### Copy
 

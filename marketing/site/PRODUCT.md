@@ -52,7 +52,7 @@ The emotional target is focused momentum. The home page should feel like a tool 
 
 Target WCAG AA contrast for body text, labels, links, code, and controls, on paper and on dark surfaces. On the home page, orange text on a paper sheet uses the darker `#c23400`; the dim text tokens of the docs were chosen to meet AA on the dark workspace and should not be darkened casually.
 
-Support reduced motion. The home page's only motion is the shelf of tapes, which crossfades under `prefers-reduced-motion: reduce`. The shelf is a tab list and works from the keyboard; without scripts its five cards show one under another.
+Support reduced motion. The home page has two motions: the shelf of tapes, which crossfades under `prefers-reduced-motion: reduce`, and the reels of the tall cassette, which turn slowly while the window is on screen and stand still under reduced motion. The shelf is a tab list and works from the keyboard; without scripts its five cards show one under another.
 
 Interactive controls need stable hit areas and accessible names. Copy buttons must keep a fixed width before and after the copied state so the layout does not jump.
 

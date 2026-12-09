@@ -293,3 +293,13 @@ What follows from it:
 Arturo asked for "a more realistic tape, something that looks real", took one more design pass on the round-ten drawing, and accepted the second pass (Paper, round 11) with finish C: satin plastic with a fine moulded grain. Section 004's cassette now has its real parts: the top edge with the seam and two write-protect tabs, four steel screws in sunk wells, the label in a recess with a printed border, a clear window between Side A and Side B showing both reels and their packs of tape, and the raised bottom block with the tape and the felt pad in its openings. One lamp, upper left, lights all of it. The copy is unchanged.
 
 Reason: the round-ten cassette had the right parts and proportions but read as flat: cog hubs, an empty dark window, screws pinned on top, a label that floated. Of the three finishes, matte read as a print of a tape and gloss as a toy; satin looks real up close and calm from a distance. No tape runs across the window because a real window shows none between the packs.
+
+## 2026-12-08 - The tall cassette moves to Liner's orange, with quieter highlights and turning reels
+
+On seeing the built cassette, Arturo asked for three changes: bring the colour closer to Liner's orange, take the highlights down a little, and make the tape roll.
+
+- The shell now runs from `#ff5512` at the lit corner to `#dc3800` at the far one, around `#ff4500`. It was `#ff7232` to `#d8420a`, which read paler than the brand dot. The edge, the tabs, the recess, the window's frame and the bottom block moved with it.
+- The lit rims, the wash on the face, the bright lines on seams and tabs, and the glare on the window are reduced, not removed. The finish is still satin plastic under one lamp.
+- The two reels turn counter-clockwise, as a tape playing. The full pack takes 10.5 seconds a turn and the thin pack 6.5, which is the same tape speed on both and about a third of a real tape's. Only the hubs and the packs turn; the sheen, the glare, the frame and the scale stay still. The reels turn only while the window is on screen, stand still without scripts, and never turn under reduced motion.
+
+Reason: the cassette is the page's one orange object, so it should be the brand's orange. A third of real speed keeps the motion calm beside text someone is reading.
