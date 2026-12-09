@@ -314,7 +314,7 @@ Reason: it now reads as Liner's orange object and the reels move calmly beside t
 
 Arturo asked two outside models (GPT Astra and Gemini Neon, both at high effort) to judge whether the page reads well, whether each section does its job and whether Liner is explained. Both said the voice and the order are right and the page was close. Arturo chose the widest of three fixes: errors, gaps and wording.
 
-- Errors: the navigator panel listed 27 of its 30 sources, so it gains the `Other 3` group the real navigator shows first, and says seven groups. Step 03 no longer names a "runner" nobody has met. The `local-sources/` row leads with what the folder is for and then says what this example keeps there.
+- Errors: the navigator panel listed 27 of its 30 sources, so it gains the `Other 3` group the real navigator shows first, and says seven groups. The footer no longer names a "runner" nobody has met. The `local-sources/` row leads with what the folder is for and then says what this example keeps there.
 - Gaps: the first paragraph says Liner is a command-line tool and who does what (you ask in chat, your agent runs Liner, you approve). The line under the install command says what it opens. The agents line shows on phones and explains MCP's part. The real tape's card quotes one rule from its synthesis. Step 04 says `liner use` shows the change before `--yes` writes it. The footer names `liner share` and what a `.mixtape` archive can hold.
 - Wording: the tree's rows, the two fit lists, the four steps and Side B say what each thing does in plain words.
 
