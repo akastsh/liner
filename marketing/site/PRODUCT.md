@@ -52,7 +52,7 @@ The emotional target is focused momentum. The home page should feel like a print
 
 Target WCAG AA contrast for body text, labels, links, code, and controls, on paper and on dark surfaces. On the home page, orange text on paper uses the darker `#c23400`; the dim text tokens of the docs were chosen to meet AA on the dark workspace and should not be darkened casually.
 
-Support reduced motion. The home page's only motion is the shelf of step tapes, which crossfades under `prefers-reduced-motion: reduce`. The shelf is a tab list and works from the keyboard; without scripts its four cards show one under another.
+Support reduced motion. The home page's only motion is the shelf of tapes, which crossfades under `prefers-reduced-motion: reduce`. The shelf is a tab list and works from the keyboard; without scripts its five cards show one under another.
 
 Interactive controls need stable hit areas and accessible names. Copy buttons must keep a fixed width before and after the copied state so the layout does not jump.
 
@@ -63,7 +63,7 @@ The page should avoid horizontal overflow on mobile and desktop. Long commands, 
 Landing page:
 
 - Purpose: explain what a liner is and drive a confident install.
-- Style: a paper page in seven numbered sections, with marker headings, mono text, a black band for the four steps, and terminal panels that reproduce the navigator. `DESIGN.md` has the rules.
+- Style: a paper page in five numbered sections, with marker headings, mono text, a black band for the shelf of liners, a tall cassette for the steps, and terminal panels that reproduce the navigator. `DESIGN.md` has the rules.
 - Risk: decoration that shows nothing, or copy and panels that drift from what the CLI and the navigator really do.
 - Not on this page: the Maintenance Adapter and Project Change Sets. The docs (`/docs/maintenance/`) and the changelog carry that story.
 

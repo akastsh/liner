@@ -88,8 +88,8 @@ def test_public_surface_validator_reports_homepage_section_budget_drift(
     homepage = root / "marketing/site/src/pages/index.astro"
     homepage.write_text(
         homepage.read_text(encoding="utf-8").replace(
-            'data-home-section="workflow"',
-            'data-home-section="workflow-extra"',
+            'data-home-section="shelf"',
+            'data-home-section="shelf-extra"',
         ),
         encoding="utf-8",
     )
@@ -97,4 +97,4 @@ def test_public_surface_validator_reports_homepage_section_budget_drift(
     result = _run(root)
 
     assert result.returncode != 0
-    assert "expected seven homepage narrative sections" in result.stderr
+    assert "expected five homepage narrative sections" in result.stderr

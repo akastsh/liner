@@ -11,7 +11,7 @@ Astro site for the Liner landing page, docs, and changelog.
 - Design system: `DESIGN.md`
 - Marketing copy guide: `MARKETING_COPY_BEST_PRACTICES.md`
 - Home page styling: `src/styles/home.css`
-- Home page scripts: `src/scripts/shelf.ts` (the step tapes), `src/scripts/tree-fold.ts` (the folder table on a phone), `src/scripts/copy-command.ts` (copy buttons)
+- Home page scripts: `src/scripts/shelf.ts` (the shelf of tapes), `src/scripts/tree-fold.ts` (the folder table on a phone), `src/scripts/copy-command.ts` (copy buttons)
 - Shared base, changelog and 404 styling: `src/styles/global.css`
 - Docs styling: `src/styles/starlight.css`
 - Layout shell and metadata: `src/layouts/BaseLayout.astro`
@@ -19,7 +19,7 @@ Astro site for the Liner landing page, docs, and changelog.
 - Install CTA command: `npx linersh`
 - Product version shown in the page: `1.2.1`, matching `packages/tui/package.json`
 
-The home page is a light, printed page in seven numbered sections (December 2026): ivory paper, headings in Permanent Marker, text in JetBrains Mono, one black band for the four steps, and terminal panels that reproduce the navigator. It shows one real liner, `designing-for-ai-uncertainty`, from the repository's `docs/examples/`. The public product story starts with the plain object: a folder on your machine that holds what your coding agent found. Internal nouns such as corpus, Operating Layer, Corpus Ready, and Project Complete stay off the page.
+The home page is a light, printed page in five numbered sections (December 2026): ivory paper, headings in Permanent Marker, text in JetBrains Mono, one black band for the shelf of liners, one tall cassette for the steps, and terminal panels that reproduce the navigator. It shows one real liner, `designing-for-ai-uncertainty`, from the repository's `docs/examples/`. The public product story starts with the plain object: a folder on your machine that holds what your coding agent found. Internal nouns such as corpus, Operating Layer, Corpus Ready, and Project Complete stay off the page.
 
 The docs use Starlight inside the same Astro app, and keep the dark terminal look the whole site had before: the shared header, compact mono navigation, orange active states, dark grid, shared command snippets, and shared file-tree components.
 
@@ -108,7 +108,7 @@ A      www    76.76.21.21
 - `public/sitemap.xml` is intentionally absent. `@astrojs/sitemap` generates sitemap output during build.
 - Copy buttons share `src/scripts/copy-command.ts`: a button with `data-copy-button` copies its `data-command` and fires `command-copied`, which the analytics script listens for.
 - The home page's terminal panels are text, not screenshots. Every string in them matches what the navigator prints (`packages/go-tui/internal/navigator/view.go`).
-- The home page sets `class="js"` on `<html>` in an inline head script. Without it the step cards stack and the folder table shows every row.
+- The home page sets `class="js"` on `<html>` in an inline head script. Without it the shelf's cards stack and the folder table shows every row.
 - PostHog is disabled on `localhost`, `127.0.0.1`, `::1`, and `.local` hosts.
 - PostHog tracks pageviews plus explicit high-intent events: install command copies, GitHub clicks, changelog clicks, project links, and outbound links.
 
@@ -148,9 +148,9 @@ npm run build
 rg -n "—|–|\\b[Bb]ut\\b|\\b[Nn]ot\\b|isn't|aren't|doesn't|don't|can't|couldn't|without|instead|rather than|Without" src/pages/index.astro src/layouts/BaseLayout.astro
 ```
 
-Read each hit. The check looks for em dashes and "not this, but this" framing, and it also catches plain negations. The home page has hits that should stay: text quoted from the product or the example liner (the navigator's health lines, the synthesis excerpt, the curator note), the real `--without-file` flag, and plain statements such as "Questions a liner couldn't answer become gaps".
+Read each hit. The check looks for em dashes and "not this, but this" framing, and it also catches plain negations. The home page has hits that should stay: text quoted from the product or the example liner (the navigator's health lines), the real `--without-file` flag, and plain statements such as "It doesn't change the sources or the synthesis" and "an idea, not built".
 
-For home page edits, also check the page at 390px and 1440px against `DESIGN.md`, open each step tape with the pointer and with the arrow keys and Enter, and run `uv run python scripts/validate-public-surfaces.py` from the repository root.
+For home page edits, also check the page at 390px and 1440px against `DESIGN.md`, open each tape on the shelf with the pointer and with the arrow keys and Enter, and run `uv run python scripts/validate-public-surfaces.py` from the repository root.
 
 For docs and changelog edits, also spot-check:
 

@@ -1,6 +1,6 @@
 /**
- * Section 003's shelf: four cassette spines that act as tabs. The open one
- * stands first with its card beside it; the others keep their numbered order.
+ * Section 003's shelf: five cassette spines that act as tabs, one for each liner.
+ * The open one stands first with its card beside it; the others keep their numbered order.
  * Arrow keys move along the shelf, Enter or Space opens the tape in focus.
  */
 const TRAVEL = 280;
@@ -17,7 +17,7 @@ export function bindShelf() {
     const cards = [...shelf.querySelectorAll<HTMLElement>("[data-card]")];
     if (tabs.length === 0 || tabs.length !== cards.length) return;
 
-    // The cards become tab panels only here: without scripts they are four plain cards under their own headings.
+    // The cards become tab panels only here: without scripts they are five plain cards under their own headings.
     cards.forEach((card, at) => {
       card.setAttribute("role", "tabpanel");
       card.setAttribute("aria-labelledby", tabs[at].id);

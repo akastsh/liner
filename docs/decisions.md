@@ -252,3 +252,21 @@ What follows from it:
 - `marketing/site/DESIGN.md` and `PRODUCT.md` used to forbid cream grounds and editorial pages. They now describe two looks: the paper home page, and the dark terminal manual that the docs, the changelog and the 404 page keep. Moving those pages across is a separate decision.
 - The home page no longer tells the Maintenance Adapter story (the adapter install command, Project Change Sets, Change Receipts). The approved design has no section for it. `scripts/validate-public-surfaces.py` now requires that story of the docs and the changelog only, and requires the home page's seven new section keys.
 - The mock-ups' copy was checked against the code before it was built, and corrected where it was wrong: the approvals happen in the order synthesis, source list, instructions; the Gather step has no approval of its own; `liner research improve` needs the liner's name; `liner test start` needs `--without-file` and `--with-file`; the navigator's key hints include `o open`, and the source view says `scroll` and `back`; the folder tree draws its last entries with `└─`.
+
+## 2026-12-08 - The home page drops to five sections; each tape is one liner
+
+Arturo reviewed the built seven-section page and asked for the sections to be revisited before accepting it. He chose the ninth round of mock-ups, without its proposed "What the next agent gets" section. The page now has five sections:
+
+- 003 "A shelf of liners". Each tape on the shelf is one liner. Tape 01 is the real example, `designing-for-ai-uncertainty`, with its counts and a link to its folder. Tapes 02 to 04 are the three example jobs the old section 006 listed, marked "an idea, not built". Tape 05 is blank, for the visitor's job. The two lists, "Keep a liner when" and "A chat is enough when", moved beside the shelf.
+- 004 "Build a liner. Improve it with use." One tall black cassette with a white label. Side A is the four steps of the first build, which used to be the shelf. Side B is the four upkeep commands.
+- "Follow a point to its source" and "The right size of work" are gone.
+
+Reason: Arturo found that the tapes work better as different liners a visitor could build than as steps, that the source section took a lot of room without saying much, and that the steps and the upkeep belong on one cassette.
+
+What follows from it:
+
+- The mock-up said tape 01 "ships with Liner". It doesn't: the example is in the repository's `docs/examples/`, and the npm and Python packages don't include it. The page says "a real liner" and that it sits in Liner's repository.
+- An idea tape never shows a count, a date or a link, so nobody takes it for a liner that exists (`marketing/site/PRODUCT.md`, principle 5).
+- Tape 05's card was not in the mock-up. It was written for the build, so the fifth tape opens like the others.
+- `scripts/validate-public-surfaces.py` now expects five `data-home-section` keys: `first-screen`, `inside-a-liner`, `shelf`, `build-and-improve`, `install`. The `use-cases` anchor moved to the shelf.
+

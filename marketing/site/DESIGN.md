@@ -57,35 +57,33 @@ typography:
 
 The site has two looks. The home page is a light, printed page: ivory paper, headings written in marker, text in mono, one black band, and terminal panels that show the product. The docs and the changelog are still the dark terminal manual they were before December 2026. Each look is described below. Don't mix them on one page.
 
-Arturo approved the home page direction in December 2026, from the Paper file "Site review — Liner editorial direction" (round 8). Its values in `src/styles/home.css` were read from that file.
+Arturo approved the home page direction in December 2026, from the Paper file "Site review — Liner editorial direction" (round 8, and round 9 for sections 003 and 004). Its values in `src/styles/home.css` were read from that file.
 
 ## 1. The home page
 
 ### What it is
 
-Seven numbered sections and a footer. Each section shows one thing a visitor can check: the folder, the files, the steps, a source, the upkeep commands, when to use it, and how to install it.
+Five numbered sections and a footer. Each section shows one thing a visitor can check: the folder, the files, a real liner beside ideas for others, the commands that build and keep one, and how to install it.
 
 | No. | Section | What it shows |
 | --- | --- | --- |
 | 001 | First screen | The headline, the example folder, three commands, the install command, and the navigator's view of the example liner |
 | 002 | Inside a liner | The folder as a table: path, when an agent reads it, what it holds |
-| 003 | From research to reuse | Four steps as cassette spines on a black band |
-| 004 | Follow a point to its source | A paragraph of the synthesis, and the source it cites, open in the navigator's reader |
-| 005 | Liners improve with use | The long cassette, side B: four upkeep commands |
-| 006 | The right size of work | When to keep a liner, when a chat is enough, three example jobs |
-| 007 | Start here | The install command and the install panel |
+| 003 | A shelf of liners | Five cassette spines on a black band, each one liner: the real example, three ideas and a blank. Beside them, when to keep a liner and when a chat is enough |
+| 004 | Build a liner. Improve it with use. | The tall cassette: side A is the four steps of the first build, side B the four upkeep commands |
+| 005 | Start here | The install command and the install panel |
 
-The validator `scripts/validate-public-surfaces.py` checks these seven `data-home-section` keys, in this order.
+The validator `scripts/validate-public-surfaces.py` checks these five `data-home-section` keys, in this order.
 
 ### Colour
 
-- **Paper** (`#f4f3ed`) is the page. **Card** (`#fbfaf6`) is a sheet lying on it, such as the excerpt and the open step card. **Tile** (`#eceae2`) is the example rows.
+- **Paper** (`#f4f3ed`) is the page. **Card** (`#fbfaf6`) is a sheet lying on it: the open tape's card, the stickers on the idea tapes, and the label of the tall cassette.
 - **Ink** (`#0a0a0a`) is text and the firm rules. Headings use the slightly softer `#2a2925`, body notes `#3d3c38`, labels and metadata `#5b5a55`.
-- **Orange** is the only accent. On dark surfaces it is `#ff4500`. On paper it is the darker `#c23400`, because `#ff4500` on paper fails contrast for text. Orange marks commands, the install path, the link in the excerpt and the arrow to its source. Nothing else.
-- **Black band** (`#000000`) appears once, behind the steps. **Terminal black** (`#050505`) is the three panels and the cassette label.
-- The four spine colours (yellow, pink, blue, green) belong to the four step tapes and appear nowhere else. They tell the tapes apart; they carry no other meaning.
+- **Orange** is the only accent. On dark surfaces it is `#ff4500`. On paper it is the darker `#c23400`, because `#ff4500` on paper fails contrast for text. Orange marks commands, the install path and the link to the example liner. Nothing else.
+- **Black band** (`#000000`) appears once, behind the shelf. **Terminal black** (`#050505`) is the two panels and the install pill. The tall cassette's shell is ink (`#0a0a0a`) and its label is card white.
+- The four spine colours (yellow, pink, blue, green) belong to the first four tapes on the shelf and appear nowhere else. They tell the tapes apart; they carry no other meaning. The fifth tape, the blank, is the dark shell `#2f2e2b`.
 
-The faint grey `#8a8880` is about 3.2:1 on paper. It is only for the tree's branch lines, which are drawing and not text. Don't set text in it: the excerpt's line numbers were drawn in it and are built in the muted `#5b5a55` instead.
+The faint grey `#8a8880` is about 3.2:1 on paper. It is only for the tree's branch lines, which are drawing and not text. Don't set text in it: use the muted `#5b5a55`.
 
 ### Type
 
@@ -102,24 +100,24 @@ Sizes are tokens at the top of `home.css` (`--text-*`). Fluid sizes use `cqw`, t
 - Terminal panels run off the right edge of the page. Their text stops 12px short of the gutter.
 - Sections are separated by a hairline or by a change of ground, never by a card.
 - The section number sits top right of each section.
-- The structure changes at two widths: 820px (the shelf stands upright; lists sit side by side) and 1100px (side columns, the terminal panels beside the text, the tree as a real table). `.wide-only` and `.narrow-only` switch at 1100px.
-- Corners are square. The exceptions are drawings of real objects: the install pill (6px), and the cassette shell and its label.
+- The structure changes at two widths: 900px (the shelf stands upright; lists sit side by side) and 1100px (side columns, the terminal panels beside the text, the tree as a real table). `.wide-only` and `.narrow-only` switch at 1100px.
+- Corners are square. The exceptions are drawings of real objects: the install pill (6px), and the tall cassette's shell and label.
 
 ### Components
 
-**Install pill.** A black pill with `$ npx linersh`, a hand-drawn underline, and a fixed-width Copy button. It appears in 001 and 007 and uses the shared copy script (`src/scripts/copy-command.ts`, hooks `data-copy-button`, `data-command`).
+**Install pill.** A black pill with `$ npx linersh`, a hand-drawn underline, and a fixed-width Copy button. It appears in 001 and 005 and uses the shared copy script (`src/scripts/copy-command.ts`, hooks `data-copy-button`, `data-command`).
 
-**Terminal panel.** A black panel that reproduces what the navigator prints: the breadcrumb, `* live` or the line count, the rows, the key hints. Every string in it must match `packages/go-tui/internal/navigator/view.go`. The source panel in 004 is the reader (`renderReader`) open on source 19 at its first line: the yellow evidence line, the title in bold, then the saved file's lines with `#` and `**` removed, wrapped as the reader wraps them. Nothing is left out or tidied, so the repeated author names stay; on a phone the panel is a shorter window and the note runs on below its edge. A panel is a picture of the product, so it never holds marketing copy.
+**Terminal panel.** A black panel that reproduces what the navigator prints: the breadcrumb, `* live` or the line count, the rows, the key hints. Every string in it must match `packages/go-tui/internal/navigator/view.go`. A panel is a picture of the product, so it never holds marketing copy.
 
 **Tree table (002).** A real `<table>`. On a phone each row is a block with the description under the path, and the five less important rows fold behind "Show all" (`src/scripts/tree-fold.ts`). Without scripts every row shows.
 
-**The shelf (003).** Four cassette spines choose between four step cards. It is an ARIA tab list: arrow keys move focus along the spines as they stand, Home and End jump to the ends, Enter or Space opens the focused tape. Opening a tape moves its spine to the first place and the others close up in numbered order. `src/scripts/shelf.ts` runs the move. Without scripts the four cards stack and the spines are hidden.
+**The shelf (003).** Five cassette spines choose between five cards, and each tape is one liner. It is an ARIA tab list: arrow keys move focus along the spines as they stand, Home and End jump to the ends, Enter or Space opens the focused tape. Opening a tape moves its spine to the first place and the others close up in numbered order. `src/scripts/shelf.ts` runs the move. The cards share one place as tall as the tallest of them, so the shelf keeps its height. Without scripts the five cards stack and the spines are hidden.
 
-**Excerpt and arrow (004).** A sheet with real lines from the example synthesis, keeping its file's line numbers, and an orange arrow to the terminal panel of the source it cites.
+The page must show which tape is real. Tape 01 is the example liner: a printed black label with its folder name, its dates, its real counts and a link to its folder. Tapes 02 to 04 are ideas nobody has built: a white sticker written in marker, the words "an idea, not built", a dashed rule under the title, no counts, and the command that would start it. Tape 05 is the visitor's: a dark shell with an empty dashed sticker. Don't give an idea tape a count, a date or a link.
 
-**The long cassette (005).** One cassette lying on its side: a dark shell, a black label with the section inside it, and the tape window below. It is the only cassette drawn whole.
+**The lists (003).** "Keep a liner when" and "A chat is enough when" stand beside the shelf from 1340px and under it below that. The second list is set in the band's muted grey.
 
-**Example rows (006).** Three rows on tile, each with a black bar at its left edge, offset from each other like tapes on a shelf. The bar is the tape's edge; don't reuse it as a general accent stripe.
+**The tall cassette (004).** One cassette standing upright: an ink shell, a card-white label that holds the whole section, and the tape window below. It is the only cassette drawn whole. The label has two sides. Side A is the four steps of the first build, each with its command, what it writes and what you set or approve. Side B is the four upkeep commands. From 1100px each side is four columns whose rows line up (CSS subgrid); below that the tracks stack, two abreast from 700px.
 
 ### Motion
 
@@ -134,7 +132,7 @@ Nothing animates on scroll or on load.
 ### Copy
 
 - Every command, file name, key hint and number on the page is checked against the code and the example liner (`docs/examples/designing-for-ai-uncertainty/`) before it ships. Don't write them from memory.
-- Text inside a terminal panel, the excerpt and the source's curator note is quoted from the product or from the example's files. Don't edit it for style.
+- Text inside a terminal panel, and the job on the real tape's card, is quoted from the product or from the example's files. Don't edit it for style.
 - No em dashes and no "not this, but this" framing. See `MARKETING_COPY_BEST_PRACTICES.md`.
 
 ## 2. The docs and the changelog

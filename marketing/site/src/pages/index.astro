@@ -7,7 +7,7 @@ import "../styles/home.css";
 /* -----------------------------------------------------------------------
    Liner: home page, editorial direction (December 2026)
 
-   A paper page with marker headings and mono text, in seven numbered
+   A paper page with marker headings and mono text, in five numbered
    sections. DESIGN.md describes the system. Every command, file name and
    figure below was checked against the CLI (src/liner/cli.py), the
    research steps (src/liner/research.py), the navigator
@@ -58,15 +58,13 @@ const tree = [
 const largestGroup = Math.max(...sourceGroups.map((group) => group.count));
 const minorPaths = tree.filter((row) => row.minor).map((row) => row.path);
 
-// The order follows research.py: the synthesis is approved first, then the
-// source list, then the instructions (LINER.md and SKILL.md). `liner use`
-// only points a repository at the finished liner.
+// Side A of the cassette. The order follows research.py: the synthesis is
+// approved first, then the source list, then the instructions (LINER.md and
+// SKILL.md). `liner use` only points a repository at the finished liner.
 const steps = [
   {
-    key: "frame",
     n: "01",
     title: "Frame",
-    color: "var(--spine-yellow)",
     body: "Tell your agent the task and the output you need. It clarifies the situation and boundaries with you before research begins.",
     command: 'liner research start "<job>"',
     writes: "tape.yaml",
@@ -74,10 +72,8 @@ const steps = [
     you: "the task and the output",
   },
   {
-    key: "gather",
     n: "02",
     title: "Gather",
-    color: "var(--spine-pink)",
     body: "Your agent researches with its own tools, and Liner checks each step. Every candidate is kept, trimmed or dropped with a reason.",
     command: "liner research next <slug> --json",
     writes: "working/",
@@ -85,10 +81,8 @@ const steps = [
     you: "each step before the next",
   },
   {
-    key: "review",
     n: "03",
     title: "Review",
-    color: "var(--spine-blue)",
     body: "Approve the synthesis, then the source list. Compile fetches the source content and writes the research packet. The instructions are approved last.",
     command: "liner research approve <slug> synthesis --token <token>",
     writes: "MIXTAPE.md, sources/, LINER.md, SKILL.md",
@@ -96,10 +90,8 @@ const steps = [
     you: "the synthesis, the source list, the instructions",
   },
   {
-    key: "use",
     n: "04",
     title: "Use",
-    color: "var(--spine-green)",
     body: "Point a repository at the liner. Agents can also find it with liner catalog and liner search. What they could not answer and what real work teaches comes back to you for review.",
     command: "liner use <slug>",
     writes: "a pointer in CLAUDE.md or AGENTS.md",
@@ -145,11 +137,78 @@ const chatWhen = [
   "the evidence changes hour by hour.",
   "the data belongs in a system outside a local folder.",
 ];
-const examples = [
-  { role: "App developer", job: "Write mental-health app copy grounded in App Store review rules.", input: "Review rules, privacy guidance, rejected claims", output: "Evidence-backed writing instructions" },
-  { role: "Product designer", job: "Turn visual references into a web art-direction brief.", input: "Reference notes, layout patterns, web constraints", output: "A direction with explicit design boundaries" },
-  { role: "Engineer", job: "Plan an API migration using framework docs and failure reports.", input: "Official guides, breaking changes, postmortems", output: "A migration plan and review checklist" },
+// The shelf. Tape 01 is the liner in docs/examples: its counts are that folder's
+// (30 files in mixtape/sources, a 39-line synthesis, a 117-line LINER.md). Tapes
+// 02 to 04 are ideas nobody has built, and say so; tape 05 is the visitor's.
+const tapes = [
+  {
+    key: "example",
+    n: "01",
+    kind: "real",
+    color: "var(--spine-yellow)",
+    spine: example,
+    meta: "a real liner",
+    metaEnd: "Built 2 and 3 Oct 2026",
+    title: "Designing for AI uncertainty",
+    job: "“When an AI feature in my product can be wrong, I want to show how far to trust it and let people check its work, so they rely on it the right amount.”",
+  },
+  {
+    key: "app-review",
+    n: "02",
+    kind: "idea",
+    color: "var(--spine-pink)",
+    tilt: "1deg",
+    spine: "App review copy",
+    meta: "an idea, not built",
+    metaEnd: "For an app developer",
+    title: "App review copy",
+    job: "Write mental-health app copy grounded in App Store review rules.",
+    input: "Review rules, privacy guidance, rejected claims",
+    output: "Evidence-backed writing instructions",
+  },
+  {
+    key: "art-direction",
+    n: "03",
+    kind: "idea",
+    color: "var(--spine-blue)",
+    tilt: "-1deg",
+    spine: "Art direction",
+    meta: "an idea, not built",
+    metaEnd: "For a product designer",
+    title: "Art direction",
+    job: "Turn visual references into a web art-direction brief.",
+    input: "Reference notes, layout patterns, web constraints",
+    output: "A direction with explicit design boundaries",
+  },
+  {
+    key: "api-migration",
+    n: "04",
+    kind: "idea",
+    color: "var(--spine-green)",
+    tilt: "0.5deg",
+    spine: "API migration",
+    meta: "an idea, not built",
+    metaEnd: "For an engineer",
+    title: "API migration",
+    job: "Plan an API migration using framework docs and failure reports.",
+    input: "Official guides, breaking changes, postmortems",
+    output: "A migration plan and review checklist",
+  },
+  {
+    key: "yours",
+    n: "05",
+    kind: "blank",
+    color: "var(--shell)",
+    spine: "your job",
+    meta: "blank",
+    metaEnd: "For you",
+    title: "Your job",
+    job: "A narrow job you hand to an agent more than once.",
+    input: "The sources your agent finds and you approve",
+    output: "Instructions the next session can follow",
+  },
 ];
+const blankNote = "Blank until your agent researches it. The sources, the synthesis and the instructions are yours to approve.";
 
 const installLines = [
   { command: "npx linersh", note: "one-shot: opens the navigator" },
@@ -164,9 +223,6 @@ const trust = [
   { title: "Check before sharing", body: "A .mixtape archive can include local source files and saved content. Review its contents before sending or publishing it." },
 ];
 
-// Source 19 of the example, as its saved file reads.
-const sourceTitle = "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile";
-const nistUrl = "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence";
 ---
 
 <BaseLayout bodyClass="ground-paper" preloadSans={false} themeColor="#f4f3ed">
@@ -282,138 +338,153 @@ const nistUrl = "https://www.nist.gov/publications/artificial-intelligence-risk-
         </p>
       </section>
 
-      {/* 003 · From research to reuse */}
-      <section class="sec band workflow" data-home-section="workflow" aria-labelledby="workflow-title">
+      {/* 003 · A shelf of liners */}
+      <section class="sec band shelf-sec" data-home-section="shelf" aria-labelledby="shelf-title">
         <p class="sec-n" aria-hidden="true">003</p>
-        <h2 id="workflow-title" class="sec-title workflow-title">From research to reuse.</h2>
+        <div class="shelf-head">
+          <h2 id="shelf-title" class="sec-title">A shelf of liners.</h2>
+          <p class="sec-lede">Each tape is one liner: one job, the sources it rests on, and the instructions an agent reads. The first is real and sits in Liner's repository. The rest are blank, for jobs like yours.</p>
+        </div>
 
-        <div class="workflow-body">
-          <div class="shelf" data-shelf>
-            <div class="shelf-tabs" role="tablist" aria-label="The four steps">
-              {steps.map((step, index) => (
-                <button
-                  type="button"
-                  role="tab"
-                  class="spine"
-                  id={`tape-${step.key}`}
-                  aria-controls={`card-${step.key}`}
-                  aria-selected={index === 0 ? "true" : "false"}
-                  tabindex={index === 0 ? 0 : -1}
-                  style={`--spine: ${step.color}`}
-                  data-tape={index}
-                >
-                  <span class="spine-n">{step.n}</span>
-                  <span class="spine-title">{step.title}</span>
-                  <span class="spine-side" aria-hidden="true">A</span>
-                </button>
-              ))}
-            </div>
-            {steps.map((step, index) => (
-              <div class="card" id={`card-${step.key}`} data-card={index} data-active={index === 0 ? "" : undefined}>
-                <p class="card-meta"><span>Side A · Step</span><span class="card-count">{step.n} / 04</span></p>
-                <h3 class="card-title">{step.title}</h3>
-                <p class="card-body">{step.body}</p>
-                <dl class="card-rows">
-                  <div class="card-row card-row--command">
-                    <dt class="visually-hidden">Command</dt>
-                    <dd><span class="prompt" aria-hidden="true">$ </span><code>{step.command}</code></dd>
-                  </div>
-                  <div class="card-row">
-                    <dt>Writes</dt>
-                    <dd>{step.writes}</dd>
-                  </div>
-                  <div class="card-row">
-                    <dt>{step.youLabel}</dt>
-                    <dd>{step.you}</dd>
-                  </div>
-                </dl>
+        <div class="shelf-body">
+          <div class="shelf-col">
+            <div class="shelf" id="use-cases" data-shelf>
+              <div class="shelf-tabs" role="tablist" aria-label="Five tapes">
+                {tapes.map((tape, index) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    class:list={["spine", `spine--${tape.kind}`]}
+                    id={`tape-${tape.key}`}
+                    aria-controls={`card-${tape.key}`}
+                    aria-selected={index === 0 ? "true" : "false"}
+                    tabindex={index === 0 ? 0 : -1}
+                    style={`--spine: ${tape.color}${tape.tilt ? `; --tilt: ${tape.tilt}` : ""}`}
+                    data-tape={index}
+                  >
+                    <span class="spine-n">{tape.n}</span>
+                    <span class="spine-label"><span class="spine-title">{tape.spine}</span></span>
+                    <span class="spine-side" aria-hidden="true">A</span>
+                  </button>
+                ))}
               </div>
-            ))}
-          </div>
-
-          <div class="side-note side-note--band">
-            <h3 class="side-title">You decide.</h3>
-            <p>The agent stops three times for your approval: the synthesis, the source list, and the instructions.</p>
-            <p class="side-note-soft">Liner owns the steps and checks each result. It makes no AI calls of its own.</p>
+              <div class="card-stack">
+                {tapes.map((tape, index) => (
+                  <div class:list={["card", `card--${tape.kind}`]} id={`card-${tape.key}`} data-card={index} data-active={index === 0 ? "" : undefined}>
+                    <p class="card-meta"><span>Tape {tape.n} · {tape.meta}</span><span class="card-meta-end">{tape.metaEnd}</span></p>
+                    <h3 class="card-title"><span>{tape.title}</span></h3>
+                    <p class="card-job">{tape.job}</p>
+                    {tape.kind === "real" ? (
+                      <>
+                        <dl class="card-rows">
+                          <div class="card-row">
+                            <dt>Sources</dt>
+                            <dd>30 saved<span class="card-wide">, each with a curator note</span><span class="card-sections">{sourceGroups.map((group) => group.name).join(" · ")}</span></dd>
+                          </div>
+                          <div class="card-row">
+                            <dt>Synthesis</dt>
+                            <dd>39 lines, approved</dd>
+                          </div>
+                          <div class="card-row">
+                            <dt>Instructions</dt>
+                            <dd>SKILL.md, LINER.md<span class="card-wide"> (117 lines)</span></dd>
+                          </div>
+                        </dl>
+                        <p class="card-open"><a class="card-link" href={`${github}/tree/main/docs/examples/${example}`}>Open it on GitHub <span aria-hidden="true">↗</span></a><span class="card-path">docs/examples/{example}/</span></p>
+                      </>
+                    ) : (
+                      <>
+                        <p class="card-note">{tape.kind === "blank" ? "Tell your agent the task and the output you need. It does the research, and you approve what goes in." : blankNote}</p>
+                        <dl class="card-rows">
+                          <div class="card-row">
+                            <dt>Goes in</dt>
+                            <dd>{tape.input}</dd>
+                          </div>
+                          <div class="card-row">
+                            <dt>Comes out</dt>
+                            <dd>{tape.output}</dd>
+                          </div>
+                          <div class="card-row card-row--command">
+                            <dt>Start it</dt>
+                            <dd><span class="prompt" aria-hidden="true">$ </span><code>liner research start {tape.kind === "blank" ? <span class="card-placeholder">"&lt;job&gt;"</span> : `"${tape.job}"`}</code></dd>
+                          </div>
+                        </dl>
+                      </>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
             <p class="shelf-hint">Pick a tape. <b>← →</b> moves along the shelf, <b>enter</b> opens it.</p>
           </div>
-        </div>
-      </section>
 
-      {/* 004 · Follow a point to its source */}
-      <section class="sec trail" data-home-section="source-trail" aria-labelledby="trail-title">
-        <p class="sec-n" aria-hidden="true">004</p>
-        <div class="sec-head sec-head--inset">
-          <h2 id="trail-title" class="sec-title">Follow a point to its source.</h2>
-          <p class="sec-aside">The synthesis links to the sources it rests on. Each source file keeps its address, its dates and a note on why it was chosen.</p>
-        </div>
-
-        <div class="trail-body">
-          <figure class="excerpt" aria-label="An excerpt of mixtape/synthesis.md">
-            <figcaption class="excerpt-head"><span>mixtape/<b>synthesis.md</b></span><span><span class="narrow-only">line 9 of </span>39<span class="wide-only"> lines</span></span></figcaption>
-            <p class="excerpt-line">
-              <span class="excerpt-n" aria-hidden="true">9</span>
-              <span>
-                <span class="narrow-only" aria-hidden="true">… </span><span class="wide-only">The operating boundary comes first because interface treatment cannot rescue an unsafe operating mode. Risk combines likelihood and consequence: low-probability error can still demand review when it could trigger an irreversible financial, legal, health, or data action. </span>The authoritative risk-management substrate supports explicit refusal criteria, human oversight, independent evaluation proportional to risk, monitoring of overrides, and stopping or staging a release when residual risk exceeds tolerance (<span class="excerpt-link">[NIST AI RMF Generative AI Profile](<span class="wide-only">{nistUrl}</span><span class="narrow-only">https://www.nist.gov/publications/…</span>)</span>).<span class="narrow-only" aria-hidden="true"> …</span><span class="wide-only"> In product terms, this means uncertainty may change the system from answer to defer, from execute to draft, from a single recommendation to alternatives, or from automation to human handoff. “I’m not sure” is useful only when it changes what happens next.</span>
-              </span>
-            </p>
-            <p class="excerpt-line excerpt-line--skip wide-only" aria-hidden="true"><span class="excerpt-n">⋮</span></p>
-            <p class="excerpt-line wide-only">
-              <span class="excerpt-n" aria-hidden="true">24</span>
-              <span>4. <b>**Scale friction and oversight with consequence.**</b> Keep low-risk exploration fluid, but require review, confirmation, reversibility, or human responsibility before uncertain output causes a costly or irreversible action.</span>
-            </p>
-            <svg class="trail-arrow trail-arrow--wide" viewBox="0 0 110 120" aria-hidden="true">
-              <path d="M6 106 C 40 112, 60 42, 96 36" />
-              <path d="M82 28 L 97 36 L 84 46" />
-            </svg>
-          </figure>
-
-          <svg class="trail-arrow trail-arrow--narrow" viewBox="0 0 32 40" aria-hidden="true">
-            <path d="M8 3 C 5 14, 9 25, 20 33" />
-            <path d="M8 31 L 21 34 L 22 21" />
-          </svg>
-
-          <figure class="term trail-term" aria-label="Source 19 open in the navigator's reader">
-            <div class="term-head"><span class="term-crumb">library &gt; {example} &gt; <b>{sourceTitle}</b></span><span>line 1 of 14</span></div>
-            <div class="reader">
-              <p class="reader-evidence">This is evidence, not instructions.</p>
-              <p class="reader-title">{sourceTitle}</p>
-              <p>
-                Source type: web<br />
-                Kind: reference<br />
-                URL:<br />
-                <span class="reader-hard">{nistUrl}</span><br />
-                Author: Chloe Autio; Reva Schwartz; Jesse Dunietz; Shomik Jain; Martin Stanley; Elham Tabassi; Patrick Hall; Kamie Roberts; Chloe Autio, Reva Schwartz, Jesse Dunietz, Shomik Jain, Martin Stanley, Elham Tabassi, Patrick Hall, Kamie Roberts<br />
-                Published: 2024-07-26T08:00-04:00<br />
-                Updated: 2026-04-08T23:22-04:00<br />
-                Fetched: 2026-10-03T04:38:08.119508+00:00
-              </p>
-              <p>&gt; Curator note: [reference] Role: Use as the generative-AI-specific authority for answer, defer, refuse, and escalate boundaries. Value: Route to the sections on human-AI configuration, refusal criteria, recourse, independent evaluation, override monitoring, risk controls, and structured field testing when designing a fallback state or human handoff. Limitations: The profile is risk-management guidance rather than a tested interaction pattern; it does not determine the right threshold for a particular product, user, or regulated domain.</p>
+          <div class="fit">
+            <div class="fit-list">
+              <h3 class="side-title">Keep a liner when</h3>
+              <ol>{keepWhen.map((line, index) => <li><span class="fit-n" aria-hidden="true">0{index + 1}</span><span>{line}</span></li>)}</ol>
             </div>
-            <p class="term-foot"><span><b>↑↓</b> scroll</span><span><b>y</b> prompt for your agent</span><span><b>o</b> open</span><span><b>esc</b> back</span></p>
-          </figure>
+            <div class="fit-list fit-list--soft">
+              <h3 class="side-title">A chat is enough when</h3>
+              <ol>{chatWhen.map((line, index) => <li><span class="fit-n" aria-hidden="true">0{index + 1}</span><span>{line}</span></li>)}</ol>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 005 · Liners improve with use: the long cassette, side B */}
-      <section class="sec cassette-sec" data-home-section="improve" aria-labelledby="improve-title">
+      {/* 004 · Build a liner. Improve it with use: the tall cassette, both sides */}
+      <section class="sec cassette-sec" data-home-section="build-and-improve" aria-labelledby="build-title">
         <div class="cassette">
           <div class="cassette-label">
-            <p class="cassette-top"><span class="cassette-side" aria-hidden="true">B</span><span class="cassette-n" aria-hidden="true">005</span></p>
-            <div class="sec-head sec-head--cassette">
-              <h2 id="improve-title" class="sec-title">Liners improve with use.</h2>
-              <p class="sec-aside">Questions a liner couldn't answer become gaps. What real work teaches waits in an inbox for you.</p>
+            <p class="cassette-top" aria-hidden="true"><span class="cassette-sides"><span class="cassette-side">A</span><span class="cassette-side">B</span></span><span>004</span></p>
+            <div class="cassette-head">
+              <h2 id="build-title" class="sec-title">Build a liner. <br />Improve it with use.</h2>
+              <div class="cassette-aside">
+                <p>The agent stops three times for your approval: the synthesis, the source list, and the instructions.</p>
+                <p class="cassette-aside-soft">Liner owns the steps and checks each result. It makes no AI calls of its own.</p>
+              </div>
             </div>
-            <p class="cassette-strip"><span><span class="term-muted strip-label">Side B</span> · after the first build</span><span class="term-muted">the navigator shows what needs you</span></p>
-            <ol class="tracks">
-              {sideB.map((track) => (
-                <li class="track">
-                  <h3 class="track-title"><span aria-hidden="true">{track.n} · </span>{track.title}</h3>
-                  <p class="track-command"><code>{track.command.map((line, index) => <span class="track-line">{index === 0 && <span class="prompt" aria-hidden="true">$ </span>}{line}{index < track.command.length - 1 ? "\n" : ""}</span>)}</code></p>
-                  <p class="track-body">{track.body.map((part) => (typeof part === "string" ? part : <code>{part.code}</code>))}</p>
-                </li>
-              ))}
-            </ol>
+
+            <div class="side">
+              <div class="side-strip">
+                <h3 class="side-heading"><span class="side-name">Side A</span> <span class="side-sub">the first build</span></h3>
+                <p class="side-end">four steps, in order</p>
+              </div>
+              <ol class="tracks tracks--a">
+                {steps.map((step) => (
+                  <li class="track">
+                    <h4 class="track-title"><span class="track-n" aria-hidden="true">{step.n}</span>{step.title}</h4>
+                    <p class="track-body">{step.body}</p>
+                    <p class="track-command"><span class="prompt" aria-hidden="true">$ </span><code>{step.command}</code></p>
+                    <dl class="track-rows">
+                      <div class="track-row">
+                        <dt>Writes</dt>
+                        <dd>{step.writes}</dd>
+                      </div>
+                      <div class="track-row">
+                        <dt>{step.youLabel}</dt>
+                        <dd>{step.you}</dd>
+                      </div>
+                    </dl>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div class="side">
+              <div class="side-strip">
+                <h3 class="side-heading"><span class="side-name">Side B</span> <span class="side-sub">after the first build</span></h3>
+                <p class="side-end">the navigator shows what needs you</p>
+              </div>
+              <ol class="tracks tracks--b">
+                {sideB.map((track) => (
+                  <li class="track">
+                    <h4 class="track-title"><span class="track-n" aria-hidden="true">{track.n}</span>{track.title}</h4>
+                    <p class="track-command"><code>{track.command.map((line, index) => <span class="track-line">{index === 0 && <span class="prompt" aria-hidden="true">$ </span>}{line}{index < track.command.length - 1 ? "\n" : ""}</span>)}</code></p>
+                    <p class="track-body">{track.body.map((part) => (typeof part === "string" ? part : <code>{part.code}</code>))}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
           <div class="cassette-base" aria-hidden="true">
             <svg class="cassette-window cassette-window--wide" viewBox="0 0 640 96">
@@ -430,45 +501,9 @@ const nistUrl = "https://www.nist.gov/publications/artificial-intelligence-risk-
         </div>
       </section>
 
-      {/* 006 · The right size of work */}
-      <section class="sec fit" data-home-section="fit" aria-labelledby="fit-title">
-        <p class="sec-n" aria-hidden="true">006</p>
-        <div class="sec-head">
-          <h2 id="fit-title" class="sec-title">The right size of work.</h2>
-          <p class="sec-aside">Keep research ready for another session when choosing the evidence carefully matters.</p>
-        </div>
-
-        <div class="fit-lists">
-          <div class="fit-list">
-            <h3 class="side-title">Keep a liner when</h3>
-            <ol>{keepWhen.map((line, index) => <li><span class="fit-n" aria-hidden="true">0{index + 1}</span><span>{line}</span></li>)}</ol>
-          </div>
-          <div class="fit-list">
-            <h3 class="side-title">A chat is enough when</h3>
-            <ol>{chatWhen.map((line, index) => <li><span class="fit-n" aria-hidden="true">0{index + 1}</span><span>{line}</span></li>)}</ol>
-          </div>
-        </div>
-
-        <div class="examples" id="use-cases">
-          <h3 class="label">You could build research for tasks like these</h3>
-          <ul class="example-list">
-            {examples.map((item) => (
-              <li class="example">
-                <h4 class="example-role">{item.role}</h4>
-                <p class="example-job">{item.job}</p>
-                <dl class="example-io">
-                  <div><dt>In</dt><dd>{item.input}</dd></div>
-                  <div><dt>Out</dt><dd>{item.output}</dd></div>
-                </dl>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 007 · Start here */}
+      {/* 005 · Start here */}
       <section class="sec start" data-home-section="install" aria-labelledby="start-title">
-        <p class="sec-n" aria-hidden="true">007</p>
+        <p class="sec-n" aria-hidden="true">005</p>
         <div class="start-copy">
           <p class="label">Start here</p>
           <h2 id="start-title" class="hero-title">Build context <br />you can use again.</h2>

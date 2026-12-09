@@ -20,10 +20,8 @@ CHANGELOG_PAGE = Path("marketing/site/src/pages/changelog.astro")
 HOME_SECTION_KEYS = (
     "first-screen",
     "inside-a-liner",
-    "workflow",
-    "source-trail",
-    "improve",
-    "fit",
+    "shelf",
+    "build-and-improve",
     "install",
 )
 
@@ -115,7 +113,7 @@ def main() -> int:
         section_keys = tuple(re.findall(r'data-home-section="([^"]+)"', homepage))
         if section_keys != HOME_SECTION_KEYS:
             failures.append(
-                f"{HOMEPAGE}: expected seven homepage narrative sections in order "
+                f"{HOMEPAGE}: expected five homepage narrative sections in order "
                 f"{HOME_SECTION_KEYS}, found {section_keys}"
             )
 
