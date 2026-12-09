@@ -303,3 +303,21 @@ On seeing the built cassette, Arturo asked for three changes: bring the colour c
 - The two reels turn counter-clockwise, as a tape playing. The full pack takes 10.5 seconds a turn and the thin pack 6.5, which is the same tape speed on both and about a third of a real tape's. Only the hubs and the packs turn; the sheen, the glare, the frame and the scale stay still. The reels turn only while the window is on screen, stand still without scripts, and never turn under reduced motion.
 
 Reason: the cassette is the page's one orange object, so it should be the brand's orange. A third of real speed keeps the motion calm beside text someone is reading.
+
+## 2026-12-08 - The tall cassette is done
+
+Arturo saw the orange cassette with its quieter highlights and turning reels and called the tape done. No further changes to its drawing, colour or motion are planned.
+
+Reason: it now reads as Liner's orange object and the reels move calmly beside the text.
+
+## 2026-12-08 - The home page's copy after two outside readings
+
+Arturo asked two outside models (GPT Astra and Gemini Neon, both at high effort) to judge whether the page reads well, whether each section does its job and whether Liner is explained. Both said the voice and the order are right and the page was close. Arturo chose the widest of three fixes: errors, gaps and wording.
+
+- Errors: the navigator panel listed 27 of its 30 sources, so it gains the `Other 3` group the real navigator shows first, and says seven groups. Step 03 no longer names a "runner" nobody has met. The `local-sources/` row leads with what the folder is for and then says what this example keeps there.
+- Gaps: the first paragraph says Liner is a command-line tool and who does what (you ask in chat, your agent runs Liner, you approve). The line under the install command says what it opens. The agents line shows on phones and explains MCP's part. The real tape's card quotes one rule from its synthesis. Step 04 says `liner use` shows the change before `--yes` writes it. The footer names `liner share` and what a `.mixtape` archive can hold.
+- Wording: the tree's rows, the two fit lists, the four steps and Side B say what each thing does in plain words.
+
+The headlines, the "Each tape is one liner" paragraph, the three promises and the navigator panel's other lines stay. The panel is a copy of the real navigator, so its "0 citations" and "Not tested yet" are left as the tool shows them.
+
+Reason: a first-time reader could not tell from the page that Liner runs in a terminal, who types the commands, or what the install command does, and the one real example showed its numbers but none of its content.
