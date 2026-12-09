@@ -946,12 +946,13 @@ func (m Model) renderEmpty() ([]string, []string, string) {
 
 func (m Model) renderReader(page *page) ([]string, []string, string) {
 	doc := page.doc
-	crumb := style(styles.Muted).Render("library > "+page.slug+" > ") + style(styles.Ink).Render(clip(doc.title, m.width-40))
 	position := ""
+	columns := m.width
 	if len(doc.lines) > 0 {
 		position = style(styles.Muted).Render(fmt.Sprintf("line %d of %d", doc.lines[min(page.scroll, len(doc.lines)-1)].source, doc.lines[len(doc.lines)-1].source))
+		columns -= lipgloss.Width(position) + 1
 	}
-	header := []string{m.spread(crumb, position), m.rule()}
+	header := []string{m.spread(readerCrumb(page.slug, doc.title, columns), position), m.rule()}
 	if doc.error != "" {
 		return header, []string{style(styles.Muted).Render(doc.error)}, hints("o", "open", "esc", "back")
 	}
@@ -977,6 +978,16 @@ func (m Model) renderReader(page *page) ([]string, []string, string) {
 		return header, body, hints("↑↓", "scroll", "y", "prompt for your agent", "o", "open", "esc", "back")
 	}
 	return header, body, hints("tab", "next citation", "enter", "follow it", "↑↓", "scroll", "y", "prompt for your agent", "esc", "back")
+}
+
+// readerCrumb fits "library > liner > title" into the room the line count leaves.
+// The title gives way first; a liner name too long to leave it eight columns is cut as well.
+func readerCrumb(slug, title string, room int) string {
+	lead := "library > " + slug + " > "
+	if left := room - len([]rune(lead)); left >= 8 {
+		return style(styles.Muted).Render(lead) + style(styles.Ink).Render(clip(title, left))
+	}
+	return style(styles.Muted).Render(clip(lead+title, room))
 }
 
 func (m Model) readerLine(text string, marked bool) string {
