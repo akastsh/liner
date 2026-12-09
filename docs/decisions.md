@@ -287,3 +287,9 @@ What follows from it:
 - The spines are drawn as cassette cases on a ledge. The white stickers, their slight tilt and the "A" box on each spine are gone.
 - `marketing/site/DESIGN.md` allowed no gradients. It now allows the light on a drawn object: the cassette's shell and the cases.
 - The cassette's base is still the simple drawing from round nine, recoloured. Its real parts wait for round eleven.
+
+## 2026-12-08 - The tall cassette is drawn to look real, in satin plastic
+
+Arturo asked for "a more realistic tape, something that looks real", took one more design pass on the round-ten drawing, and accepted the second pass (Paper, round 11) with finish C: satin plastic with a fine moulded grain. Section 004's cassette now has its real parts: the top edge with the seam and two write-protect tabs, four steel screws in sunk wells, the label in a recess with a printed border, a clear window between Side A and Side B showing both reels and their packs of tape, and the raised bottom block with the tape and the felt pad in its openings. One lamp, upper left, lights all of it. The copy is unchanged.
+
+Reason: the round-ten cassette had the right parts and proportions but read as flat: cog hubs, an empty dark window, screws pinned on top, a label that floated. Of the three finishes, matte read as a print of a tape and gloss as a toy; satin looks real up close and calm from a distance. No tape runs across the window because a real window shows none between the packs.

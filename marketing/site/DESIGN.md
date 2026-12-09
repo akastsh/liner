@@ -30,8 +30,8 @@ colors:
     term-bar: "#ff5a1f"
     term-live: "#7acb7a"
     shell: "#f2551d"
-    shell-light: "#ff6b2e"
-    shell-dark: "#d8430e"
+    shell-light: "#ff7232"
+    shell-dark: "#d8420a"
     case: "#1b1b1a"
     case-empty: "#0d0d0c"
     ledge: "#1e1d1b"
@@ -63,7 +63,7 @@ typography:
 
 The site has two looks. The home page is a black page: headings written in white marker, text in mono in light greys, sheets of paper that hold the open tape and the cassette's label, one orange cassette, and terminal panels that show the product. The docs and the changelog are still the dark terminal manual they were before December 2026. Each look is described below. Don't mix them on one page.
 
-Arturo approved the home page direction in December 2026, from the Paper file "Site review — Liner editorial direction" (round 8, round 9 for sections 003 and 004, and round 10 for the black ground and the orange cassette). Its values in `src/styles/home.css` were read from that file. Until round 10 the page was ivory paper with one black band.
+Arturo approved the home page direction in December 2026, from the Paper file "Site review — Liner editorial direction" (round 8, round 9 for sections 003 and 004, round 10 for the black ground and the orange cassette, and round 11 for the cassette's real parts). Its values in `src/styles/home.css` were read from that file. Until round 10 the page was ivory paper with one black band.
 
 ## 1. The home page
 
@@ -123,7 +123,7 @@ The page must show which tape is real. Tape 01 is the example liner: a printed b
 
 **The lists (003).** "Keep a liner when" and "A chat is enough when" stand beside the shelf from 1340px and under it below that. The second list is set in the quieter grey.
 
-**The tall cassette (004).** One cassette standing upright: an orange shell lit from the upper left, an off-white label that holds the whole section, and the raised block with its holes at the bottom edge. Its parts are being redrawn to look real (round 11); until then the base is a simple drawing. It is the only cassette drawn whole. The label has two sides. Side A is the four steps of the first build, each with its command, what it writes and what you set or approve. Side B is the four upkeep commands. From 1100px each side is four columns whose rows line up (CSS subgrid); below that the tracks stack, two abreast from 700px.
+**The tall cassette (004).** One cassette standing upright: an orange shell, an off-white label that holds the whole section, a window between the two sides, and the raised block at the bottom edge. It is the only cassette drawn whole, and it is drawn to look real (round 11): one lamp, upper left, lights every part, so raised things are lit on the top and left and sunk things on the bottom and right. The shell is satin plastic with a fine moulded grain (finish C of three; matte read as a print, gloss as a toy). Its top edge shows the shell's thickness, the seam and two write-protect tabs. Four steel screws sit in sunk wells. The label lies in a recess with a border printed a little way in. The window is clear plastic over both reels and their packs of tape, the left pack fuller; no tape runs across it, as on a real cassette, and the tape shows in the three openings of the bottom block, with the felt pad on its spring in the middle one. Only the shell's height is stretched: every part keeps the size it has on a real tape of the same width. Below 700px the grain and the blurred shadows are left out and the bottom block is a plainer drawing. The label has two sides. Side A is the four steps of the first build, each with its command, what it writes and what you set or approve. Side B is the four upkeep commands. From 1100px each side is four columns whose rows line up (CSS subgrid); below that the tracks stack, two abreast from 700px.
 
 ### Motion
 
@@ -187,7 +187,7 @@ A reading surface with a narrower measure. Version numbers may be large; status 
 **Don't**
 
 - Don't put marker type or the home page's sheets and cassette on the docs or the changelog, or Inter and the dark workspace on the home page, without Arturo's decision to move that page across.
-- Don't add gradients, glass panels, glows, decorative orbs or AI sparkle graphics. The one exception is the light on a drawn object: the cassette's shell and the cases on the shelf.
+- Don't add gradients, glass panels, glows, decorative orbs or AI sparkle graphics. The one exception is the light on a drawn object: the tall cassette (its shell, grain, screws, window and bottom block) and the cases on the shelf.
 - Don't use the spine colours, or any colour beyond orange, as an accent.
 - Don't add rounded cards, nested cards or drop shadows.
 - Don't call Liner a framework. It is an open-source toolkit.

@@ -127,6 +127,38 @@ const sideB = [
   },
 ];
 
+// The drawn cassette. One lamp, upper left, lights every part: raised things are lit on
+// the top and left, sunk things on the bottom and right. The left pack is fuller, so the
+// tape is partway through Side A.
+const reels = [
+  {
+    x: 290,
+    r: 168,
+    fill: "cw-pack-full",
+    clip: "cw-clip-full",
+    turn: 0,
+    rings: [[74, "#00000059"], [90, "#7A584533"], [107, "#00000059"], [124, "#7A584533"], [141, "#0000004D"], [156, "#7A584533"]],
+  },
+  {
+    x: 714,
+    r: 104,
+    fill: "cw-pack-thin",
+    clip: "cw-clip-thin",
+    turn: 37,
+    rings: [[70, "#00000059"], [84, "#7A584533"], [96, "#0000004D"]],
+  },
+];
+const hubTeeth = [0, 60, 120, 180, 240, 300];
+const scaleTicks = Array.from({ length: 21 }, (_, index) => `M${432 + index * 8} 214 V${index % 5 === 0 ? 226 : 220}`).join(" ");
+// Each screw was driven home at its own angle.
+const screws = [
+  { at: "tl", turn: 12 },
+  { at: "tr", turn: -31 },
+  { at: "bl", turn: 48 },
+  { at: "br", turn: -8 },
+];
+const screwCross = "M-1.4 -9.5 H1.4 L2.1 -2.1 L9.5 -1.4 V1.4 L2.1 2.1 L1.4 9.5 H-1.4 L-2.1 2.1 L-9.5 1.4 V-1.4 L-2.1 -2.1 Z";
+
 const keepWhen = [
   "source choice changes the quality of the output.",
   "another AI session needs the same evidence and boundaries.",
@@ -434,6 +466,18 @@ const trust = [
       {/* 004 · Build a liner. Improve it with use: the tall cassette, both sides */}
       <section class="sec cassette-sec" data-home-section="build-and-improve" aria-labelledby="build-title">
         <div class="cassette">
+          <svg class="cassette-defs" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="cs-well-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0.5" stop-color="#FFB48A" stop-opacity="0" /><stop offset="1" stop-color="#FFB48A" stop-opacity="0.85" /></linearGradient>
+              <linearGradient id="cs-well-shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A1600" stop-opacity="0.8" /><stop offset="0.55" stop-color="#5A1600" stop-opacity="0" /></linearGradient>
+              <radialGradient id="cs-steel" cx="0.38" cy="0.34" r="0.72"><stop offset="0" stop-color="#D9D8D3" /><stop offset="0.5" stop-color="#9C9B96" /><stop offset="1" stop-color="#55544F" /></radialGradient>
+              <filter id="cs-blur-fine" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="1" /></filter>
+              <filter id="cs-blur-wide" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="2.2" /></filter>
+            </defs>
+          </svg>
+          <span class="cassette-edge" aria-hidden="true"></span>
+          <span class="cassette-tab cassette-tab--left" aria-hidden="true"></span>
+          <span class="cassette-tab cassette-tab--right" aria-hidden="true"></span>
           <div class="cassette-label">
             <p class="cassette-top" aria-hidden="true"><span class="cassette-sides"><span class="cassette-side">A</span><span class="cassette-side">B</span></span><span>004</span></p>
             <div class="cassette-head">
@@ -470,6 +514,65 @@ const trust = [
               </ol>
             </div>
 
+            <div class="cassette-windowband" aria-hidden="true">
+              <svg class="cassette-reels" viewBox="188 190 628 194" width="845" height="261" focusable="false">
+                <defs>
+                  <linearGradient id="cw-frame" gradientUnits="userSpaceOnUse" x1="190" y1="192" x2="814" y2="380"><stop offset="0" stop-color="#FF7232" /><stop offset="1" stop-color="#D8420A" /></linearGradient>
+                  <filter id="cw-soft" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="2.5" /></filter>
+                  <filter id="cw-sheen" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="6" /></filter>
+                  <clipPath id="cw-glass"><rect x="202" y="204" width="600" height="164" rx="7" /></clipPath>
+                  <radialGradient id="cw-pack-full" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="168"><stop offset="0.35" stop-color="#2C1810" /><stop offset="0.97" stop-color="#1E100A" /><stop offset="1" stop-color="#4A2E20" /></radialGradient>
+                  <radialGradient id="cw-pack-thin" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="104"><stop offset="0.55" stop-color="#2C1810" /><stop offset="0.96" stop-color="#1E100A" /><stop offset="1" stop-color="#4A2E20" /></radialGradient>
+                  <clipPath id="cw-clip-full"><circle r="168" /></clipPath>
+                  <clipPath id="cw-clip-thin"><circle r="104" /></clipPath>
+                  <linearGradient id="cw-hub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F3EC" /><stop offset="1" stop-color="#D3CCBF" /></linearGradient>
+                  <linearGradient id="cw-hole" x1="0" y1="0" x2="1" y2="1"><stop offset="0.45" stop-color="#A39C90" stop-opacity="0" /><stop offset="1" stop-color="#A39C90" /></linearGradient>
+                  <linearGradient id="cw-glare" gradientUnits="userSpaceOnUse" x1="200" y1="200" x2="800" y2="370"><stop offset="0.04" stop-color="#FFFFFF" stop-opacity="0" /><stop offset="0.16" stop-color="#FFFFFF" stop-opacity="0.14" /><stop offset="0.27" stop-color="#FFFFFF" stop-opacity="0.02" /><stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0" /><stop offset="0.66" stop-color="#FFFFFF" stop-opacity="0.07" /><stop offset="0.71" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient>
+                  <mask id="cw-cutouts"><rect x="190" y="190" width="630" height="190" fill="#fff" /><circle cx="290" cy="286" r="34" fill="#000" /><circle cx="714" cy="286" r="34" fill="#000" /></mask>
+                </defs>
+                {/* The frame moulded into the shell, and the recess the clear plastic sits in. */}
+                <rect x="190" y="192" width="624" height="188" rx="15" fill="url(#cw-frame)" />
+                <path d="M190 372 V207 A15 15 0 0 1 205 192 H812" filter="url(#cw-soft)" fill="none" stroke="#3A100080" stroke-width="4" />
+                <path d="M814 207 V365 A15 15 0 0 1 799 380 H205" fill="none" stroke="#FFFFFF80" />
+                <rect x="200" y="202" width="604" height="168" rx="9" fill="#7A2200" />
+                <g clip-path="url(#cw-glass)">
+                  <rect x="200" y="200" width="610" height="170" fill="#0F0B09" />
+                  <rect x="200" y="200" width="610" height="170" fill="#3A373359" />
+                  {reels.map((reel) => (
+                    <g transform={`translate(${reel.x} 286)`}>
+                      <circle r={reel.r} fill={`url(#${reel.fill})`} />
+                      {reel.rings.map(([ring, stroke]) => <circle r={ring} fill="none" stroke={stroke} stroke-width="0.8" />)}
+                      <g clip-path={`url(#${reel.clip})`}>
+                        <path d="M0 0 L-188.6 -113.3 L-113.3 -188.6 Z" filter="url(#cw-sheen)" fill="#E8C4A66B" />
+                        <path d="M0 0 L188.6 113.3 L113.3 188.6 Z" filter="url(#cw-sheen)" fill="#E8C4A638" />
+                      </g>
+                      <g transform={`rotate(${reel.turn})`}>
+                        <circle r="54" fill="url(#cw-hub)" />
+                        <circle r="54" fill="none" stroke="#140B07" stroke-width="1.2" />
+                        <circle r="40" fill="none" stroke="#C4BCAE" />
+                        <path d="M-41.4 -15 L-50.8 -18.5 A54 54 0 0 1 -36.1 -40.1 L-29.4 -32.7 A44 44 0 0 0 -41.4 -15 Z" fill="#E4DED2" stroke="#ADA597" stroke-width="0.7" />
+                        <circle r="25" fill="#0B0908" />
+                        {hubTeeth.map((turn) => <rect x="-3.5" y="-25.5" width="7" height="7" transform={`rotate(${turn})`} fill="#E8E3D8" stroke="#B7AFA1" stroke-width="0.4" />)}
+                      </g>
+                      <circle r="24" fill="none" stroke="url(#cw-hole)" stroke-width="2" />
+                    </g>
+                  ))}
+                  {/* The clear plastic: a faint film and one reflection, cut away over the hubs. */}
+                  <g mask="url(#cw-cutouts)">
+                    <rect x="200" y="200" width="610" height="170" fill="#FFFFFF08" />
+                    <rect x="200" y="200" width="610" height="170" fill="url(#cw-glare)" />
+                  </g>
+                  <path d={scaleTicks} fill="none" stroke="#FFFFFF99" stroke-width="1.2" />
+                  <circle cx="290" cy="286" r="34" fill="none" stroke="#FFFFFF29" stroke-width="0.9" />
+                  <path d="M314 310 A34 34 0 0 1 301.6 318" fill="none" stroke="#FFFFFF8C" stroke-width="1.3" />
+                  <circle cx="714" cy="286" r="34" fill="none" stroke="#FFFFFF29" stroke-width="0.9" />
+                  <path d="M738 310 A34 34 0 0 1 725.6 318" fill="none" stroke="#FFFFFF8C" stroke-width="1.3" />
+                  <path d="M202 366 V211 A7 7 0 0 1 209 204 H802" filter="url(#cw-soft)" fill="none" stroke="#000000BF" stroke-width="5" />
+                </g>
+                <path d="M802 211 V361 A7 7 0 0 1 795 368 H209" fill="none" stroke="#FFC4A273" />
+              </svg>
+            </div>
+
             <div class="side">
               <div class="side-strip">
                 <h3 class="side-heading"><span class="side-name">Side B</span> <span class="side-sub">after the first build</span></h3>
@@ -487,17 +590,83 @@ const trust = [
             </div>
           </div>
           <div class="cassette-base" aria-hidden="true">
-            <svg class="cassette-window cassette-window--wide" viewBox="0 0 640 96">
-              <path class="cassette-outline" d="M0.75 96 L36 0.75 L604 0.75 L639.25 96" />
-              <circle cx="150" cy="54" r="12" /><circle cx="490" cy="54" r="12" />
-              <rect x="232" y="44" width="14" height="20" /><rect x="394" y="44" width="14" height="20" /><rect x="304" y="40" width="32" height="14" />
+            {/* The raised block along the bottom edge: the tape shows in its three openings,
+                with the felt pad on its spring in the middle one. */}
+            <svg class="cassette-block cassette-block--full" viewBox="212 476 580 162" width="786" height="220" focusable="false">
+              <defs>
+                <filter id="cb-grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="21" /><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.85 0 0 0 0 0.7 0.6 0 0 0 -0.27" /><feComposite in2="SourceAlpha" operator="in" /></filter>
+                <filter id="cb-felt" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="2" /><feColorMatrix type="matrix" values="0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.22 0.9 0 0 0 -0.35" /><feComposite in2="SourceAlpha" operator="in" /></filter>
+                <filter id="cb-soft" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="2.5" /></filter>
+                <linearGradient id="cb-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7C40" /><stop offset="1" stop-color="#EA5014" /></linearGradient>
+                <linearGradient id="cb-tape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A3826" /><stop offset="0.25" stop-color="#3A2216" /><stop offset="1" stop-color="#24140C" /></linearGradient>
+                <linearGradient id="cb-spring" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9A36E" /><stop offset="1" stop-color="#8C4A22" /></linearGradient>
+              </defs>
+              <path d="M226 642 L266 492 H746 L786 642 Z" filter="url(#cb-soft)" fill="#5A180073" />
+              <path d="M222 638 L262 488 H742 L782 638 Z" fill="url(#cb-face)" />
+              <path d="M222 638 L262 488 H742 L782 638 Z" filter="url(#cb-grain)" fill="#000000" />
+              <path d="M262 488 H742" fill="none" stroke="#FFD0B2" stroke-width="1.6" />
+              <path d="M222 638 L262 488" fill="none" stroke="#FFB892" stroke-width="1.4" />
+              <path d="M742 488 L782 638" fill="none" stroke="#9E2F06" stroke-width="2.2" />
+              <path d="M286 638 V608 H352 V638 Z M440 638 V598 H564 V638 Z M652 638 V608 H718 V638 Z" fill="#0E0806" />
+              <rect x="286" y="616" width="66" height="22" fill="url(#cb-tape)" />
+              <rect x="440" y="616" width="124" height="22" fill="url(#cb-tape)" />
+              <rect x="652" y="616" width="66" height="22" fill="url(#cb-tape)" />
+              <path d="M286 616.5 H352 M440 616.5 H564 M652 616.5 H718" fill="none" stroke="#8A6248" stroke-width="0.8" />
+              <rect x="458" y="600" width="88" height="5" fill="url(#cb-spring)" />
+              <rect x="484" y="603" width="36" height="14" fill="#D8CCB0" />
+              <rect x="484" y="603" width="36" height="14" filter="url(#cb-felt)" fill="#000000" />
+              <path d="M286 608 H352 M440 598 H564 M652 608 H718" fill="none" stroke="#3A100099" stroke-width="1.6" />
+              <circle cx="340" cy="578" r="17" fill="#060302" />
+              <circle cx="340" cy="578" r="16" fill="none" stroke="url(#cs-well-rim)" stroke-width="1.6" />
+              <circle cx="664" cy="578" r="17" fill="#060302" />
+              <circle cx="664" cy="578" r="16" fill="none" stroke="url(#cs-well-rim)" stroke-width="1.6" />
+              <rect x="414" y="548" width="24" height="34" fill="#0E0806" />
+              <path d="M438 548 V582 H414" fill="none" stroke="#FFB48AB3" stroke-width="1.2" />
+              <rect x="566" y="548" width="24" height="34" fill="#0E0806" />
+              <path d="M590 548 V582 H566" fill="none" stroke="#FFB48AB3" stroke-width="1.2" />
+              <g transform="translate(502 522)">
+                <circle r="30" fill="#C43C06" />
+                <circle r="29.3" fill="none" stroke="url(#cs-well-rim)" stroke-width="1.4" />
+                <circle cx="2.5" cy="3.5" r="20" filter="url(#cs-blur-wide)" fill="#2A0A0080" />
+                <circle r="19.5" fill="url(#cs-steel)" />
+                <circle r="19.5" fill="none" stroke="#2E2D2B" stroke-width="0.7" />
+                <path d={screwCross} transform="rotate(-22)" fill="#1C1B19" />
+                <path d="M-13 -10.5 A16.5 16.5 0 0 1 -3.5 -16" filter="url(#cs-blur-fine)" fill="none" stroke="#FFFFFF8C" stroke-width="2" stroke-linecap="round" />
+              </g>
             </svg>
-            <svg class="cassette-window cassette-window--narrow" viewBox="0 0 260 60">
-              <path class="cassette-outline" d="M0.75 60 L18 0.75 L242 0.75 L259.25 60" />
-              <circle cx="62" cy="34" r="8" /><circle cx="198" cy="34" r="8" />
-              <rect x="96" y="27" width="9" height="14" /><rect x="155" y="27" width="9" height="14" /><rect x="120" y="24" width="20" height="10" />
+            {/* The same block for a phone: no grain and no blur, and lines heavy enough to survive the size. */}
+            <svg class="cassette-block cassette-block--plain" viewBox="212 476 580 162" width="216" height="60" focusable="false">
+              <defs>
+                <linearGradient id="cbp-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7C40" /><stop offset="1" stop-color="#EA5014" /></linearGradient>
+              </defs>
+              <path d="M222 638 L262 488 H742 L782 638 Z" fill="url(#cbp-face)" />
+              <path d="M262 488 H742" fill="none" stroke="#FFD0B2" stroke-width="3" />
+              <path d="M222 638 L262 488" fill="none" stroke="#FFB892" stroke-width="3" />
+              <path d="M742 488 L782 638" fill="none" stroke="#9E2F06" stroke-width="4" />
+              <path d="M286 638 V608 H352 V638 Z M440 638 V598 H564 V638 Z M652 638 V608 H718 V638 Z" fill="#0E0806" />
+              <circle cx="340" cy="578" r="17" fill="#0E0806" />
+              <circle cx="664" cy="578" r="17" fill="#0E0806" />
+              <rect x="414" y="548" width="24" height="34" fill="#0E0806" />
+              <rect x="566" y="548" width="24" height="34" fill="#0E0806" />
+              <path d="M286 616 H352 V638 H286 Z M440 616 H564 V638 H440 Z M652 616 H718 V638 H652 Z" fill="#3A2216" />
+              <rect x="484" y="603" width="36" height="13" fill="#D8CCB0" />
+              <circle cx="502" cy="522" r="30" fill="#C43C06" />
+              <circle cx="502" cy="522" r="19.5" fill="url(#cs-steel)" />
+              <path d="M490 522 H514 M502 510 V534" fill="none" stroke="#1C1B19" stroke-width="5" />
             </svg>
           </div>
+          {screws.map((screw) => (
+            <svg class={`cassette-screw cassette-screw--${screw.at}`} viewBox="-32 -32 64 64" aria-hidden="true" focusable="false">
+              <circle r="30" fill="#C43C06" />
+              <circle r="30" fill="url(#cs-well-shade)" />
+              <circle r="29.3" fill="none" stroke="url(#cs-well-rim)" stroke-width="1.4" />
+              <circle class="cassette-soft" cx="2.5" cy="3.5" r="20" filter="url(#cs-blur-wide)" fill="#2A0A0080" />
+              <circle r="19.5" fill="url(#cs-steel)" />
+              <circle r="19.5" fill="none" stroke="#2E2D2B" stroke-width="0.7" />
+              <path d={screwCross} transform={`rotate(${screw.turn})`} fill="#1C1B19" />
+              <path class="cassette-soft" d="M-13 -10.5 A16.5 16.5 0 0 1 -3.5 -16" filter="url(#cs-blur-fine)" fill="none" stroke="#FFFFFF8C" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          ))}
         </div>
       </section>
 

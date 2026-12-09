@@ -59,12 +59,26 @@
 
   /* Cassettes */
   --shell: #f2551d;
-  --shell-light: #ff6b2e;
-  --shell-dark: #d8430e;
-  --shell-lit: #ffb08abf;
-  --shell-shade: #9e2f06d9;
-  --shell-recess: #b83a0b73;
-  --shell-hole: #0a0503;
+  --shell-light: #ff7232;
+  --shell-dark: #d8420a;
+  --shell-lit: #ffc6a4b3;
+  --shell-shade: #7a2000cc;
+  --shell-seam: #8a2600bf;
+  --shell-seam-lit: #ffd0b2;
+  --shell-edge-light: #ffaa80;
+  --shell-edge: #ff7c40;
+  --shell-edge-lit: #ffe4d2;
+  --shell-recess: #c23c08;
+  --shell-recess-lit: #ffb48a80;
+  --shell-recess-shade: #3a100059;
+  --shell-print: #c2340080;
+  --shell-cavity: #1e0800;
+  --shell-tab: #d8470d;
+  --shell-tab-lit: #ff9a68;
+  --shell-tab-score: #7a20008c;
+  --shell-pool: #7a200066;
+  /* The moulded grain of satin plastic: dark and light specks, drawn once as a tile. */
+  --shell-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='d' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .05 0 0 0 0 0 .7 0 0 0 -.3'/%3E%3C/filter%3E%3Cfilter id='l' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .85 0 0 0 0 .7 .6 0 0 0 -.27'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23d)'/%3E%3Crect width='240' height='240' filter='url(%23l)'/%3E%3C/svg%3E");
   --case: #1b1b1a;
   --case-empty: #0d0d0c;
   --ledge: #1e1d1b;
@@ -676,24 +690,97 @@
 
 .cassette-sec { padding: 32px 4px 48px; border-block-start: 1px solid var(--rule); }
 
+/* The shell is seen a little from above, so its top edge shows: --rise is how much.
+   One lamp, upper left, lights every part. Raised things are lit on the top and left;
+   sunk things (the label's recess, the screw wells, the window) on the bottom and right. */
 .cassette {
+  --rise: 5px;
+  --tab-width: 20px;
+  --tab-depth: 10px;
+  --screw: 20px;
+  --screw-inset: 6px;
+
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 10px 7px 0;
-  border-radius: 18px;
-  background: var(--shell) linear-gradient(135deg, var(--shell-light), var(--shell-dark));
-  box-shadow: inset 2px 2px 0 var(--shell-lit), inset -2px -2px 0 var(--shell-shade);
+  margin-block-start: var(--rise);
+  padding: 30px 10px 0;
+  border-radius: 16px;
 }
+/* The face of the shell. It sits above the top edge and below everything else. */
+.cassette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--shell) linear-gradient(135deg, var(--shell-light), var(--shell-dark));
+  box-shadow: inset 1.5px 1.5px 0 var(--shell-lit), inset -2px -2px 0 var(--shell-shade), 0 -1px 0 var(--shell-seam);
+}
+/* The warm light the shell throws on the black ground under it. */
+.cassette::after {
+  content: "";
+  position: absolute;
+  inset: 100% 3% auto;
+  z-index: -2;
+  block-size: 48px;
+  background: radial-gradient(50% 100% at 50% 0, var(--shell-pool), transparent 72%);
+  pointer-events: none;
+}
+/* The top edge: the shell's thickness, with the seam where its two halves meet. */
+.cassette-edge {
+  position: absolute;
+  inset: calc(var(--rise) * -1) 0 auto;
+  z-index: -2;
+  block-size: 60px;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background: linear-gradient(var(--shell-edge-light), var(--shell-edge) 50%);
+  box-shadow: inset 0 1px 0 var(--shell-edge-lit);
+}
+/* A write-protect notch in the top edge: a cavity with its tab still in place. */
+.cassette-tab {
+  position: absolute;
+  inset-block-start: calc(var(--rise) * -1);
+  inline-size: var(--tab-width);
+  block-size: var(--tab-depth);
+  background: var(--shell-cavity);
+}
+.cassette-tab--left { inset-inline-start: 13.2%; }
+.cassette-tab--right { inset-inline-end: 13.2%; }
+.cassette-tab::after {
+  content: "";
+  position: absolute;
+  inset: 40% 15% 10%;
+  background: var(--shell-tab);
+}
+.cassette-defs { position: absolute; }
+.cassette-screw { position: absolute; inline-size: var(--screw); block-size: var(--screw); }
+.cassette-screw--tl { inset-block-start: var(--screw-inset); inset-inline-start: var(--screw-inset); }
+.cassette-screw--tr { inset-block-start: var(--screw-inset); inset-inline-end: var(--screw-inset); }
+.cassette-screw--bl { inset-block-end: var(--screw-inset); inset-inline-start: var(--screw-inset); }
+.cassette-screw--br { inset-block-end: var(--screw-inset); inset-inline-end: var(--screw-inset); }
+/* Blurred shadows and glints are too fine to matter at phone size. */
+.cassette-soft { display: none; }
+
+/* The label is sunk into the shell: a recess wall around it, a shadow along its upper
+   left, and a border printed a little way in from the paper's edge. */
 .cassette-label {
   display: flex;
   flex-direction: column;
   gap: 28px;
   inline-size: 100%;
-  padding: 12px 12px 28px;
-  border-radius: 8px;
+  padding: 18px 16px 24px;
+  border-radius: 12px 12px 6px 6px;
   background: var(--paper-card);
-  box-shadow: 0 0 0 3px var(--shell-recess);
+  box-shadow:
+    inset 2px 2px 4px var(--shell-recess-shade),
+    inset 0 0 0 6px var(--paper-card),
+    inset 0 0 0 7px var(--shell-print),
+    0 0 0 3px var(--shell-recess),
+    1.5px 1.5px 0 3px var(--shell-recess-lit);
   color: var(--ink);
 }
 .cassette-top { display: flex; align-items: center; justify-content: space-between; padding-block-end: 10px; border-block-end: 1px solid var(--ink); font-size: var(--text-list); line-height: 1.3333; }
@@ -723,14 +810,61 @@
 .track-row { display: flex; gap: 10px; padding-block: 3px; }
 .track-row dt { flex: none; inline-size: 104px; font-size: var(--text-micro); line-height: 20px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-muted); }
 
-.cassette-base { display: flex; align-items: flex-end; justify-content: center; block-size: 84px; inline-size: 100%; }
-.cassette-window { fill: var(--shell-hole); }
-.cassette-outline { fill: #ffffff24; stroke: var(--shell-shade); stroke-width: 1.5; }
-.cassette-window--wide { display: none; }
-.cassette-window--narrow { inline-size: 260px; block-size: 60px; }
+/* The window sits between the two sides, where a real tape has it: both reels and the
+   packs of tape behind clear plastic. */
+.cassette-windowband { display: flex; align-items: center; justify-content: center; gap: 24px; }
+.cassette-reels { flex: none; inline-size: min(100%, 294px); block-size: auto; }
+
+.cassette-base { display: flex; align-items: flex-end; justify-content: center; inline-size: 100%; padding-block-start: 22px; }
+.cassette-block { flex: none; block-size: auto; }
+.cassette-block--full { display: none; }
+.cassette-block--plain { inline-size: min(62%, 216px); }
 
 @media (min-width: 700px) {
-  .cassette-label { padding-inline: 24px; }
+  .cassette {
+    --rise: 12px;
+    --tab-width: 48px;
+    --tab-depth: 26px;
+    --screw: 38px;
+    --screw-inset: 7px;
+
+    padding: 44px 30px 0;
+    border-radius: 26px;
+  }
+  /* Room for grain and soft shadows from here up. */
+  .cassette::before {
+    background:
+      radial-gradient(1100px circle at 220px 80px, #ffffff26, #ffffff00),
+      var(--shell-grain),
+      linear-gradient(135deg, var(--shell-light), var(--shell-dark)),
+      var(--shell);
+    box-shadow: inset 2px 2px 0 var(--shell-lit), inset -3px -3px 0 var(--shell-shade), inset 0 1.5px 0 var(--shell-seam-lit), 0 -1px 0 var(--shell-seam);
+  }
+  .cassette-edge { background: var(--shell-grain), linear-gradient(var(--shell-edge-light), var(--shell-edge) 50%); }
+  .cassette-tab { box-shadow: inset 0 4px 4px #00000080; }
+  /* The tab: lit along its top, with the line it breaks off along scored across it. */
+  .cassette-tab::after {
+    inset: 30% 10.5% 12.5%;
+    border-block-start: 1.2px solid var(--shell-tab-lit);
+    background:
+      repeating-linear-gradient(90deg, var(--shell-tab-score) 0 3px, #0000 3px 5px) 50% 46% / 90% 1px no-repeat,
+      var(--shell-tab);
+  }
+  .cassette-soft { display: inline; }
+  .cassette-label {
+    padding: 24px 24px 36px;
+    border-radius: 18px 18px 9px 9px;
+    box-shadow:
+      inset 3px 3px 6px var(--shell-recess-shade),
+      inset 0 0 0 8px var(--paper-card),
+      inset 0 0 0 9px var(--shell-print),
+      0 0 0 4px var(--shell-recess),
+      2px 2px 0 4px var(--shell-recess-lit);
+  }
+  .cassette-reels { inline-size: min(68%, 845px); }
+  .cassette-base { padding-block-start: 32px; }
+  .cassette-block--plain { display: none; }
+  .cassette-block--full { display: block; inline-size: min(58%, 786px); }
   .side-end { display: block; }
   .tracks { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
   .track:nth-child(2) { border-block-start: 0; }
@@ -739,8 +873,34 @@
 
 @media (min-width: 1100px) {
   .cassette-sec { padding: 56px max(8px, var(--gutter) - 32px); }
-  .cassette { padding: 24px 15px 0; border-radius: 28px; box-shadow: inset 3px 3px 0 var(--shell-lit), inset -4px -4px 0 var(--shell-shade); }
-  .cassette-label { gap: 36px; padding: 20px clamp(24px, 2.78cqw, 40px) 44px; border-radius: 10px; box-shadow: 0 0 0 8px var(--shell-recess); }
+  .cassette {
+    --rise: 19px;
+    --tab-width: 76px;
+    --tab-depth: 40px;
+    --screw: 58px;
+    --screw-inset: 8px;
+
+    padding: 60px clamp(44px, 4.1cqw, 56px) 0;
+    border-radius: 36px;
+  }
+  .cassette::after { block-size: 72px; }
+  .cassette-edge { block-size: 78px; }
+  .cassette-label {
+    gap: 36px;
+    padding: 26px 24px 44px;
+    border-radius: 24px 24px 12px 12px;
+    box-shadow:
+      inset 3px 3px 6px var(--shell-recess-shade),
+      inset 0 0 0 10px var(--paper-card),
+      inset 0 0 0 11px var(--shell-print),
+      0 0 0 5px var(--shell-recess),
+      2px 2px 0 5px var(--shell-recess-lit);
+  }
+  /* A hairline runs out from the window to each edge of the label. */
+  .cassette-windowband::before,
+  .cassette-windowband::after { content: ""; flex: 1; block-size: 1px; background: var(--rule); }
+  .cassette-reels { inline-size: min(70%, 845px); }
+  .cassette-base { padding-block-start: 40px; }
   .cassette-top { padding-block-end: 14px; font-size: var(--text-number); line-height: 1.4; }
   .cassette-sides { gap: 8px; }
   .cassette-side { inline-size: 34px; block-size: 34px; line-height: 1.2; }
@@ -771,9 +931,6 @@
   .track-title { font-size: 2.125rem; }
   .track-row { padding-block: 7px; border-block-start: 1px solid var(--rule); }
 
-  .cassette-base { block-size: 132px; }
-  .cassette-window--narrow { display: none; }
-  .cassette-window--wide { display: block; inline-size: 640px; block-size: 96px; }
 }
 
 /* ---------------------------------------------------------------------------
