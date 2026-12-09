@@ -229,6 +229,24 @@ func TestScreensFitNarrowTerminals(t *testing.T) {
 	}
 }
 
+func TestTheReaderHeaderFitsLongNames(t *testing.T) {
+	model := loaded(t)
+	for _, width := range []int{40, 60, 80, 120} {
+		next, _ := model.Update(tea.WindowSizeMsg{Width: width, Height: 20})
+		sized := next.(Model)
+		doc := document{title: strings.Repeat("A long source title ", 6), slug: "a-liner-with-quite-a-long-name", targets: map[string]string{}}
+		doc.layout("# Title\n\nText.\n", sized.readWidth())
+		sized.stack = append(sized.stack, page{kind: pageReader, slug: doc.slug, doc: &doc, mark: -1})
+		header := ansi.Strip(strings.Split(screen(sized), "\n")[0])
+		if got := len([]rune(header)); got > width {
+			t.Errorf("at %d columns the reader's first line is %d wide: %q", width, got, header)
+		}
+		if !strings.HasSuffix(header, "line 1 of 4") {
+			t.Errorf("at %d columns the line count is cut off: %q", width, header)
+		}
+	}
+}
+
 func TestSearchKeepsTheSelectedResultInView(t *testing.T) {
 	model := loaded(t)
 	model = press(t, model, "/")
