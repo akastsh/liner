@@ -28,13 +28,13 @@ Local, exacting, tactile.
 
 Liner should feel like a serious local tool for people who care about source quality, not like another generic AI SaaS wrapper. The brand voice is direct, compressed, and confident. It uses concrete nouns: folders, sources, notes, synthesis, `MIXTAPE.md`, `LINER.md`, `SKILL.md`, `liner.yaml`, local files, commands.
 
-The emotional target is focused momentum. The home page should feel like a printed sheet about a tool someone made by hand: paper, marker headings, and the terminal shown as it really prints. It should make careful curation feel like a craft whose results you can open and read.
+The emotional target is focused momentum. The home page should feel like a tool someone made by hand: a black page, marker headings, sheets of paper, a cassette, and the terminal shown as it really prints. It should make careful curation feel like a craft whose results you can open and read.
 
 ## Anti-references
 
 - Generic AI tool marketing with pastel gradients, floating chat bubbles, soft cards, and vague productivity claims.
 - Purple-blue gradient SaaS pages, glassmorphism, decorative orbs, and abstract AI sparkle visuals.
-- Magazine affectation: serif display drama, drop caps, pull quotes, or whitespace with nothing to show in it. The home page is a paper page, and every section on it still shows a real file, command or screen.
+- Magazine affectation: serif display drama, drop caps, pull quotes, or whitespace with nothing to show in it. Every section of the home page still shows a real file, command or screen.
 - A light page that hides the terminal. The navigator and the commands stay on the page as they really print.
 - Stale "framework" language. Liner is an open-source toolkit.
 - "Not this, but this" contrast copy, em dashes, and copy that argues with straw men.
@@ -50,7 +50,7 @@ The emotional target is focused momentum. The home page should feel like a print
 
 ## Accessibility & Inclusion
 
-Target WCAG AA contrast for body text, labels, links, code, and controls, on paper and on dark surfaces. On the home page, orange text on paper uses the darker `#c23400`; the dim text tokens of the docs were chosen to meet AA on the dark workspace and should not be darkened casually.
+Target WCAG AA contrast for body text, labels, links, code, and controls, on paper and on dark surfaces. On the home page, orange text on a paper sheet uses the darker `#c23400`; the dim text tokens of the docs were chosen to meet AA on the dark workspace and should not be darkened casually.
 
 Support reduced motion. The home page's only motion is the shelf of tapes, which crossfades under `prefers-reduced-motion: reduce`. The shelf is a tab list and works from the keyboard; without scripts its five cards show one under another.
 
@@ -63,7 +63,7 @@ The page should avoid horizontal overflow on mobile and desktop. Long commands, 
 Landing page:
 
 - Purpose: explain what a liner is and drive a confident install.
-- Style: a paper page in five numbered sections, with marker headings, mono text, a black band for the shelf of liners, a tall cassette for the steps, and terminal panels that reproduce the navigator. `DESIGN.md` has the rules.
+- Style: a black page in five numbered sections, with white marker headings, mono text, a shelf of cassette cases, a tall orange cassette for the steps, and terminal panels that reproduce the navigator. `DESIGN.md` has the rules.
 - Risk: decoration that shows nothing, or copy and panels that drift from what the CLI and the navigator really do.
 - Not on this page: the Maintenance Adapter and Project Change Sets. The docs (`/docs/maintenance/`) and the changelog carry that story.
 

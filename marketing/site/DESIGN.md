@@ -1,33 +1,40 @@
 ---
 name: Liner Public Website
-description: A paper home page with marker headings and terminal panels, and a dark terminal manual for the docs and the changelog.
+description: A black home page with white marker headings, paper sheets and an orange cassette, and a dark terminal manual for the docs and the changelog.
 surfaces:
-  home: "src/pages/index.astro, src/styles/home.css (paper ground)"
+  home: "src/pages/index.astro, src/styles/home.css (black ground, paper sheets)"
   docs-and-changelog: "src/styles/global.css, src/styles/starlight.css (dark ground)"
 colors:
   home:
-    paper: "#f4f3ed"
-    paper-card: "#fbfaf6"
-    ink: "#0a0a0a"
-    ink-heading: "#2a2925"
-    ink-soft: "#3d3c38"
-    ink-muted: "#5b5a55"
-    ink-faint: "#8a8880"
-    rule: "#0a0a0a33"
-    rule-firm: "#0a0a0a55"
+    ground: "#000000"
+    ink: "#d9d8d2"
+    ink-heading: "#ffffff"
+    ink-soft: "#b8b6ae"
+    ink-muted: "#8f8d86"
+    ink-faint: "#6b6a65"
+    rule: "#ffffff24"
+    rule-firm: "#5a5954"
     signal: "#ff4500"
-    signal-ink: "#c23400"
-    band: "#000000"
-    band-ink: "#f4f3ed"
-    band-muted: "#b8b6ae"
-    term: "#050505"
+    paper-card: "#fbfaf6"
+    sheet-ink: "#0a0a0a"
+    sheet-heading: "#2a2925"
+    sheet-soft: "#3d3c38"
+    sheet-muted: "#5b5a55"
+    sheet-command: "#c23400"
+    term: "#0f0f0e"
+    term-edge: "#2e2d2a"
     term-ink: "#f7f7f2"
     term-soft: "#c3c5cc"
     term-muted: "#8b8c89"
     term-selected: "#30323d"
     term-bar: "#ff5a1f"
     term-live: "#7acb7a"
-    shell: "#2f2e2b"
+    shell: "#f2551d"
+    shell-light: "#ff6b2e"
+    shell-dark: "#d8430e"
+    case: "#1b1b1a"
+    case-empty: "#0d0d0c"
+    ledge: "#1e1d1b"
     spine-yellow: "#e2b53f"
     spine-pink: "#eba7b8"
     spine-blue: "#8db4d9"
@@ -54,9 +61,9 @@ typography:
 
 # Design System: Liner Public Website
 
-The site has two looks. The home page is a light, printed page: ivory paper, headings written in marker, text in mono, one black band, and terminal panels that show the product. The docs and the changelog are still the dark terminal manual they were before December 2026. Each look is described below. Don't mix them on one page.
+The site has two looks. The home page is a black page: headings written in white marker, text in mono in light greys, sheets of paper that hold the open tape and the cassette's label, one orange cassette, and terminal panels that show the product. The docs and the changelog are still the dark terminal manual they were before December 2026. Each look is described below. Don't mix them on one page.
 
-Arturo approved the home page direction in December 2026, from the Paper file "Site review — Liner editorial direction" (round 8, and round 9 for sections 003 and 004). Its values in `src/styles/home.css` were read from that file.
+Arturo approved the home page direction in December 2026, from the Paper file "Site review — Liner editorial direction" (round 8, round 9 for sections 003 and 004, and round 10 for the black ground and the orange cassette). Its values in `src/styles/home.css` were read from that file. Until round 10 the page was ivory paper with one black band.
 
 ## 1. The home page
 
@@ -68,7 +75,7 @@ Five numbered sections and a footer. Each section shows one thing a visitor can 
 | --- | --- | --- |
 | 001 | First screen | The headline, the example folder, three commands, the install command, and the navigator's view of the example liner |
 | 002 | Inside a liner | The folder as a table: path, when an agent reads it, what it holds |
-| 003 | A shelf of liners | Five cassette spines on a black band, each one liner: the real example, three ideas and a blank. Beside them, when to keep a liner and when a chat is enough |
+| 003 | A shelf of liners | Five cassette cases on a ledge, each one liner: the real example, three ideas and a blank. Beside them, when to keep a liner and when a chat is enough |
 | 004 | Build a liner. Improve it with use. | The tall cassette: side A is the four steps of the first build, side B the four upkeep commands |
 | 005 | Start here | The install command and the install panel |
 
@@ -76,13 +83,13 @@ The validator `scripts/validate-public-surfaces.py` checks these five `data-home
 
 ### Colour
 
-- **Paper** (`#f4f3ed`) is the page. **Card** (`#fbfaf6`) is a sheet lying on it: the open tape's card, the stickers on the idea tapes, and the label of the tall cassette.
-- **Ink** (`#0a0a0a`) is text and the firm rules. Headings use the slightly softer `#2a2925`, body notes `#3d3c38`, labels and metadata `#5b5a55`.
-- **Orange** is the only accent. On dark surfaces it is `#ff4500`. On paper it is the darker `#c23400`, because `#ff4500` on paper fails contrast for text. Orange marks commands, the install path and the link to the example liner. Nothing else.
-- **Black band** (`#000000`) appears once, behind the shelf. **Terminal black** (`#050505`) is the two panels and the install pill. The tall cassette's shell is ink (`#0a0a0a`) and its label is card white.
-- The four spine colours (yellow, pink, blue, green) belong to the first four tapes on the shelf and appear nowhere else. They tell the tapes apart; they carry no other meaning. The fifth tape, the blank, is the dark shell `#2f2e2b`.
+- **The ground** is pitch black (`#000000`). Marker headings on it are pure white. Body text is `#d9d8d2` (14.7:1), the quieter list and its hint `#b8b6ae` (10.3:1), labels and metadata `#8f8d86` (6.3:1). Rules are a faint white hairline (`#ffffff24`); the firm rule over a table is `#5a5954`.
+- **A sheet** (`#fbfaf6`) is paper lying on the black ground: the open tape's card and the label of the tall cassette. Ink on a sheet is dark: `#0a0a0a` text, `#2a2925` headings, `#3d3c38` notes, `#5b5a55` labels. In `home.css` the sheet resets the same token names (`--ink`, `--ink-heading`, `--rule`, `--command`), so one rule reads on either ground.
+- **Orange** is the only accent. On black it is `#ff4500` (6.1:1). On a sheet it is the darker `#c23400` (5.3:1), because `#ff4500` on paper fails contrast for text. Orange text marks commands, the install path and the link to the example liner. The one orange object is the tall cassette's shell.
+- **Terminal panels** and the install pill are one step up from the ground (`#0f0f0e`) with a hairline edge, since black on black would not show.
+- The four spine colours (yellow, pink, blue, green) belong to the first four tapes on the shelf and appear nowhere else. They tell the tapes apart; they carry no other meaning. The fifth tape, the blank, is an empty dark case (`#0d0d0c`).
 
-The faint grey `#8a8880` is about 3.2:1 on paper. It is only for the tree's branch lines, which are drawing and not text. Don't set text in it: use the muted `#5b5a55`.
+The faint grey `#6b6a65` is about 3.7:1 on black. It is only for the tree's branch lines, which are drawing and not text. Don't set text in it: use the muted `#8f8d86`.
 
 ### Type
 
@@ -97,26 +104,26 @@ Sizes are tokens at the top of `home.css` (`--text-*`). Fluid sizes use `cqw`, t
 
 - A 1360px column with a gutter of 40px (20px under 700px). `--gutter` grows on wide screens so the column stays centred.
 - Terminal panels run off the right edge of the page. Their text stops 12px short of the gutter.
-- Sections are separated by a hairline or by a change of ground, never by a card.
+- Sections are separated by a hairline, never by a card.
 - The section number sits top right of each section.
 - The structure changes at two widths: 900px (the shelf stands upright; lists sit side by side) and 1100px (side columns, the terminal panels beside the text, the tree as a real table). `.wide-only` and `.narrow-only` switch at 1100px.
 - Corners are square. The exceptions are drawings of real objects: the install pill (6px), and the tall cassette's shell and label.
 
 ### Components
 
-**Install pill.** A black pill with `$ npx linersh`, a hand-drawn underline, and a fixed-width Copy button. It appears in 001 and 005 and uses the shared copy script (`src/scripts/copy-command.ts`, hooks `data-copy-button`, `data-command`).
+**Install pill.** A dark pill with a hairline edge, `$ npx linersh`, a hand-drawn underline, and a fixed-width Copy button. It appears in 001 and 005 and uses the shared copy script (`src/scripts/copy-command.ts`, hooks `data-copy-button`, `data-command`).
 
-**Terminal panel.** A black panel that reproduces what the navigator prints: the breadcrumb, `* live` or the line count, the rows, the key hints. Every string in it must match `packages/go-tui/internal/navigator/view.go`. A panel is a picture of the product, so it never holds marketing copy.
+**Terminal panel.** A dark panel with a hairline edge that reproduces what the navigator prints: the breadcrumb, `* live` or the line count, the rows, the key hints. Every string in it must match `packages/go-tui/internal/navigator/view.go`. A panel is a picture of the product, so it never holds marketing copy.
 
 **Tree table (002).** A real `<table>`. On a phone each row is a block with the description under the path, and the five less important rows fold behind "Show all" (`src/scripts/tree-fold.ts`). Without scripts every row shows.
 
-**The shelf (003).** Five cassette spines choose between five cards, and each tape is one liner. It is an ARIA tab list: arrow keys move focus along the spines as they stand, Home and End jump to the ends, Enter or Space opens the focused tape. Opening a tape moves its spine to the first place and the others close up in numbered order. `src/scripts/shelf.ts` runs the move. The cards share one place as tall as the tallest of them, so the shelf keeps its height. Without scripts the five cards stack and the spines are hidden.
+**The shelf (003).** Five cassette cases stand on a ledge and choose between five cards, and each tape is one liner. A case is dark plastic with a lit rim around the coloured spine of the card inside. It is an ARIA tab list: arrow keys move focus along the spines as they stand, Home and End jump to the ends, Enter or Space opens the focused tape. Opening a tape moves its spine to the first place and the others close up in numbered order. `src/scripts/shelf.ts` runs the move. The cards share one place as tall as the tallest of them, so the shelf keeps its height. Without scripts the five cards stack and the spines are hidden.
 
-The page must show which tape is real. Tape 01 is the example liner: a printed black label with its folder name, its dates, its real counts and a link to its folder. Tapes 02 to 04 are ideas nobody has built: a white sticker written in marker, the words "an idea, not built", a dashed rule under the title, no counts, and the command that would start it. Tape 05 is the visitor's: a dark shell with a dashed sticker that reads "your job". Don't give an idea tape a count, a date or a link.
+The page must show which tape is real. Tape 01 is the example liner: a printed black label with its folder name, its dates, its real counts and a link to its folder. Tapes 02 to 04 are ideas nobody has built: a title written in marker on the coloured spine, the words "an idea, not built", a dashed rule under the title, no counts, and the command that would start it. Tape 05 is the visitor's: an empty dark case with a dashed box that reads "your job". Don't give an idea tape a count, a date or a link.
 
-**The lists (003).** "Keep a liner when" and "A chat is enough when" stand beside the shelf from 1340px and under it below that. The second list is set in the band's muted grey.
+**The lists (003).** "Keep a liner when" and "A chat is enough when" stand beside the shelf from 1340px and under it below that. The second list is set in the quieter grey.
 
-**The tall cassette (004).** One cassette standing upright: an ink shell, a card-white label that holds the whole section, and the tape window below. It is the only cassette drawn whole. The label has two sides. Side A is the four steps of the first build, each with its command, what it writes and what you set or approve. Side B is the four upkeep commands. From 1100px each side is four columns whose rows line up (CSS subgrid); below that the tracks stack, two abreast from 700px.
+**The tall cassette (004).** One cassette standing upright: an orange shell lit from the upper left, an off-white label that holds the whole section, and the raised block with its holes at the bottom edge. Its parts are being redrawn to look real (round 11); until then the base is a simple drawing. It is the only cassette drawn whole. The label has two sides. Side A is the four steps of the first build, each with its command, what it writes and what you set or approve. Side B is the four upkeep commands. From 1100px each side is four columns whose rows line up (CSS subgrid); below that the tracks stack, two abreast from 700px.
 
 ### Motion
 
@@ -179,8 +186,8 @@ A reading surface with a narrower measure. Version numbers may be large; status 
 
 **Don't**
 
-- Don't put marker type or the paper ground on the docs or the changelog, or Inter and the dark workspace on the home page, without Arturo's decision to move that page across.
-- Don't add gradients, glass panels, glows, decorative orbs or AI sparkle graphics.
+- Don't put marker type or the home page's sheets and cassette on the docs or the changelog, or Inter and the dark workspace on the home page, without Arturo's decision to move that page across.
+- Don't add gradients, glass panels, glows, decorative orbs or AI sparkle graphics. The one exception is the light on a drawn object: the cassette's shell and the cases on the shelf.
 - Don't use the spine colours, or any colour beyond orange, as an accent.
 - Don't add rounded cards, nested cards or drop shadows.
 - Don't call Liner a framework. It is an open-source toolkit.

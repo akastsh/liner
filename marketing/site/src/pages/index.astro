@@ -158,7 +158,6 @@ const tapes = [
     n: "02",
     kind: "idea",
     color: "var(--spine-pink)",
-    tilt: "1deg",
     spine: "App review copy",
     meta: "an idea, not built",
     metaEnd: "For an app developer",
@@ -172,7 +171,6 @@ const tapes = [
     n: "03",
     kind: "idea",
     color: "var(--spine-blue)",
-    tilt: "-1deg",
     spine: "Art direction",
     meta: "an idea, not built",
     metaEnd: "For a product designer",
@@ -186,7 +184,6 @@ const tapes = [
     n: "04",
     kind: "idea",
     color: "var(--spine-green)",
-    tilt: "0.5deg",
     spine: "API migration",
     meta: "an idea, not built",
     metaEnd: "For an engineer",
@@ -199,7 +196,7 @@ const tapes = [
     key: "yours",
     n: "05",
     kind: "blank",
-    color: "var(--shell)",
+    color: "var(--case-empty)",
     spine: "your job",
     meta: "blank",
     metaEnd: "For you",
@@ -229,7 +226,7 @@ const trust = [
 
 ---
 
-<BaseLayout bodyClass="ground-paper" preloadSans={false} themeColor="#f4f3ed">
+<BaseLayout bodyClass="ground-black" preloadSans={false} themeColor="#000000">
   <Fragment slot="head">
     <link rel="preload" href="/fonts/permanent-marker-latin-v16.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add("js");</script>
@@ -343,7 +340,7 @@ const trust = [
       </section>
 
       {/* 003 · A shelf of liners */}
-      <section class="sec band shelf-sec" data-home-section="shelf" aria-labelledby="shelf-title">
+      <section class="sec shelf-sec" data-home-section="shelf" aria-labelledby="shelf-title">
         <p class="sec-n" aria-hidden="true">003</p>
         <div class="shelf-head">
           <h2 id="shelf-title" class="sec-title">A shelf of liners.</h2>
@@ -363,12 +360,11 @@ const trust = [
                     aria-controls={`card-${tape.key}`}
                     aria-selected={index === 0 ? "true" : "false"}
                     tabindex={index === 0 ? 0 : -1}
-                    style={`--spine: ${tape.color}${tape.tilt ? `; --tilt: ${tape.tilt}` : ""}`}
+                    style={`--spine: ${tape.color}`}
                     data-tape={index}
                   >
                     <span class="spine-n">{tape.n}</span>
                     <span class="spine-label"><span class="spine-title">{tape.spine}</span></span>
-                    <span class="spine-side" aria-hidden="true">A</span>
                   </button>
                 ))}
               </div>

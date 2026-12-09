@@ -270,3 +270,20 @@ What follows from it:
 - Tape 05's card was not in the mock-up. It was written for the build, so the fifth tape opens like the others.
 - `scripts/validate-public-surfaces.py` now expects five `data-home-section` keys: `first-screen`, `inside-a-liner`, `shelf`, `build-and-improve`, `install`. The `use-cases` anchor moved to the shelf.
 
+## 2026-12-08 - The home page goes black; the tall cassette is orange
+
+Arturo asked to try a black version of the home page: "the background is pitch black, the text with the marker is fully white, and some of the other text is light gray. we can make the cassette tape maybe orange to match the design. i would now like to design a more realistic tape, something that looks real". The tenth round of mock-ups drew it, and Arturo chose:
+
+- The black page, with the open tape's card and the cassette's label kept off-white, like paper.
+- For section 004, one large orange cassette with the whole section on its label, over a true-size cassette beside its paper inlay.
+- One more round on the cassette's parts before they are built, so it reads as a real object.
+
+Reason: on black the orange cassette becomes the page's one bright object and the terminal panels belong to the page; the paper sheets keep the handmade feel.
+
+What follows from it:
+
+- The ink token names in `marketing/site/src/styles/home.css` now mean light ink on the black ground and are reset to dark ink inside a sheet (`.card`, `.cassette-label`, `.spine`). `--signal-ink` became `--command`.
+- The black band behind the shelf is gone, since the whole page is black. Sections are split by a faint hairline, and terminal panels are one step lighter than the ground with a hairline edge.
+- The spines are drawn as cassette cases on a ledge. The white stickers, their slight tilt and the "A" box on each spine are gone.
+- `marketing/site/DESIGN.md` allowed no gradients. It now allows the light on a drawn object: the cassette's shell and the cases.
+- The cassette's base is still the simple drawing from round nine, recoloured. Its real parts wait for round eleven.
