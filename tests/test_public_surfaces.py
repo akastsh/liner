@@ -51,9 +51,9 @@ def test_public_surface_validator_accepts_canonical_agent_maintenance_story(
 
 def test_public_surface_validator_reports_missing_adapter_story(tmp_path: Path) -> None:
     root = _fixture(tmp_path)
-    homepage = root / "marketing/site/src/pages/index.astro"
-    homepage.write_text(
-        homepage.read_text(encoding="utf-8").replace(
+    install_guide = root / "marketing/site/src/content/docs/docs/install.mdx"
+    install_guide.write_text(
+        install_guide.read_text(encoding="utf-8").replace(
             "liner adapters install codex --yes",
             "adapter installation unavailable",
         ),

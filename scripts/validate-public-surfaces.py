@@ -18,29 +18,28 @@ BUILD_GUIDE = Path("marketing/site/src/content/docs/docs/build-a-mixtape.mdx")
 CHANGELOG_PAGE = Path("marketing/site/src/pages/changelog.astro")
 
 HOME_SECTION_KEYS = (
-    "hero",
-    "project-proof",
-    "examples",
+    "first-screen",
+    "inside-a-liner",
     "workflow",
-    "maintenance",
-    "fit-trust",
+    "source-trail",
+    "improve",
+    "fit",
     "install",
 )
 
 REQUIRED: dict[Path, tuple[str, ...]] = {
     ROOT_README: ("liner sources add mobile-design-foundations",),
     # Section keys below cover narrative structure. Copy edits must preserve these
-    # artifact and maintenance contracts without pinning editorial headings.
+    # artifact and install contracts without pinning editorial headings. The home
+    # page no longer tells the Maintenance Adapter story: the docs and the
+    # changelog below carry it.
     HOMEPAGE: (
-        "Build reusable",
         "MIXTAPE.md",
         "LINER.md",
         "SKILL.md",
         'id="use-cases"',
         "A chat is enough",
-        "liner adapters install codex --yes",
-        "Project Change Set",
-        "Change Receipt",
+        "liner agent-skill install claude --yes",
         "npx linersh",
     ),
     DOCS_INDEX: ("/docs/maintenance/", "Optional Maintenance Adapter"),

@@ -7,6 +7,10 @@ interface Props {
   description?: string;
   image?: string;
   noindex?: boolean;
+  /** Class for <body>, so a page can set its own ground (the home page is paper). */
+  bodyClass?: string;
+  /** False on a page that sets no text in Inter, so the font isn't preloaded for nothing. */
+  preloadSans?: boolean;
 }
 
 const {
@@ -14,6 +18,8 @@ const {
   description = "Liner is a personal library of reusable research that any AI agent can find, use, and maintain. Your agent does the research, you approve what goes in, and a terminal navigator shows what every liner holds.",
   image = "/og-image.png",
   noindex = false,
+  bodyClass,
+  preloadSans = true,
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://www.liner.sh");
@@ -52,13 +58,11 @@ const ownerOptOutScript = `window.__linerOwnerOptedOut = ${ownerOptedOut.toStrin
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
 
-    <link
-      rel="preload"
-      href="/fonts/inter-latin-v20.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    {
+      preloadSans && (
+        <link rel="preload" href="/fonts/inter-latin-v20.woff2" as="font" type="font/woff2" crossorigin />
+      )
+    }
     <link
       rel="preload"
       href="/fonts/jetbrains-mono-latin-v24.woff2"
@@ -67,30 +71,13 @@ const ownerOptOutScript = `window.__linerOwnerOptedOut = ${ownerOptedOut.toStrin
       crossorigin
     />
 
+    <slot name="head" />
+
     <title>{title}</title>
   </head>
-  <body>
+  <body class={bodyClass}>
     <a class="skip-link" href="#content">Skip to content</a>
     <slot />
-
-    {/* Intersection Observer for masked-reveal headlines */}
-    <script>
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          }
-        },
-        { threshold: 0.2, rootMargin: "0px 0px -10% 0px" },
-      );
-
-      document
-        .querySelectorAll(".reveal-container")
-        .forEach((el) => observer.observe(el));
-    </script>
 
     {
       posthogKey && <script is:inline set:html={ownerOptOutScript} />

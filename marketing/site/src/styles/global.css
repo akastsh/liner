@@ -75,15 +75,6 @@ body {
    Typography primitives
    --------------------------------------------------------------------------- */
 
-.display {
-  font-family: var(--font-sans);
-  font-weight: 300;                          /* Inter Light */
-  font-size: var(--type-display);
-  line-height: 1.05;
-  letter-spacing: 0;
-  color: var(--color-text-primary);
-}
-
 .h1 {
   font-family: var(--font-sans);
   font-weight: 400;
@@ -120,16 +111,6 @@ body {
   font-family: var(--font-mono);
 }
 
-.hero-title {
-  max-width: 100%;
-  overflow-wrap: break-word;
-  text-wrap: balance;
-}
-
-.webgl-canvas {
-  contain: strict;
-}
-
 .record-dot {
   background: var(--color-accent);
   box-shadow: 0 0 0 0 rgb(255 69 0 / 0.65);
@@ -152,120 +133,9 @@ body {
 }
 
 @media (max-width: 767px) {
-  .hero-shell {
-    min-height: auto !important;
-  }
-
-  .hero-copy {
-    min-height: auto;
-    padding-top: 6.25rem;
-    padding-bottom: 2.5rem;
-  }
-
-  .hero-copy > div:first-child {
-    margin-bottom: 2.5rem;
-  }
-
-  .hero-title {
-    font-size: clamp(2.55rem, 11vw, 3.35rem);
-    line-height: 1;
-  }
-
-  .hero-product {
-    min-height: auto !important;
-  }
-
-  .hero-product-visual {
-    flex: none;
-    height: 14rem;
-    min-height: 14rem;
-  }
-
-  .hero-product > div:last-child {
-    padding: 1.75rem 1.5rem 2.5rem !important;
-  }
-
-  .hero-marquee {
-    position: static;
-  }
-
-
   .h1 {
     font-size: clamp(1.9rem, 9vw, 2.7rem) !important;
   }
-
-}
-
-/* ---------------------------------------------------------------------------
-   Animation: masked-reveal headline
-   Each .reveal-word starts hidden below its clip-mask container and slides
-   up into place when its .reveal-container scrolls into view.
-   --------------------------------------------------------------------------- */
-
-.reveal-line {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-}
-
-.reveal-word {
-  display: block;
-  transform: translateY(110%);
-  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal-container.is-visible .reveal-word {
-  transform: translateY(0);
-}
-
-.reveal-container.is-visible .reveal-word:nth-child(1) { transition-delay: 0.05s; }
-.reveal-container.is-visible .reveal-word:nth-child(2) { transition-delay: 0.15s; }
-.reveal-container.is-visible .reveal-word:nth-child(3) { transition-delay: 0.25s; }
-.reveal-container.is-visible .reveal-word:nth-child(4) { transition-delay: 0.35s; }
-
-/* Respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  .reveal-word {
-    transition: none;
-    transform: translateY(0);
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Animation: infinite marquee
-   The track contains the content duplicated inline so a -50% translation
-   loops seamlessly. Pure CSS.
-   --------------------------------------------------------------------------- */
-
-@keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-.marquee-track {
-  display: flex;
-  gap: 3rem;
-  align-items: center;
-  white-space: nowrap;
-  animation: marquee-scroll var(--marquee-duration, 30s) linear infinite;
-  inline-size: max-content;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-}
-
-/* ---------------------------------------------------------------------------
-   Animation: pulse dot (live status indicator)
-   --------------------------------------------------------------------------- */
-
-@keyframes pulse-soft {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.4; }
-}
-
-.pulse-dot {
-
 }
 
 /* Structural safeguards shared across the marketing pages. */
@@ -274,24 +144,5 @@ html { scroll-padding-block-start: 6rem; }
 @media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
 p { text-wrap: pretty; }
 :where(main, section, article, .grid) > * { min-inline-size: 0; }
-[data-home-section] h3 { overflow-wrap: anywhere; }
-[data-home-section="maintenance"] code { display: block; white-space: pre; }
-[data-home-section="maintenance"] .max-w-xl { min-inline-size: 0; }
 .skip-link { position: fixed; inset-block-start: 0.5rem; inset-inline-start: 0.5rem; z-index: 100; padding: 0.75rem 1rem; background: var(--color-bg-deep); color: var(--color-text-primary); transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
-.motion-toggle { position: absolute; inset-block-end: 1rem; inset-inline-end: 1rem; z-index: 10; min-block-size: var(--control-size); padding-inline: 1rem; border: 1px solid var(--color-control-border); border-radius: var(--radius-control); background: var(--color-bg-deep); color: var(--color-text-secondary); font-family: var(--font-mono); font-size: var(--type-label); cursor: pointer; }
-.motion-toggle:active { background: var(--color-control-hover); }
-.motion-toggle:disabled { cursor: default; }
-html[data-motion="paused"] :is(.marquee-track, .record-dot, .pulse-dot) { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  :is(.record-dot, .pulse-dot, .marquee-track) { animation: none !important; }
-  :is(.group-hover\:scale-125, .group-hover\:scale-110, .group-hover\:rotate-3) { transform: none !important; transition: none !important; }
-}
-
-.content-tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
-.workflow-tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
-.maintenance-steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
-
-footer .justify-between { flex-wrap: wrap; gap: 1rem; }
-
-main > section[data-home-section] { padding-block: var(--space-section); }

@@ -1,284 +1,191 @@
 ---
 name: Liner Public Website
-description: Terminal-native public website for an open-source toolkit that builds local, source-grounded AI projects.
+description: A paper home page with marker headings and terminal panels, and a dark terminal manual for the docs and the changelog.
+surfaces:
+  home: "src/pages/index.astro, src/styles/home.css (paper ground)"
+  docs-and-changelog: "src/styles/global.css, src/styles/starlight.css (dark ground)"
 colors:
-  shell: "#f4f3ed"
-  shell-line: "#0a0a0a"
-  bg-void: "#0a0a0a"
-  bg-workspace: "#0f0f0f"
-  bg-deep: "#050505"
-  line-soft: "#ffffff0d"
-  line-medium: "#ffffff1a"
-  line-strong: "#ffffff33"
-  text-primary: "#ffffff"
-  text-bright: "#f4f3ed"
-  text-secondary: "#d4d4d8"
-  text-muted: "#a1a1aa"
-  text-dim: "#8a8a93"
-  text-dimmer: "#7a7a83"
-  accent-orange: "#ff4500"
-  accent-gold: "#ffb800"
-  accent-magenta: "#9a00ff"
-  tui-green: "#00ac11"
-  tui-gold: "#b68800"
-  tui-purple: "#ab65ff"
-  tui-pink: "#ff0086"
-  tui-blue: "#daf1fd"
-  tui-grey: "#9a9a9a"
+  home:
+    paper: "#f4f3ed"
+    paper-card: "#fbfaf6"
+    paper-tile: "#eceae2"
+    ink: "#0a0a0a"
+    ink-heading: "#2a2925"
+    ink-soft: "#3d3c38"
+    ink-muted: "#5b5a55"
+    ink-faint: "#8a8880"
+    rule: "#0a0a0a33"
+    rule-firm: "#0a0a0a55"
+    signal: "#ff4500"
+    signal-ink: "#c23400"
+    band: "#000000"
+    band-ink: "#f4f3ed"
+    band-muted: "#b8b6ae"
+    term: "#050505"
+    term-ink: "#f7f7f2"
+    term-soft: "#c3c5cc"
+    term-muted: "#8b8c89"
+    term-selected: "#30323d"
+    term-bar: "#ff5a1f"
+    term-live: "#7acb7a"
+    shell: "#2f2e2b"
+    spine-yellow: "#e2b53f"
+    spine-pink: "#eba7b8"
+    spine-blue: "#8db4d9"
+    spine-green: "#9fc29b"
+  docs-and-changelog:
+    bg-void: "#0a0a0a"
+    bg-workspace: "#0f0f0f"
+    bg-deep: "#050505"
+    text-primary: "#ffffff"
+    text-secondary: "#d4d4d8"
+    text-muted: "#a1a1aa"
+    accent-orange: "#ff4500"
 typography:
-  display:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "clamp(2.5rem, 6vw, 4.75rem)"
-    fontWeight: 300
-    lineHeight: 1.05
-    letterSpacing: "0"
-  headline:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "clamp(1.75rem, 3vw, 2.5rem)"
-    fontWeight: 400
-    lineHeight: 1.15
-    letterSpacing: "0"
-  title:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 400
-    lineHeight: 1.25
-    letterSpacing: "0"
-  body:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.7
-    letterSpacing: "0"
-  label:
+  marker:
+    fontFamily: "Permanent Marker, Marker Felt, ui-rounded, system-ui, sans-serif"
+    use: "Home page headings only"
+  mono:
     fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace"
-    fontSize: "10px"
-    fontWeight: 500
-    lineHeight: 1.2
-    letterSpacing: "0.1em"
-rounded:
-  none: "0"
-  xs: "4px"
-  sm: "6px"
-  md: "8px"
-  full: "999px"
-spacing:
-  hairline: "1px"
-  xs: "4px"
-  sm: "8px"
-  md: "16px"
-  lg: "24px"
-  xl: "32px"
-  section-sm: "72px"
-  section-md: "96px"
-  section-lg: "112px"
-components:
-  install-command:
-    backgroundColor: "{colors.bg-deep}"
-    textColor: "{colors.text-primary}"
-    typography: "{typography.label}"
-    rounded: "{rounded.sm}"
-    padding: "12px 16px"
-  install-panel:
-    backgroundColor: "{colors.accent-orange}"
-    textColor: "{colors.shell}"
-    rounded: "{rounded.none}"
-    padding: "32px"
-  workspace-panel:
-    backgroundColor: "{colors.bg-workspace}"
-    textColor: "{colors.text-secondary}"
-    rounded: "{rounded.none}"
-    padding: "32px"
-  deep-panel:
-    backgroundColor: "{colors.bg-deep}"
-    textColor: "{colors.text-secondary}"
-    rounded: "{rounded.none}"
-    padding: "32px"
-  site-nav:
-    backgroundColor: "{colors.bg-workspace}"
-    textColor: "{colors.text-secondary}"
-    typography: "{typography.label}"
-    height: "80px"
+    use: "All home page text; labels, commands and artifacts everywhere"
+  sans:
+    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
+    use: "Docs and changelog text"
 ---
 
 # Design System: Liner Public Website
 
-## 1. Overview
+The site has two looks. The home page is a light, printed page: ivory paper, headings written in marker, text in mono, one black band, and terminal panels that show the product. The docs and the changelog are still the dark terminal manual they were before December 2026. Each look is described below. Don't mix them on one page.
 
-**Creative North Star: "The Curator's Terminal"**
+Arturo approved the home page direction in December 2026, from the Paper file "Site review — Liner editorial direction" (round 8). Its values in `src/styles/home.css` were read from that file.
 
-The Liner public website is a dark, gridded workbench for source-grounded project creation. It should feel like a local system already running: scan lines, file folders, command snippets, status dots, terminal output, and a hot orange install path. The landing page is brand work, while the docs and changelog are trust work. All surfaces earn credibility by showing product artifacts instead of decorating around them.
+## 1. The home page
 
-The visual language is restrained terminal maximalism. It uses a strict dark workspace, visible hairlines, sharp panels, compact mono labels, and one vivid orange accent. The page can be animated and sensory, especially in the hero WebGL panel and methodology rail, but every effect should feel tied to curation, compilation, or local execution.
+### What it is
 
-It explicitly rejects generic AI SaaS, purple-blue gradient gloss, glass panels, beige productivity calm, and editorial magazine drama. The type is Inter and JetBrains Mono because the brand wants operational clarity, not literary affectation.
+Seven numbered sections and a footer. Each section shows one thing a visitor can check: the folder, the files, the steps, a source, the upkeep commands, when to use it, and how to install it.
 
-**Key Characteristics:**
+| No. | Section | What it shows |
+| --- | --- | --- |
+| 001 | First screen | The headline, the example folder, three commands, the install command, and the navigator's view of the example liner |
+| 002 | Inside a liner | The folder as a table: path, when an agent reads it, what it holds |
+| 003 | From research to reuse | Four steps as cassette spines on a black band |
+| 004 | Follow a point to its source | A paragraph of the synthesis, and the source it cites as the navigator shows it |
+| 005 | Liners improve with use | The long cassette, side B: four upkeep commands |
+| 006 | The right size of work | When to keep a liner, when a chat is enough, three example jobs |
+| 007 | Start here | The install command and the install panel |
 
-- Dark workspace with visible structural grid lines.
-- Orange as the command, progress, and install signal.
-- Sharp panels, hairline borders, and small corner markers.
-- Real artifacts: commands, file trees, terminal logs, source notes, `MIXTAPE.md`, `LINER.md`, `SKILL.md`, and `liner.yaml`.
-- Motion that suggests a running system, with reduced-motion fallbacks.
+The validator `scripts/validate-public-surfaces.py` checks these seven `data-home-section` keys, in this order.
 
-## 2. Colors
+### Colour
 
-The palette is a dark terminal workspace with one decisive hot orange action color, a small gold success glow, and rare TUI accents for process diagrams.
+- **Paper** (`#f4f3ed`) is the page. **Card** (`#fbfaf6`) is a sheet lying on it, such as the excerpt and the open step card. **Tile** (`#eceae2`) is the example rows.
+- **Ink** (`#0a0a0a`) is text and the firm rules. Headings use the slightly softer `#2a2925`, body notes `#3d3c38`, labels and metadata `#5b5a55`.
+- **Orange** is the only accent. On dark surfaces it is `#ff4500`. On paper it is the darker `#c23400`, because `#ff4500` on paper fails contrast for text. Orange marks commands, the install path, the link in the excerpt and the arrow to its source. Nothing else.
+- **Black band** (`#000000`) appears once, behind the steps. **Terminal black** (`#050505`) is the three panels and the cassette label.
+- The four spine colours (yellow, pink, blue, green) belong to the four step tapes and appear nowhere else. They tell the tapes apart; they carry no other meaning.
 
-### Primary
+One known weak spot: tree glyphs and excerpt line numbers use `#8a8880` on paper, about 3.2:1. They are decoration and position marks, hidden from screen readers, and the text beside them carries the meaning. Don't use that colour for anything a reader needs.
 
-- **Install Orange** (`#ff4500`): Primary action, active state, progress pulse, record dot, install panels, and key proof links. It should be visible on every major fold, but it should not flood ordinary content panels.
+### Type
 
-### Secondary
+- **Permanent Marker** for headings only: the display line (52px on a phone to 96px at 1440), section titles (40px to 64px), side titles and the "first / second / if needed" marks in the tree. One weight. Never for a paragraph, a label or a command.
+- **JetBrains Mono** for everything else: 14px body, 13px notes, 12px terminal text, 11px labels. The font file carries weights 400 to 600.
+- Labels are 11px mono capitals with 0.08em tracking. They are the only capitals on the page.
+- No ligatures in mono text (`font-variant-ligatures: none`), so commands read as typed.
 
-- **Compile Gold** (`#ffb800`): Confirmation, copied state, bloom highlights, and selected process accents.
-- **Depth Magenta** (`#9a00ff`): Rare gradient depth inside orange bloom overlays. Do not use it as a general brand color.
+Sizes are tokens at the top of `home.css` (`--text-*`). Fluid sizes use `cqw`, the width of `.home`, so they follow the page and not the scrollbar.
 
-### Tertiary
+### Layout
 
-- **TUI Green** (`#00ac11`), **TUI Purple** (`#ab65ff`), **TUI Pink** (`#ff0086`), **TUI Blue** (`#daf1fd`), and **TUI Gold** (`#b68800`): Process and terminal-state accents only. These colors are allowed when the page is showing a sequence, status, or terminal-inspired object.
+- A 1360px column with a gutter of 40px (20px under 700px). `--gutter` grows on wide screens so the column stays centred.
+- Terminal panels run off the right edge of the page. Their text stops 12px short of the gutter.
+- Sections are separated by a hairline or by a change of ground, never by a card.
+- The section number sits top right of each section.
+- The structure changes at two widths: 820px (the shelf stands upright; lists sit side by side) and 1100px (side columns, the terminal panels beside the text, the tree as a real table). `.wide-only` and `.narrow-only` switch at 1100px.
+- Corners are square. The exceptions are drawings of real objects: the install pill (6px), and the cassette shell and its label.
 
-### Neutral
+### Components
 
-- **Void Black** (`#0a0a0a`): Body background, marquees, deepest outer shell.
-- **Workspace Black** (`#0f0f0f`): Main page sections and dark panels.
-- **Terminal Black** (`#050505`): Embedded terminals, code blocks, WebGL surface, and high-contrast inner panels.
-- **Shell Ivory** (`#f4f3ed`): Light text, logo treatment, and orange-panel contrast.
-- **Primary White** (`#ffffff`): Main headline text and command text.
-- **Secondary Text** (`#d4d4d8`): Body text on dark surfaces.
-- **Muted Text** (`#a1a1aa`): Secondary explanations.
-- **Dim Text** (`#8a8a93`) and **Dimmer Text** (`#7a7a83`): Metadata, labels, rails, and low-priority terminal text.
-- **Hairlines** (`#ffffff0d`, `#ffffff1a`, `#ffffff33`): Grid lines, panel dividers, borders, and subtle state separators.
+**Install pill.** A black pill with `$ npx linersh`, a hand-drawn underline, and a fixed-width Copy button. It appears in 001 and 007 and uses the shared copy script (`src/scripts/copy-command.ts`, hooks `data-copy-button`, `data-command`).
 
-### Named Rules
+**Terminal panel.** A black panel that reproduces what the navigator prints: the breadcrumb, `* live`, the fields, the key hints. Every string in it must match `packages/go-tui/internal/navigator/view.go`. A panel is a picture of the product, so it never holds marketing copy.
 
-**The Orange Is Command Rule.** Orange means action, progress, install, active state, or a proof link. Do not use it as decoration on generic cards.
+**Tree table (002).** A real `<table>`. On a phone each row is a block with the description under the path, and the five less important rows fold behind "Show all" (`src/scripts/tree-fold.ts`). Without scripts every row shows.
 
-**The Dark Workspace Rule.** Primary surfaces stay dark. Ivory is a text and contrast color, not a page background for this landing page.
+**The shelf (003).** Four cassette spines choose between four step cards. It is an ARIA tab list: arrow keys move focus along the spines as they stand, Home and End jump to the ends, Enter or Space opens the focused tape. Opening a tape moves its spine to the first place and the others close up in numbered order. `src/scripts/shelf.ts` runs the move. Without scripts the four cards stack and the spines are hidden.
 
-## 3. Typography
+**Excerpt and arrow (004).** A sheet with real lines from the example synthesis, keeping its file's line numbers, and an orange arrow to the terminal panel of the source it cites.
 
-**Display Font:** Inter, with system sans fallbacks<br>
-**Body Font:** Inter, with system sans fallbacks<br>
-**Label/Mono Font:** JetBrains Mono, with system monospace fallbacks
+**The long cassette (005).** One cassette lying on its side: a dark shell, a black label with the section inside it, and the tape window below. It is the only cassette drawn whole.
 
-**Character:** Inter keeps the page sharp and plainspoken. JetBrains Mono gives metadata, commands, and terminal details the product-native texture. The combination should feel like a precise terminal manual, not a magazine spread.
-
-### Hierarchy
-
-- **Display** (300, `clamp(2.5rem, 6vw, 4.75rem)`, 1.05): Hero headlines and major landing-page claims only.
-- **Headline** (400, `clamp(1.75rem, 3vw, 2.5rem)`, 1.15): Section-level arguments and major transitions.
-- **Title** (400, `1.5rem`, 1.25): Panel headings and dense content surfaces.
-- **Body** (400, `1rem` to `1.125rem`, 1.7): Explanatory copy, capped around 65 to 75 characters when possible.
-- **Label** (500, `10px`, `0.1em`, uppercase): Eyebrows, metadata, status labels, version markers, nav, and command controls.
-- **Terminal Text** (400 to 600, `11px` to `14px`, 1.5 to 1.7): Code, file trees, terminal logs, and process artifacts.
-
-### Named Rules
-
-**The Manual Scale Rule.** Use giant type only for the hero or deliberate campaign moments. Dense panels, docs, changelog, and command surfaces should stay compact and inspectable.
-
-**The Mono Means Artifact Rule.** Mono type is for commands, file names, metadata, status, terminal logs, and process machinery. Do not use mono as a generic aesthetic wrapper for paragraphs.
-
-## 4. Elevation
-
-The landing page does not use conventional shadows. Depth comes from tonal layering, hard borders, hairline grids, corner markers, and contrast between workspace panels and deep terminal surfaces. This is a flat system with structural depth, not a floating-card system.
-
-### Shadow Vocabulary
-
-- **Record Pulse** (`box-shadow: 0 0 0 0 rgb(255 69 0 / 0.65)` animated outward): Use only for live status dots and active recording indicators.
-- **No Resting Shadow** (`box-shadow: none`): Default for cards, panels, buttons, code, and docs components.
-
-### Named Rules
-
-**The Hairline Depth Rule.** Use 1px borders, alpha hairlines, panel seams, and background contrast before reaching for shadows.
-
-## 5. Components
-
-### Buttons
-
-- **Shape:** Small radius only (`4px` to `6px`) for command pills. Most structural surfaces stay square.
-- **Primary:** Orange panel CTAs use `#ff4500` as the surrounding field with a deep black command pill inside.
-- **Hover / Focus:** Keep color changes subtle. Preserve contrast and stable dimensions.
-- **Copy Button:** Mono uppercase label, fixed width, border-left divider, `Copy` and `Copied` states with Lucide copy/check icons. The button must not resize when its state changes.
-
-### Chips
-
-- **Style:** Tiny mono labels with 1px borders or muted text. Use them for version, status, and artifact metadata.
-- **State:** Active chips may use orange text or a small orange dot. Avoid pill-heavy UI.
-
-### Cards / Containers
-
-- **Corner Style:** Square by default. If radius is needed, cap at `8px`.
-- **Background:** Use `#0f0f0f` for workspace panels and `#050505` for embedded terminal or artifact surfaces.
-- **Shadow Strategy:** No shadow at rest. Use hairline borders and grid seams.
-- **Border:** 1px alpha white lines, with occasional orange corner markers for important artifacts.
-- **Internal Padding:** `24px` to `32px` for dense panels, `48px` to `80px` for large landing-page sections.
-
-### Inputs / Fields
-
-The landing page has no traditional input system. Search or docs inputs should inherit the command-surface language: dark fill, 1px border, mono labels, and an orange focus border.
-
-### Navigation
-
-Header navigation is compact and mono. The brand mark is the orange record dot plus the Liner logo. Desktop header height is 80px to 96px depending on context. Active and high-intent links use orange. GitHub links use a Lucide arrow icon.
-
-### Install Command
-
-This is the signature component. It is a dark command pill with a selectable `$ npx linersh` code line and a fixed-width copy control. Use it anywhere the page asks the visitor to run Liner. It should feel identical across hero, docs, changelog, and bottom CTA surfaces.
-
-### File Tree / Artifact Panel
-
-File trees and output panels should look like Liner artifacts: mono type, dark surface, hairline border, compact rows, optional orange label, and no decorative terminal titlebar. Use them for `MIXTAPE.md`, `sources/`, `tape.yaml`, and related folder examples.
-
-### Docs Shell
-
-The docs shell uses Starlight, but it should not look like default Starlight. Preserve the landing-page header, dark workspace, mono side navigation, orange active states, compact headings, and command/file artifact components.
-
-Guidelines:
-
-- Keep content aligned to the same perceived max width as the landing page.
-- Keep docs `h2` sizes closer to mobile scale than hero scale.
-- Use compact vertical rhythm. Avoid wide editorial gaps between sections.
-- Place search in the top navigation so it is always available.
-- Keep sidebar, content, and table of contents borders as hairlines.
-- Remove decorative dividers between ordinary paragraphs.
-- Keep bottom prev/next navigation small, mono-labeled, and secondary.
-- Remove edit-page links unless a real edit workflow is intentionally added.
-
-### Changelog
-
-The changelog is a reading surface, so cap line length more tightly than broad landing-page sections. Version numbers may be large, but status labels such as unreleased or current should be small mono metadata rather than part of the huge version line.
-
-Use the same command snippet and file-tree components as docs. Command snippets in changelog should stay near landing-page scale and never become oversized hero objects.
+**Example rows (006).** Three rows on tile, each with a black bar at its left edge, offset from each other like tapes on a shelf. The bar is the tape's edge; don't reuse it as a general accent stripe.
 
 ### Motion
 
-Motion should suggest running systems: WebGL block columns, rail scans, marquee tracks, masked headline reveals, progress bars, and terminal cursor blink. Every animation must respect `prefers-reduced-motion: reduce`.
+Only the shelf moves.
 
-## 6. Do's and Don'ts
+- A shut spine lifts 12px on hover or keyboard focus (150ms).
+- Opening a tape slides the spines to their new places and settles the card (280ms each, `cubic-bezier(0.2, 0, 0, 1)`).
+- Under `prefers-reduced-motion: reduce` nothing travels: the card crossfades in 200ms.
 
-### Do:
+Nothing animates on scroll or on load.
 
-- **Do** keep the first viewport product-specific: logo, headline, WebGL/product-shot panel, and install command.
-- **Do** use the existing colors from `src/styles/global.css`; do not invent a parallel palette.
-- **Do** make docs and changelog feel like first-party Liner surfaces, not a separate documentation template.
-- **Do** use orange for commands, active state, progress, proof links, and installation.
-- **Do** show concrete artifacts: commands, files, source notes, terminal states, folder output, compiled corpus details, and Operating Layer files.
-- **Do** keep body text comfortable and accessible on dark surfaces, using `#d4d4d8` or brighter.
-- **Do** keep command snippets copyable and stable in width.
-- **Do** use Lucide icons for interface controls when an icon is needed.
-- **Do** keep reduced-motion behavior current when adding animation.
+### Copy
 
-### Don't:
+- Every command, file name, key hint and number on the page is checked against the code and the example liner (`docs/examples/designing-for-ai-uncertainty/`) before it ships. Don't write them from memory.
+- Text inside a terminal panel, the excerpt and the source's curator note is quoted from the product or from the example's files. Don't edit it for style.
+- No em dashes and no "not this, but this" framing. See `MARKETING_COPY_BEST_PRACTICES.md`.
 
-- **Don't** make Liner look like generic AI tool marketing with pastel gradients, floating chat bubbles, soft cards, and vague productivity claims.
-- **Don't** add purple-blue gradients, glassmorphism, decorative orbs, abstract AI sparkle visuals, or bokeh backgrounds.
-- **Don't** move the landing page into an editorial magazine lane with giant whitespace, serif display type, drop caps, or broadsheet affectation.
-- **Don't** use beige or cream as a primary background for this landing page.
-- **Don't** call Liner a framework. Use open-source toolkit.
-- **Don't** use em dashes or "Not this, but this" contrast framing in marketing copy.
-- **Don't** use side-stripe accent borders. Use full hairline borders, corner markers, dots, or labels.
-- **Don't** use large rounded cards or nested cards.
-- **Don't** let marquees, code, file trees, or animated panels create horizontal overflow.
-- **Don't** allow dark syntax highlighting to make YAML, code, or command output unreadable.
-- **Don't** document TUI keys, CLI commands, or tape schema from memory. Check the source first.
+## 2. The docs and the changelog
+
+These pages keep the earlier look, "The Curator's Terminal": a dark workspace, hairline grids, Inter for text, JetBrains Mono for labels and artifacts, and orange for action.
+
+### Colour
+
+- **Void Black** (`#0a0a0a`), **Workspace Black** (`#0f0f0f`) and **Terminal Black** (`#050505`) are the grounds, from outer shell to embedded code.
+- **Primary White** (`#ffffff`) for headlines, `#d4d4d8` for body text, `#a1a1aa` for secondary text, `#8a8a93` and `#7a7a83` for metadata.
+- **Install Orange** (`#ff4500`) for action, active state and the install path. **Compile Gold** (`#ffb800`) for the copied state.
+- Hairlines are white at 5%, 10% and 20%.
+
+### Type
+
+- Inter for headings and body: display 300 weight, `clamp(2.5rem, 6vw, 4.75rem)`; body 1rem at 1.7 line height.
+- JetBrains Mono for labels (10px capitals, 0.1em tracking), commands, file trees and terminal text.
+
+### Components
+
+- `SiteHeader.astro` is the shared header for the docs, the changelog and the 404 page. Starlight's header is overridden with it.
+- `CommandSnippet.astro` for copyable commands and `FileTree.astro` for folder examples.
+- Square panels with 1px hairline borders. No resting shadows.
+
+### Docs shell
+
+- Starlight, styled so it doesn't look like default Starlight: the shared header, mono side navigation, orange active states, compact headings.
+- Keep `h2` sizes close to mobile scale, the vertical rhythm compact, and the sidebar, content and table-of-contents borders as hairlines.
+- Search sits in the top navigation. Prev/next links are small and secondary. No edit-page links.
+
+### Changelog
+
+A reading surface with a narrower measure. Version numbers may be large; status labels such as "current" are small mono metadata. Command snippets stay near body scale.
+
+## 3. Rules for both
+
+**Do**
+
+- Show real artifacts: commands, files, the navigator's output, source notes.
+- Keep orange for commands, action and the install path.
+- Keep copy buttons a fixed width, before and after "Copied".
+- Give every control a visible focus ring and a target of at least 40px.
+- Respect `prefers-reduced-motion: reduce` for every animation.
+- Check each page at 320px, 390px, 768px, 1180px, 1440px and 1920px for sideways scroll.
+
+**Don't**
+
+- Don't put marker type or the paper ground on the docs or the changelog, or Inter and the dark workspace on the home page, without Arturo's decision to move that page across.
+- Don't add gradients, glass panels, glows, decorative orbs or AI sparkle graphics.
+- Don't use the spine colours, or any colour beyond orange, as an accent.
+- Don't add rounded cards, nested cards or drop shadows.
+- Don't call Liner a framework. It is an open-source toolkit.
+- Don't use em dashes or "not this, but this" framing in marketing copy.
+- Don't document navigator keys, CLI commands or the tape format from memory. Check the source first.

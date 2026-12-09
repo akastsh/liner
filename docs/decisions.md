@@ -240,3 +240,15 @@ Arturo approved releasing the three merged fixes (PRs 110 to 112) as 1.2.1 by th
 Opening liner.sh with `?cmd_ux_analytics=off` marks that browser as Arturo's, and the website then never loads PostHog in it. `?cmd_ux_analytics=on` clears the mark. The parameter is removed from the address, and the mark lives in the browser's local storage under `cmdUxPostHogOwnerOptOut`, the same switch as arturo.cv and Arturo's other sites. Visitors who never use the parameter are unaffected. The site keeps every campaign tag it receives (PostHog's default), so arturo.cv's referral tags (`utm_source=arturo.cv`, `utm_medium=referral`) already arrive and need no change. `npm test` in `marketing/site/` runs the switch's tests with Node's built-in test runner.
 
 Reason: Arturo's own visits stay out of every site's analytics, with the same switch on every site, including when he browses away from home or on his phone.
+
+## 2026-12-08 - The home page moves to the editorial look
+
+Arturo asked for the design of the product sites to be raised to staff-designer level, reviewed eight rounds of mock-ups for liner.sh drawn in Paper, and approved the eighth: a light ivory page with headings in Permanent Marker, text in JetBrains Mono, seven numbered sections, one black band, and terminal panels that reproduce the navigator. Two choices came with it. The four steps are cassette spines, built as drawn: a shut spine lifts on hover, a click moves it to the first place and opens its card, and the shut spines keep their numbered order. The long cassette holds section 005, "Liners improve with use", as side B on a dark shell; section 006, "The right size of work", stays plain.
+
+Reason: the dark terminal page looked like many other developer tools and explained the product through decoration. The new page shows one real liner, its files, a source and the commands, on a page that reads as made by hand.
+
+What follows from it:
+
+- `marketing/site/DESIGN.md` and `PRODUCT.md` used to forbid cream grounds and editorial pages. They now describe two looks: the paper home page, and the dark terminal manual that the docs, the changelog and the 404 page keep. Moving those pages across is a separate decision.
+- The home page no longer tells the Maintenance Adapter story (the adapter install command, Project Change Sets, Change Receipts). The approved design has no section for it. `scripts/validate-public-surfaces.py` now requires that story of the docs and the changelog only, and requires the home page's seven new section keys.
+- The mock-ups' copy was checked against the code before it was built, and corrected where it was wrong: the approvals happen in the order synthesis, source list, instructions; the Gather step has no approval of its own; `liner research improve` needs the liner's name; `liner test start` needs `--without-file` and `--with-file`; the navigator's key hints include `o open`, and the source view says `scroll` and `back`; the folder tree draws its last entries with `└─`.
