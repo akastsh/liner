@@ -21,8 +21,9 @@ export function bindShelf() {
     cards.forEach((card, at) => {
       card.setAttribute("role", "tabpanel");
       card.setAttribute("aria-labelledby", tabs[at].id);
-      // A panel holds no control of its own, so it takes focus itself and Tab reaches its text.
-      card.tabIndex = 0;
+      // A panel with no control of its own takes focus itself, so Tab reaches its text.
+      // The real tape's panel holds a link, which is its Tab stop.
+      if (!card.querySelector("a[href], button")) card.tabIndex = 0;
     });
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");

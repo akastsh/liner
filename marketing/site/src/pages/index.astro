@@ -50,7 +50,7 @@ const tree = [
   { depth: 2, path: "MIXTAPE.md", reads: "if needed", holds: "The combined findings, and a source index: why each source matters, where it falls short." },
   { depth: 2, path: "synthesis.md", holds: "The synthesis on its own, approved in a separate review before it is compiled.", minor: true },
   { depth: 2, path: "tape.yaml", holds: "The recipe: each source's address, priority and kind, plus the job.", minor: true },
-  { depth: 2, path: "sources/", range: "01-30", reads: "if needed", holds: "One file for each of the 30 approved sources, with its address and a curator note." },
+  { depth: 2, path: "sources/", range: "01-30", reads: "if needed", holds: "One file for each of the 30 approved sources, with its address. 27 carry a curator note." },
   { depth: 2, path: "working/", holds: "The research record: the plan, the long-list, the keep, trim and drop calls, the checks.", minor: true },
   { depth: 2, last: true, path: "local-sources/", holds: "The source list Liner fetched from, and any files you add by hand.", minor: true },
 ];
@@ -138,7 +138,8 @@ const chatWhen = [
   "the data belongs in a system outside a local folder.",
 ];
 // The shelf. Tape 01 is the liner in docs/examples: its counts are that folder's
-// (30 files in mixtape/sources, a 39-line synthesis, a 117-line LINER.md). Tapes
+// (30 files in mixtape/sources, 27 of them with a curator note, a 39-line synthesis,
+// a 117-line LINER.md). Tapes
 // 02 to 04 are ideas nobody has built, and say so; tape 05 is the visitor's.
 const tapes = [
   {
@@ -209,6 +210,9 @@ const tapes = [
   },
 ];
 const blankNote = "Blank until your agent researches it. The sources, the synthesis and the instructions are yours to approve.";
+
+// A flag such as --token stays whole when a command wraps: a line never ends on its first hyphen.
+const commandParts = (command: string) => command.split(/(--[\w-]+)/);
 
 const installLines = [
   { command: "npx linersh", note: "one-shot: opens the navigator" },
@@ -343,7 +347,7 @@ const trust = [
         <p class="sec-n" aria-hidden="true">003</p>
         <div class="shelf-head">
           <h2 id="shelf-title" class="sec-title">A shelf of liners.</h2>
-          <p class="sec-lede">Each tape is one liner: one job, the sources it rests on, and the instructions an agent reads. The first is real and sits in Liner's repository. The rest are blank, for jobs like yours.</p>
+          <p class="sec-lede">Each tape is one liner: one job, the sources it rests on, and the instructions an agent reads. The first is real and sits in Liner's repository. Three are ideas nobody has built. The last is blank, for a job like yours.</p>
         </div>
 
         <div class="shelf-body">
@@ -379,7 +383,7 @@ const trust = [
                         <dl class="card-rows">
                           <div class="card-row">
                             <dt>Sources</dt>
-                            <dd>30 saved<span class="card-wide">, each with a curator note</span><span class="card-sections">{sourceGroups.map((group) => group.name).join(" · ")}</span></dd>
+                            <dd>30 saved<span class="card-wide">, 27 with a curator note</span><span class="card-sections">{sourceGroups.map((group, at) => <>{at > 0 ? " · " : ""}<span class="flag">{group.name}</span></>)}</span></dd>
                           </div>
                           <div class="card-row">
                             <dt>Synthesis</dt>
@@ -454,7 +458,7 @@ const trust = [
                   <li class="track">
                     <h4 class="track-title"><span class="track-n" aria-hidden="true">{step.n}</span>{step.title}</h4>
                     <p class="track-body">{step.body}</p>
-                    <p class="track-command"><span class="prompt" aria-hidden="true">$ </span><code>{step.command}</code></p>
+                    <p class="track-command"><span class="prompt" aria-hidden="true">$ </span><code>{commandParts(step.command).map((part) => (part.startsWith("--") ? <span class="flag">{part}</span> : part))}</code></p>
                     <dl class="track-rows">
                       <div class="track-row">
                         <dt>Writes</dt>
@@ -479,7 +483,7 @@ const trust = [
                 {sideB.map((track) => (
                   <li class="track">
                     <h4 class="track-title"><span class="track-n" aria-hidden="true">{track.n}</span>{track.title}</h4>
-                    <p class="track-command"><code>{track.command.map((line, index) => <span class="track-line">{index === 0 && <span class="prompt" aria-hidden="true">$ </span>}{line}{index < track.command.length - 1 ? "\n" : ""}</span>)}</code></p>
+                    <p class="track-command"><code>{track.command.map((line, index) => <span class="track-line">{index === 0 && <span class="prompt" aria-hidden="true">$ </span>}{commandParts(line).map((part) => (part.startsWith("--") ? <span class="flag">{part}</span> : part))}{index < track.command.length - 1 ? "\n" : ""}</span>)}</code></p>
                     <p class="track-body">{track.body.map((part) => (typeof part === "string" ? part : <code>{part.code}</code>))}</p>
                   </li>
                 ))}

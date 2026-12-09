@@ -8,7 +8,6 @@ colors:
   home:
     paper: "#f4f3ed"
     paper-card: "#fbfaf6"
-    paper-tile: "#eceae2"
     ink: "#0a0a0a"
     ink-heading: "#2a2925"
     ink-soft: "#3d3c38"
@@ -113,7 +112,7 @@ Sizes are tokens at the top of `home.css` (`--text-*`). Fluid sizes use `cqw`, t
 
 **The shelf (003).** Five cassette spines choose between five cards, and each tape is one liner. It is an ARIA tab list: arrow keys move focus along the spines as they stand, Home and End jump to the ends, Enter or Space opens the focused tape. Opening a tape moves its spine to the first place and the others close up in numbered order. `src/scripts/shelf.ts` runs the move. The cards share one place as tall as the tallest of them, so the shelf keeps its height. Without scripts the five cards stack and the spines are hidden.
 
-The page must show which tape is real. Tape 01 is the example liner: a printed black label with its folder name, its dates, its real counts and a link to its folder. Tapes 02 to 04 are ideas nobody has built: a white sticker written in marker, the words "an idea, not built", a dashed rule under the title, no counts, and the command that would start it. Tape 05 is the visitor's: a dark shell with an empty dashed sticker. Don't give an idea tape a count, a date or a link.
+The page must show which tape is real. Tape 01 is the example liner: a printed black label with its folder name, its dates, its real counts and a link to its folder. Tapes 02 to 04 are ideas nobody has built: a white sticker written in marker, the words "an idea, not built", a dashed rule under the title, no counts, and the command that would start it. Tape 05 is the visitor's: a dark shell with a dashed sticker that reads "your job". Don't give an idea tape a count, a date or a link.
 
 **The lists (003).** "Keep a liner when" and "A chat is enough when" stand beside the shelf from 1340px and under it below that. The second list is set in the band's muted grey.
 

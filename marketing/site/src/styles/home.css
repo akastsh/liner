@@ -111,15 +111,6 @@
 :where(.home) :where(b) { font-weight: 400; }
 :where(.home) :where(a) { color: inherit; }
 
-.visually-hidden {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 /* Two classes, so a component's own display value never brings a hidden piece back. */
 @media (max-width: 1099.98px) {
   .home .wide-only { display: none; }
@@ -524,7 +515,8 @@
 .card-row dd { min-inline-size: 0; }
 .card-row--command { padding-block: 12px 2px; border-block-end: 0; }
 .card-row--command dd { color: var(--signal-ink); overflow-wrap: anywhere; }
-.card-placeholder { white-space: nowrap; }
+/* A flag, a placeholder or a folder name stays whole when its line wraps. */
+.card-placeholder, .flag { white-space: nowrap; }
 .card-sections { display: none; }
 .card-open { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-block-size: 38px; font-size: var(--text-small); line-height: 1.5385; }
 .card-link { position: relative; white-space: nowrap; color: var(--signal-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-position: from-font; }
@@ -620,7 +612,7 @@
   .js .spine-n { inline-size: auto; font-size: var(--text-small); line-height: 1.2308; }
   .js .spine-label { justify-content: center; inline-size: 36px; block-size: auto; margin-block: 22px; padding: 0; }
   .js .spine--real .spine-label { inline-size: 30px; margin-block: 32px; }
-  .js .spine-title { font-size: 1.3125rem; line-height: 1.2381; writing-mode: vertical-rl; rotate: 180deg; }
+  .js .spine-title { overflow: visible; font-size: 1.3125rem; line-height: 1.2381; writing-mode: vertical-rl; rotate: 180deg; }
   .js .spine--real .spine-title { font-size: var(--text-meta); line-height: 1.3333; }
   .js .spine-side { margin-inline-start: 0; inline-size: 22px; block-size: 22px; font-size: var(--text-meta); }
 
