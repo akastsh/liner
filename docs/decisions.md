@@ -321,3 +321,11 @@ Arturo asked two outside models (GPT Astra and Gemini Neon, both at high effort)
 The headlines, the "Each tape is one liner" paragraph, the three promises and the navigator panel's other lines stay. The panel is a copy of the real navigator, so its "0 citations" and "Not tested yet" are left as the tool shows them.
 
 Reason: a first-time reader could not tell from the page that Liner runs in a terminal, who types the commands, or what the install command does, and the one real example showed its numbers but none of its content.
+
+## 2026-12-09 - The home page is accepted; it reaches the live site through the private repository
+
+Arturo accepted the built page and chose to merge it without deploying. A third fresh review ran first; its findings are fixed in `0efe494`.
+
+The live site builds from the private repository's `master`, whose copy of the site has changes this repository lacks (the docs copy rewrite, the analytics rework, the JSON-LD and share image, `robots.txt` and `llms.txt`, the crawler log, the credit, nine interface fixes and the sitemap fix). So the page is carried over to the private repository, on top of what is live, before it ships. It is never deployed from this branch.
+
+Reason: a deploy from this branch would take those changes off the live site.
