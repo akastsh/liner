@@ -24,7 +24,7 @@ export default defineConfig({
         {
           icon: "github",
           label: "GitHub",
-          href: "https://github.com/cmdux-sh/liner",
+          href: "https://github.com/akastsh/liner",
         },
       ],
       components: {

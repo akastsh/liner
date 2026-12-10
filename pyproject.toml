@@ -13,7 +13,7 @@ description = "Liner — compile curated bundles of sources (YouTube + web) into
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
-authors = [{ name = "cmdux-sh" }]
+authors = [{ name = "akastsh" }]
 keywords = ["youtube", "transcript", "context", "llm", "cli", "mixtape", "liner"]
 classifiers = [
     "Development Status :: 3 - Alpha",

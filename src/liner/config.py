@@ -18,7 +18,7 @@ class CacheConfig:
 @dataclass(frozen=True, slots=True)
 class FetchConfig:
     timeout_seconds: float = 10.0
-    user_agent: str = "liner/0.1 (+https://github.com/cmdux-sh/liner)"
+    user_agent: str = "liner/0.1 (+https://github.com/akastsh/liner)"
     cookies_file: Path | None = None
     allow_private_network: bool = False
 
@@ -55,7 +55,7 @@ def load_config(path: Path | None = None) -> Config:
             user_agent=str(
                 fetch_raw.get(
                     "user_agent",
-                    "liner/0.1 (+https://github.com/cmdux-sh/liner)",
+                    "liner/0.1 (+https://github.com/akastsh/liner)",
                 )
             ),
             cookies_file=cookies_path,

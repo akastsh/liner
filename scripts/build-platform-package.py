@@ -189,10 +189,10 @@ def write_package_json(
         "homepage": "https://liner.sh",
         "repository": {
             "type": "git",
-            "url": "git+https://github.com/cmdux-sh/liner.git",
+            "url": "git+https://github.com/akastsh/liner.git",
         },
         "bugs": {
-            "url": "https://github.com/cmdux-sh/liner/issues",
+            "url": "https://github.com/akastsh/liner/issues",
         },
         "os": [target["node_platform"]],
         "cpu": [target["node_arch"]],

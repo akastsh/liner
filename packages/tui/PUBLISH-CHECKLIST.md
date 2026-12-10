@@ -34,7 +34,7 @@ machine. Each platform package contains both native binaries:
    uv run python scripts/validate-public-commands.py
    uv run python scripts/release-version.py --check --check-registry
    ```
-2. Sync the release commit to the public `cmdux-sh/liner` repository.
+2. Sync the release commit to the public `akastsh/liner` repository.
 3. Build each release tarball one at a time from the public repo's manual
    `Platform Bundles` workflow:
    - `linersh-darwin-arm64`
