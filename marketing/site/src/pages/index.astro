@@ -22,7 +22,7 @@ const releaseVersion = readFileSync(resolve(process.cwd(), "../../VERSION"), "ut
 const logoPaths = [...readFileSync(resolve(process.cwd(), "public/liner-logo.svg"), "utf8").matchAll(/<path[^>]*\sd="([^"]+)"/g)].map((match) => match[1]);
 
 const example = "designing-for-ai-uncertainty";
-const github = "https://github.com/cmdux-sh/liner";
+const github = "https://github.com/akastsh/liner";
 
 const promises = [
   { n: "01", title: "Your agent does the research.", command: ["liner research next", example] },

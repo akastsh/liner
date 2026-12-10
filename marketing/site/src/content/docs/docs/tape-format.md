@@ -19,7 +19,7 @@ edit the recipe directly.
 title: Mobile Design Foundations
 description: Core touch and gesture references for native mobile UX.
 version: 1
-curator: cmdux-sh
+curator: akastsh
 mode: methodology
 jtbd: When I am designing native mobile interactions, I want grounded touch guidance, so I can avoid brittle gesture patterns.
 

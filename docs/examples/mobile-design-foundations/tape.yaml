@@ -1,7 +1,7 @@
 title: Mobile Design Foundations
 description: Core touch, gesture, and nav-pattern references for native mobile UX.
 version: 1
-curator: cmdux-sh
+curator: akastsh
 mode: quick
 jtbd: When I'm designing the core UI of a consumer iOS app, I want to follow Apple's interaction conventions while choosing where to deviate visually, so I can ship something that feels native without looking generic.
 tags: [mobile, design, ux]

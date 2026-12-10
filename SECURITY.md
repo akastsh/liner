@@ -2,7 +2,7 @@
 
 Liner runs on your machine, makes no AI calls, and reads text from strangers on the
 internet. This page says what it protects against and what it doesn't. Report a
-problem by opening an issue at https://github.com/cmdux-sh/liner/issues, and leave
+problem by opening an issue at https://github.com/akastsh/liner/issues, and leave
 out exploit details.
 
 ## What Liner protects against

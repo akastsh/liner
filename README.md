@@ -196,7 +196,7 @@ Per-source optional fields: `note`, `section`, `priority`. `local_file` sources 
 title: Mobile Design Foundations
 description: Core touch and gesture references for native mobile UX.
 version: 1
-curator: cmdux-sh
+curator: akastsh
 jtbd: When I'm designing the core UI of a consumer iOS app, I want to follow Apple's interaction conventions while choosing where to deviate visually, so I can ship something that feels native without looking generic.
 
 sources:

@@ -76,15 +76,15 @@ package into a temporary npm project, then verifies:
 ## Public GitHub Actions Artifacts
 
 The workflow `.github/workflows/platform-bundles.yml` is intended to run from
-the public `cmdux-sh/liner` repository. It builds one selected target at a time
+the public `akastsh/liner` repository. It builds one selected target at a time
 so the release can stay under GitHub Free artifact storage limits.
 
 Manual trigger examples:
 
 ```sh
-gh workflow run platform-bundles.yml --repo cmdux-sh/liner --ref main -f target=linersh-darwin-arm64
-gh workflow run platform-bundles.yml --repo cmdux-sh/liner --ref main -f target=linersh-linux-x64
-gh workflow run platform-bundles.yml --repo cmdux-sh/liner --ref main -f target=linersh
+gh workflow run platform-bundles.yml --repo akastsh/liner --ref main -f target=linersh-darwin-arm64
+gh workflow run platform-bundles.yml --repo akastsh/liner --ref main -f target=linersh-linux-x64
+gh workflow run platform-bundles.yml --repo akastsh/liner --ref main -f target=linersh
 ```
 
 Download each artifact immediately, delete it from GitHub Actions, then run the

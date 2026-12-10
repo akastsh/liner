@@ -486,7 +486,7 @@ uv run python scripts/release-version.py --check --check-registry
 npm.
 
 The manual GitHub workflow `.github/workflows/platform-bundles.yml` builds one
-package artifact at a time from the public `cmdux-sh/liner` repo. Download each
+package artifact at a time from the public `akastsh/liner` repo. Download each
 artifact, then delete it before building the next. Publish the five platform
 packages before the main `linersh` package. The full steps are in
 `packages/tui/PUBLISH-CHECKLIST.md`.
@@ -559,7 +559,7 @@ Liner is less polished than a hosted product and asks more of the user. The trad
 title: Mobile Design Foundations
 description: Core touch and gesture references for native mobile UX.
 version: 1
-curator: cmdux-sh
+curator: akastsh
 mode: methodology
 jtbd: When I'm designing the core UI of a consumer iOS app, I want to follow Apple's interaction conventions while choosing where to deviate visually, so I can ship something that feels native without looking generic.
 
